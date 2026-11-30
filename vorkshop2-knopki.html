@@ -42,7 +42,7 @@ a.btn[href]:hover{transform:translateY(-1px);box-shadow:0 10px 16px rgba(21,16,1
 <body>
 <section class="links">
   <h1><span class="uk">Матеріали воркшопу</span><span class="ru">Материалы воркшопа</span></h1>
-  <a class="btn gold">
+  <a class="btn gold" href="https://aioperator-edu.github.io/ai-operator/vorkshop2-gajd.html" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M9 8h6"/></svg>
     <span><b><span class="uk">Гайд із воркшопу</span><span class="ru">Гайд по воркшопу</span></b><small><span class="uk">Покроковий конспект усього воркшопу</span><span class="ru">Пошаговый конспект всего воркшопа</span></small></span>
   </a>
@@ -52,7 +52,7 @@ a.btn[href]:hover{transform:translateY(-1px);box-shadow:0 10px 16px rgba(21,16,1
   </a>
 </section>
 <script>
-if(new URLSearchParams(location.search).get('lang')==='uk'){document.documentElement.lang='uk';document.title='Матеріали воркшопу';}
+if(new URLSearchParams(location.search).get('lang')==='uk'){document.documentElement.lang='uk';document.title='Матеріали воркшопу';document.querySelectorAll('a.btn[href*="aioperator-edu"]').forEach(function(a){a.href+='?lang=uk';});}
 </script>
 <script>
 /* Сообщает платформе высоту содержимого, чтобы фрейм был без пустого места и обрезки */
