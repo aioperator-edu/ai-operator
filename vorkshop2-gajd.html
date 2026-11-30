@@ -366,6 +366,19 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .prompt-box.open .prompt-box-body{display:block;max-height:560px!important;overflow:auto!important}
 .prompt-box-body pre{margin:0;padding:16px 18px;border-top:1px solid var(--line);background:var(--ink-2);color:rgba(244,239,231,.88);font:500 13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .dr-ex,.faq-a{color:var(--text-mid)!important}
+.rmp{display:grid;grid-template-columns:3fr 4fr 3fr 4fr;gap:14px}
+.rmp-c{min-width:0;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.rmp-c:hover{transform:translateY(-3px)}
+.rmp-bar{height:10px;border-radius:10px;background:rgba(21,16,12,.12);overflow:hidden}
+.rmp-bar i{display:block;height:100%;border-radius:10px;background:var(--gold);transform-origin:left;animation:rmpGrow 1.1s cubic-bezier(.22,.61,.36,1) .2s both}
+@keyframes rmpGrow{from{transform:scaleX(0)}}
+.rmp-n{display:flex;justify-content:space-around;margin:6px 0 16px;font:500 10.5px var(--mono);color:var(--text-dim)}
+.rmp-n .on{padding:0 5px;border-radius:4px;background:var(--gold);color:var(--ink)}
+.rmp-k{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.rmp-c b{display:block;margin:4px 0 6px;font:700 15px/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.rmp-c p{font-size:13px;line-height:1.45;font-weight:500;color:var(--ink)}
+.rmp-here{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--ink-2);color:var(--gold);font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:600px){.rmp{grid-template-columns:minmax(0,1fr);gap:20px}}
 .btn i{transition:transform .2s}.btn:hover i{transform:translateX(2px)}
 .step [onmouseover]{transition:background .2s,border-color .2s,transform .2s}
 @media (max-width:760px){
@@ -495,14 +508,8 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   </div>
 
   <!-- ПРОГРЕСС -->
-  <div style="margin-bottom:48px;">
-    <div style="font-family:var(--display);font-weight:800;font-size:28px;color:var(--heading);margin-bottom:6px;">Прогресс курса 2 / 11</div>
-    <div style="width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:28px;"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;"><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);">✓ 1. Создание AI-ассистентов</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);font-weight:700;">→ 2. Deep Research</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">3. Маркетинг</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">4. Сайты</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">5. 16 форматов контента</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">6. Видео, фото, голос, аватар</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">7. AI-монтаж</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">8. AI-таргетолог</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">9. AI-SEO</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">10. AI-продавец</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">11. Поиск клиентов и связки</span></div>
-    <div style="font-size:14px;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--accent);">Ты здесь:</strong> модуль 2 – Deep Research: превращаешь данные в стратегию.</div>
-  </div>
-
-  </div>
+  <div style="margin-bottom:24px;"><div style="font-family:var(--display);font-weight:800;font-size:28px;color:var(--heading);margin-bottom:6px;">Твой прогресс</div><div style="width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:28px;"></div><div class="rmp"><div class="rmp-c"><div class="rmp-bar"><i style="width:100%"></i></div><div class="rmp-n"><span>✦</span><span>✦</span><span>✦</span></div><span class="rmp-k">Старт</span><b>Подготовка</b><p>Нейросети установлены</p></div><div class="rmp-c"><div class="rmp-bar"><i style="width:37%"></i></div><div class="rmp-n"><span>1</span><span class="on">2</span><span>3</span><span>4</span></div><span class="rmp-k">Уровень 1</span><b>Маркетинг и сайты</b><p>Первая услуга: AI-сайты</p><span class="rmp-here">Ты здесь · Deep Research</span></div><div class="rmp-c"><div class="rmp-bar"><i style="width:0"></i></div><div class="rmp-n"><span>5</span><span>6</span><span>7</span></div><span class="rmp-k">Уровень 2</span><b>Контент-завод</b><p>+3 услуги в прайсе</p></div><div class="rmp-c"><div class="rmp-bar"><i style="width:0"></i></div><div class="rmp-n"><span>8</span><span>9</span><span>10</span><span>11</span></div><span class="rmp-k">Уровень 3</span><b>Клиенты и продажи</b><p>7 услуг, клиент доведен до оплаты</p></div></div></div>
+</div>
 <div class="uk">
   <div>
     <div style="font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Інструменти модуля</div>
@@ -588,14 +595,8 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   </div>
 
   <!-- ПРОГРЕСС -->
-  <div style="margin-bottom:48px;">
-    <div style="font-family:var(--display);font-weight:800;font-size:28px;color:var(--heading);margin-bottom:6px;">Прогрес курсу 2 / 11</div>
-    <div style="width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:28px;"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;"><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);">✓ 1. Створення AI-асистентів</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);font-weight:700;">→ 2. Deep Research</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">3. Маркетинг</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">4. Сайти</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">5. 16 форматів контенту</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">6. Відео, фото, голос, аватар</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">7. AI-монтаж</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">8. AI-таргетолог</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">9. AI-SEO</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">10. AI-продавець</span><span style="padding:7px 14px;border-radius:8px;font-size:14px;font-weight:500;background:var(--bg3);color:var(--text-dim);border:1px solid var(--border);">11. Пошук клієнтів і зв'язки</span></div>
-    <div style="font-size:14px;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--accent);">Ти тут:</strong> модуль 2 – Deep Research: перетворюєш дані на стратегію.</div>
-  </div>
-
-  </div>
+  <div style="margin-bottom:24px;"><div style="font-family:var(--display);font-weight:800;font-size:28px;color:var(--heading);margin-bottom:6px;">Твій прогрес</div><div style="width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:28px;"></div><div class="rmp"><div class="rmp-c"><div class="rmp-bar"><i style="width:100%"></i></div><div class="rmp-n"><span>✦</span><span>✦</span><span>✦</span></div><span class="rmp-k">Старт</span><b>Підготовка</b><p>Нейромережі встановлені</p></div><div class="rmp-c"><div class="rmp-bar"><i style="width:37%"></i></div><div class="rmp-n"><span>1</span><span class="on">2</span><span>3</span><span>4</span></div><span class="rmp-k">Рівень 1</span><b>Маркетинг і сайти</b><p>Перша послуга: AI-сайти</p><span class="rmp-here">Ти тут · Deep Research</span></div><div class="rmp-c"><div class="rmp-bar"><i style="width:0"></i></div><div class="rmp-n"><span>5</span><span>6</span><span>7</span></div><span class="rmp-k">Рівень 2</span><b>Контент-завод</b><p>+3 послуги в прайсі</p></div><div class="rmp-c"><div class="rmp-bar"><i style="width:0"></i></div><div class="rmp-n"><span>8</span><span>9</span><span>10</span><span>11</span></div><span class="rmp-k">Рівень 3</span><b>Клієнти і продажі</b><p>7 послуг, клієнт доведений до оплати</p></div></div></div>
+</div>
 <div class="nav"><button type="button" class="btn" data-go="1"><span class="ru">Зачем Deep Research</span><span class="uk">Навіщо Deep Research</span><i>→</i></button></div></article>
 <article class="glass step" data-step="1" data-id="philosophy" hidden>
 <div class="ru">
