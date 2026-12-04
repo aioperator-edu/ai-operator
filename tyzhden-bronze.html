@@ -35,10 +35,10 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--gold) 6
 @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(-1.5deg)}}
 
 .nums{display:grid;grid-template-columns:1fr 1.45fr 1.45fr 1fr 1.45fr;margin-top:32px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.nums li{padding:24px 20px;border-left:1px solid var(--hair)}
-.nums li:first-child{padding-left:0;border-left:0}
+.nums li{padding:24px 20px;border-left:1px solid var(--hair);text-align:center}
+.nums li:first-child{border-left:0}
 .nums b{display:block;font:700 60px/1 var(--display);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
-.nums span{display:block;margin-top:12px;font-size:14px;line-height:1.35;color:var(--mid)}
+.nums span{display:block;margin-top:12px;font-size:14px;line-height:1.35;color:var(--mid);text-wrap:balance}
 
 h2{margin:48px 0 20px;font:700 34px/1.1 var(--display);letter-spacing:-.03em}
 .steps{position:relative}
@@ -143,11 +143,8 @@ h1{font-size:clamp(40px,11.5vw,56px)}
 .nums{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
 .nums li{padding:18px 16px;border-left:0;border-top:1px solid var(--hair)}
 .nums li:nth-child(-n+2){border-top:0}
-.nums li:first-child{padding-left:0}
-.nums li:nth-child(odd){padding-left:0}
 .nums li:nth-child(even){border-left:1px solid var(--hair)}
-.nums li:last-child{grid-column:1/-1;padding-left:0;display:flex;align-items:center;gap:16px}
-.nums li:last-child span{margin-top:0}
+.nums li:last-child{grid-column:1/-1}
 .nums b{font-size:48px}
 h2{margin:36px 0 16px;font-size:30px}
 .steps:before,.fill{left:21px}
