@@ -280,6 +280,15 @@ button:focus-visible,summary:focus-visible,input:focus-visible+.box{outline:2px 
 #lb.open{display:grid}
 #lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 @media (max-width:600px){.why-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 16px}.shots-2{grid-template-columns:minmax(0,1fr)}}
+
+/* pairfix */
+.shots-2{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+.shots-2 .shot{display:flex;flex-direction:column}
+.shots-2 .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--card-solid);border-bottom:1px solid var(--line);cursor:zoom-in}
+.shots-2 .ph img{border:0!important}
+.shots-2 .ph img.bg{position:absolute;inset:-24px;width:calc(100% + 48px)!important;height:calc(100% + 48px)!important;object-fit:cover;filter:blur(18px);opacity:.55;pointer-events:none}
+.shots-2 .ph img.fg{position:relative;width:100%!important;height:100%!important;object-fit:contain}
+@media (max-width:600px){.shots-2{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -771,6 +780,15 @@ button:focus-visible,summary:focus-visible,input:focus-visible+.box{outline:2px 
   var q=new URLSearchParams(location.search).get('lang');
   setLang(q==='ru'||q==='uk'?q:(store('op-notebook-lang')==='uk'?'uk':'ru'));
   show((parseInt(location.hash.slice(1),10)||1)-1,true);
+})();
+</script>
+<script>
+(function(){/* pairfix */
+  [].slice.call(document.querySelectorAll('.shots-2 .shot img')).forEach(function(im){
+    var ph=document.createElement('div');ph.className='ph'+(im.classList.contains('ru')?' ru':im.classList.contains('uk')?' uk':'');
+    im.parentNode.insertBefore(ph,im);var bg=im.cloneNode();bg.className='bg';bg.alt='';bg.setAttribute('aria-hidden','true');
+    im.className='fg';ph.appendChild(bg);ph.appendChild(im);
+  });
 })();
 </script>
 </body>
