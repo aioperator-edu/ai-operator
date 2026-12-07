@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Воркшоп №3 · Упаковка продукта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--cream:#f4efe7;--card:rgba(255,255,255,.72);--card-solid:#fbfaf7;--line:rgba(21,16,12,.09);--line-2:rgba(21,16,12,.16);--ink:#15100c;--ink-2:#0b0c0e;--text:#15100c;--text-mid:rgba(21,16,12,.68);--text-dim:rgba(21,16,12,.46);--gold:#fdd506;--gold-deep:#e6be00;--gold-rgb:253,213,6;--cool:#c2ccd2;--cool-rgb:194,204,210;--shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px rgba(21,16,12,.06);--sidebar-w:280px;--display:"Inter Tight","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(760px 520px at 82% -6%,rgba(var(--gold-rgb),.16),transparent 70%),radial-gradient(820px 620px at 100% 100%,rgba(var(--cool-rgb),.55),transparent 70%),radial-gradient(640px 520px at 18% 70%,rgba(255,255,255,.7),transparent 70%)}
+html[lang="uk"] .ru,html[lang="ru"] .uk{display:none!important}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}
+.hl{padding:0 .16em;border-radius:6px;background:var(--gold);color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.layout{position:relative;z-index:1;min-height:100vh}
+.main{margin-left:var(--sidebar-w);padding:48px 56px 64px}
+.wrap{max-width:860px;margin:0 auto}
+
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);z-index:200;background:rgba(246,247,249,.78);border-right:1px solid var(--line);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);display:flex;flex-direction:column;padding:20px 12px;overflow-y:auto}
+.sidebar-brand{padding:0 8px 20px;border-bottom:1px solid var(--line)}
+.topnav{display:inline-flex;align-items:center;padding:3px;border-radius:12px;background:var(--ink-2);box-shadow:0 8px 20px rgba(21,16,12,.18);font-size:12px;font-weight:700;white-space:nowrap;color:var(--cream)}
+.topnav-on{padding:6px 11px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.topnav-beam{width:2px;height:18px;margin:0 8px;border-radius:2px;background:var(--gold)}
+.topnav-off{padding:6px 11px 6px 0;color:rgba(244,239,231,.5)}
+.sidebar-sub{margin-top:16px;font-size:12.5px;color:var(--text-mid)}
+.sidebar-progress{margin-top:12px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.sidebar-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cool),var(--gold-deep));transition:width .3s ease}
+.sidebar-nav{padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-group{margin:14px 12px 4px;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px;border-radius:12px;font-size:13.5px;font-weight:500;line-height:1.3;color:var(--text-mid);background:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.nav-item:hover{background:rgba(255,255,255,.7);color:var(--text)}
+.nav-item.active{background:var(--ink-2);color:var(--cream);box-shadow:0 8px 20px rgba(21,16,12,.16)}
+.nav-num{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font:500 10px var(--mono);color:var(--text-dim);background:rgba(255,255,255,.8);border:1px solid var(--line-2)}
+.nav-item.seen .nav-num{color:var(--ink);border-color:var(--gold-deep)}
+.nav-item.active .nav-num{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.sidebar-foot{margin-top:auto;padding:20px 8px 0;font:500 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.menu-btn{display:none;position:fixed;top:14px;left:16px;z-index:210;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:var(--ink-2);color:var(--cream);border:0;box-shadow:0 8px 20px rgba(21,16,12,.2);font:600 13px var(--sans);cursor:pointer}
+.menu-btn>span:first-child{display:block;width:14px;height:1.5px;background:currentColor;box-shadow:0 -4px 0 currentColor,0 4px 0 currentColor}
+.menu-btn b{font:500 11px var(--mono);color:var(--gold);letter-spacing:.08em}
+.overlay{display:none;position:fixed;inset:0;background:rgba(21,16,12,.35);z-index:190;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+#lang{position:fixed;top:14px;right:16px;z-index:210;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#lang button{min-width:40px;min-height:30px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--text-mid);font:600 12px/1 var(--sans);cursor:pointer}
+#lang button[aria-pressed="true"]{background:var(--ink-2);color:var(--cream)}
+
+.glass{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hero{padding:12px 0 32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.eyebrow:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+.hero-title{font:700 clamp(40px,6.6vw,72px)/1.02 var(--display);letter-spacing:-.03em;margin:16px 0 0;color:var(--ink)}
+.hero-sub{display:block;margin-top:12px;font-size:clamp(20px,2.6vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--text-mid)}
+.hero-lead{margin-top:20px;max-width:620px;font-size:16px;color:var(--text-mid)}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.fact{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.fact-k{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.fact-v{margin-top:8px;font-size:14px;font-weight:600;line-height:1.45}
+
+.bar{display:flex;align-items:center;gap:12px;padding:8px;border-radius:999px;margin-bottom:20px}
+.arrow{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--ink-2);color:var(--cream);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.arrow:hover{transform:translateY(-1px)}
+.arrow:disabled{opacity:.2;cursor:default;transform:none}
+.track{flex:1;display:flex;gap:4px;min-width:0}
+.track button{flex:1;height:22px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.track button:before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);border-radius:3px;background:var(--line-2);transition:background .3s}
+.track button.seen:before{background:rgba(21,16,12,.45)}
+.track button.on:before{background:var(--gold);height:6px;box-shadow:0 0 0 1px var(--gold-deep)}
+.count{flex:none;font:500 12px var(--mono);letter-spacing:.08em;color:var(--text-mid);padding-right:10px}
+.count b{color:var(--ink);font-weight:600}
+
+.step{padding:32px;display:grid;gap:20px;animation:in .45s cubic-bezier(.22,.61,.36,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.step h2{font:700 clamp(28px,3.8vw,40px)/1.08 var(--display);letter-spacing:-.03em;margin-top:-8px;color:var(--ink)}
+.step h4{margin-top:4px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.card h3{font:700 17px/1.3 var(--display);letter-spacing:-.02em}
+.card p{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.ic{width:44px;height:44px;padding:11px;margin-bottom:4px;border-radius:12px;background:var(--ink-2);fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tip,.why{padding:16px 18px;border-radius:16px;font-size:14.5px;line-height:1.65;color:var(--text-mid)}
+.tip b,.res b{display:block;margin-bottom:6px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.tip{background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9)}
+.why{background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);color:var(--ink);font-weight:500}
+
+.do{list-style:none;display:grid;gap:10px;counter-reset:d}
+.do li{counter-increment:d;position:relative;padding:16px 18px 16px 62px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.5}
+.do li:before{content:counter(d,decimal-leading-zero);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 10.5px var(--mono);background:var(--gold);color:var(--ink)}
+.do li small{display:block;margin-top:4px;font-weight:400;font-size:14px;line-height:1.6;color:var(--text-mid)}
+
+.logic{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.logic article{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.logic .hot{background:var(--ink-2);border-color:var(--ink-2);color:var(--cream)}
+.logic .k{display:block;margin-bottom:10px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.logic .hot .k{color:var(--gold)}
+.logic h3{margin-bottom:12px;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.logic ul{list-style:none;display:grid;gap:6px;font-size:14px}
+.arr{align-self:center;font-size:22px}
+
+.level{display:grid;gap:12px}
+.level+.level{margin-top:12px;padding-top:24px;border-top:1px solid var(--line)}
+.path{display:flex;gap:16px;align-items:flex-start}
+.big{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 22px var(--display);color:var(--cream);background:var(--ink-2)}
+.path strong{display:block;font:700 18px/1.3 var(--display);letter-spacing:-.02em}
+.path p{margin-top:2px;font-size:14px;color:var(--text-mid)}
+.faq{display:grid;gap:8px}
+.faq details{border-radius:16px;background:var(--card-solid);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 10px 30px rgba(var(--gold-rgb),.12)}
+.faq summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:12px;font:700 15px/1.35 var(--display);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{flex:1}
+.faq summary i{flex:none;min-width:30px;font:600 10.5px var(--mono);font-style:normal;color:var(--text-dim)}
+.faq summary:after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);font:400 17px/1 var(--sans);transition:transform .2s,background .2s}
+.faq details[open] summary:after{transform:rotate(45deg);background:var(--gold);border-color:var(--gold)}
+.faq details p{padding:0 16px 12px;font-size:14px;line-height:1.55;color:var(--text-mid)}
+.faq .res{color:var(--ink);font-weight:500}
+
+.setbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:12px;padding:3px;border-radius:999px;background:var(--card-solid);border:1px solid var(--line)}
+.seg{min-height:36px;border:0;border-radius:999px;background:none;font-weight:600;font-size:13px;color:var(--text-mid);cursor:pointer;transition:background .2s,color .2s}
+.seg.on{background:var(--ink-2);color:var(--cream)}
+.stats{list-style:none}
+.stats li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text-mid)}
+.stats b{flex:none;font:700 20px var(--display);letter-spacing:-.02em;color:var(--ink)}
+.right{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.right h3{margin-bottom:12px;font:700 17px/1.3 var(--display);letter-spacing:-.02em}
+.right>p{margin-top:14px;font-size:13px;line-height:1.5;color:var(--text-mid)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 11px;border-radius:999px;background:var(--gold);font-size:13px;font-weight:600;transition:background .2s,color .2s}
+[data-active="bronze"] .l2,[data-active="bronze"] .l3,[data-active="silver"] .l3{background:rgba(21,16,12,.06);color:var(--text-dim)}
+
+.pack{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:stretch}
+.list{display:grid;gap:10px}
+.chk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.box{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--line-2);background:#fff;transition:background .15s,border-color .15s}
+.box:after{content:"";width:11px;height:6px;margin-top:-2px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) scale(0);transition:transform .15s}
+.chk input:checked+.box{background:var(--gold);border-color:var(--gold)}
+.chk input:checked+.box:after{transform:rotate(-45deg) scale(1)}
+.chk:has(input:checked){border-color:rgba(var(--gold-rgb),.7);background:rgba(var(--gold-rgb),.08)}
+.txt b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.txt small{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--text-mid)}
+.meter{display:flex;flex-direction:column;justify-content:center;padding:20px;border-radius:18px;background:var(--ink-2);color:var(--cream);box-shadow:0 14px 34px rgba(21,16,12,.18)}
+.meter b{font:700 40px/1 var(--display);letter-spacing:-.03em}
+.meter p{margin:8px 0 16px;font-size:13px;color:rgba(244,239,231,.6)}
+.meter .bar{display:block;height:6px;padding:0;margin:0;border-radius:3px;background:rgba(244,239,231,.14);overflow:hidden}
+.meter .bar i{display:block;width:0;height:100%;background:var(--gold);transition:width .3s}
+
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.nav>:only-child{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;border:0;background:var(--ink-2);color:var(--cream);font:700 14px var(--sans);text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s;margin-top:16px;box-shadow:0 10px 24px rgba(21,16,12,.16)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(21,16,12,.22)}
+.btn i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:15px}
+.btn-ghost{background:rgba(255,255,255,.6);color:var(--ink);border:1px solid var(--line-2);padding:12px 20px;box-shadow:none}
+.btn-ghost:hover{background:#fff;box-shadow:none}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-dim)}
+
+@media (max-width:1100px){.main{padding:40px 32px 56px}}
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s ease;box-shadow:22px 0 56px rgba(21,16,12,.18);background:rgba(246,247,249,.97)}
+  .sidebar.open{transform:none}
+  .overlay.open{display:block}
+  .menu-btn{display:inline-flex}
+  .main{margin-left:0;padding:72px 16px 48px}
+}
+@media (max-width:680px){
+  .hero-facts,.grid3,.setbox,.logic,.pack{grid-template-columns:minmax(0,1fr)}
+  .arr{transform:rotate(90deg);justify-self:center}
+}
+@media (max-width:560px){
+  .step{padding:22px 18px}
+  .bar{gap:8px}
+  .arrow{width:34px;height:34px}
+  .nav{flex-direction:column-reverse;align-items:stretch}
+  .nav .btn{justify-content:space-between}
+  .btn-ghost{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+#lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero-title br{display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.35}
+.section-header{margin-top:-8px}
+.step h2{margin:0}
+.sub{margin-top:8px;font-size:16px;line-height:1.5;color:var(--text-mid)}
+.step>p:not(.eyebrow){font-size:15px;line-height:1.65;color:var(--text-mid)}
+.step>p strong{color:var(--ink);font-weight:600}
+.step h3{margin-top:12px;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.callout{padding:16px 18px;border-radius:16px;font-size:14.5px;line-height:1.6;background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9)}
+.callout.green,.callout.orange{background:rgba(var(--gold-rgb),.16);border-color:rgba(var(--gold-rgb),.55)}
+.callout.yellow{background:rgba(240,67,46,.07);border-color:rgba(240,67,46,.28)}
+.callout-body strong{display:block;margin-bottom:6px;font:700 15.5px/1.3 var(--display);letter-spacing:-.01em}
+.callout-body em{font-style:normal;font-weight:600}
+.card-grid,.platform-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card-grid-3{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-title{font:700 16px/1.3 var(--display);letter-spacing:-.01em}
+.card-body{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.card .lnk{justify-self:start}
+.checklist{list-style:none;display:grid;gap:8px;font-size:14px;line-height:1.45;color:var(--text-mid)}
+.checklist li{position:relative;padding-left:16px}
+.checklist li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-deep)}
+.card ol{padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:var(--text-mid)}
+.lnk{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 16px;border-radius:999px;background:var(--ink-2);color:var(--cream);font:600 13.5px/1.3 var(--sans);text-decoration:none;transition:transform .2s}
+.lnk:hover{transform:translateY(-1px)}
+.tl{color:var(--ink);font-weight:600;text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.metaphor-card{display:grid;gap:12px;padding:18px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.metaphor-title{font:700 16px/1.3 var(--display);letter-spacing:-.01em;text-align:center}
+.metaphor-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.metaphor-item{padding:10px 6px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 14px/1.25 var(--display);text-align:center;overflow-wrap:anywhere}
+.metaphor-item small{display:block;margin-top:3px;font:500 11.5px var(--sans);color:var(--text-mid)}
+.metaphor-vs-label{font:500 10.5px var(--mono);color:var(--text-dim)}
+.table-wrap{border-radius:16px;background:var(--card-solid);border:1px solid var(--line);overflow:hidden}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;color:var(--text-mid)}
+.tbl th{padding:12px 16px;text-align:left;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 16px;vertical-align:middle;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font:700 14.5px/1.3 var(--display);color:var(--ink)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font-size:12px;font-weight:600;line-height:1.4;color:var(--ink)}
+.tag-green{background:rgba(var(--gold-rgb),.45)}
+.prompt-block{padding:16px 18px;border-radius:14px;background:var(--ink-2);color:rgba(244,239,231,.86);font:500 13px/1.7 var(--mono);overflow-wrap:anywhere}
+.prompt-block .pc{color:rgba(244,239,231,.5)}
+.prompt-block .pl{color:var(--gold)}
+.kbd{padding:2px 7px;border-radius:7px;background:#fff;border:1px solid var(--line-2);font:500 12.5px var(--mono);color:var(--ink);white-space:nowrap}
+.sts{display:grid;gap:10px;counter-reset:s}
+.st{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.st-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:600 12px var(--mono)}
+.st-n:before{content:counter(s)}
+.st-b{min-width:0;padding-top:3px}
+.st-t{font-size:15px;font-weight:600;line-height:1.45}
+.st-d{margin-top:3px;font-size:14px;line-height:1.55;color:var(--text-mid)}
+.skill-card{display:grid;gap:10px;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.skill-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.skill-name{font:700 17px/1.3 var(--display);letter-spacing:-.01em}
+.skill-role{margin-top:2px;font-size:13px;color:var(--text-mid)}
+.badge{flex:none;padding:3px 10px;border-radius:999px;background:var(--ink-2);color:var(--cream);font:500 11px var(--mono)}
+.skill-desc{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.skill-footer,.platform-tags{display:flex;flex-wrap:wrap;gap:6px}
+.assignment{display:grid;gap:16px}
+.assignment-header h3{margin:0 0 4px}
+.assignment-header p{font-size:15px;color:var(--text-mid)}
+.assignment-body{display:grid;gap:12px}
+.level-card{display:grid;gap:6px;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.level-card:nth-child(2){background:rgba(var(--gold-rgb),.14);border-color:rgba(var(--gold-rgb),.6)}
+.level-card:nth-child(3){background:var(--ink-2);border-color:var(--ink-2);color:var(--cream)}
+.level-time{justify-self:start;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font:500 11px var(--mono)}
+.level-card:nth-child(3) .level-time{background:rgba(244,239,231,.14)}
+.level-title{font:700 17px/1.3 var(--display);letter-spacing:-.01em}
+.level-items{font-size:14px;line-height:1.65;color:var(--text-mid)}
+.level-card:nth-child(3) .level-items{color:rgba(244,239,231,.82)}
+.platform-card{display:grid;gap:8px;align-content:start;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.platform-name{font:700 16px/1.3 var(--display);letter-spacing:-.01em}
+.platform-desc{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.platform-link{display:inline-flex;margin-top:4px;color:var(--ink);font-size:14px;font-weight:600;text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.term{white-space:nowrap}
+.ti{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;padding:0;vertical-align:.08em;border:1px solid rgba(21,16,12,.28);border-radius:50%;background:transparent;color:rgba(21,16,12,.6);font:600 10px/1 Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:0;text-transform:none;cursor:help;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.ti:hover,.ti.on{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:scale(1.15)}
+.ti:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tag-accent .ti{border-color:rgba(21,16,12,.45);color:var(--ink)}
+.baf-card.next .ti,.moto-block .ti{border-color:rgba(244,239,231,.45);color:rgba(244,239,231,.85)}
+#tt{--ax:50%;position:fixed;left:0;top:0;z-index:300;width:min(320px,calc(100vw - 24px));padding:16px 18px 17px;border-radius:16px;background:var(--ink-2);color:var(--cream);box-shadow:0 2px 6px rgba(11,12,14,.2),0 20px 48px rgba(11,12,14,.34);font:400 14px/1.5 var(--sans);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px) scale(.96);transform-origin:var(--ax) 100%;transition:opacity .22s cubic-bezier(.22,.61,.36,1),transform .22s cubic-bezier(.22,.61,.36,1),visibility .22s}
+#tt:after{content:"";position:absolute;left:var(--ax);bottom:-5px;width:12px;height:12px;margin-left:-6px;background:var(--ink-2);border-radius:2px;transform:rotate(45deg)}
+#tt.up{transform:translateY(-8px) scale(.96);transform-origin:var(--ax) 0}
+#tt.up:after{bottom:auto;top:-5px}
+#tt.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#tt b{display:block;margin-bottom:6px;color:var(--gold);font:700 15.5px/1.25 var(--display);letter-spacing:-.01em}
+#tt p{position:relative;z-index:1;color:rgba(244,239,231,.86)}
+@media (prefers-reduced-motion:reduce){.ti,#tt{transition:none}}
+.level-card:nth-child(3) .ti{border-color:rgba(244,239,231,.45);color:rgba(244,239,231,.85)}
+@media (max-width:760px){.card-grid,.card-grid-3,.platform-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:4px 0;border:0;text-align:right}
+  .tbl td:before{content:attr(data-k);flex:none;max-width:45%;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--text-dim)}
+  #lang{top:12px}
+}
+
+:root{--bg2:var(--card-solid);--bg3:rgba(21,16,12,.05);--border:var(--line);--border-bright:var(--line-2);--heading:var(--ink);
+--accent:var(--ink);--accent-rgb:21,16,12;--accent-dim:rgba(253,213,6,.2);--accent-border:rgba(230,190,0,.6);--on-accent:#f4efe7;
+--green:#7a5c00;--green-rgb:253,213,6;--green-dim:rgba(253,213,6,.2);--green-border:rgba(230,190,0,.55);
+--red:#c8321d;--red-rgb:240,67,46;--red-dim:rgba(240,67,46,.07);--red-border:rgba(240,67,46,.3);--orange:#c8321d;
+--blue:#4b5a65;--blue-dim:rgba(194,204,210,.35);--blue-border:rgba(194,204,210,.95);
+--purple:#5d5866;--purple-dim:rgba(194,204,210,.3);--purple-border:rgba(194,204,210,.9);--teal:var(--ink);
+--gray-dim:rgba(21,16,12,.05);--gray-border:rgba(21,16,12,.16)}
+.step>.ru,.step>.uk{min-width:0}
+.step a{color:var(--ink);text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px}
+.step img{max-width:100%;height:auto}
+.step pre,.step code{font-family:var(--mono)}
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.section-eyebrow:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+.section-title{font:700 clamp(28px,3.8vw,40px)/1.08 var(--display);letter-spacing:-.03em;color:var(--ink);margin:0 0 20px}
+.section-title br{display:none}
+.section-title em{font-style:normal;margin-left:.25em;padding:0 .14em;border-radius:6px;background:var(--gold);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.section-desc{max-width:640px;margin:0 0 28px;font-size:16px;line-height:1.55;color:var(--text-mid)}
+.h2{position:relative;margin:36px 0 16px;padding-left:14px;font:700 21px/1.25 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:3px;border-radius:3px;background:var(--gold)}
+.h3{margin:28px 0 12px;font:700 17px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.p-body{margin-bottom:14px;font-size:15px;line-height:1.65;color:var(--text-mid)}
+.p-body strong,.step-text strong,.card-body strong,.note strong,.output-box-text strong{color:var(--ink);font-weight:600}
+.card{padding:20px;margin-bottom:16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);display:block;transition:border-color .2s}
+.card:hover{border-color:var(--line-2)}
+.card[onclick]{cursor:pointer}
+.card-title{margin-bottom:8px;font:700 16px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.card-body{font-size:14px;line-height:1.6;color:var(--text-mid)}
+.card-body p{margin-bottom:8px}
+.note{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9);font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.note-icon{flex:none;font-size:17px;line-height:1.4}
+.note-warning{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(240,67,46,.07);border:1px solid rgba(240,67,46,.28);font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.note-warning-icon{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(240,67,46,.28);font-size:16px}
+.note-warning strong{display:block;margin-bottom:4px;font:700 15.5px/1.3 var(--display);color:var(--ink)}
+.formula-big{margin:24px 0;padding:28px 24px;border-radius:18px;background:var(--ink-2);color:var(--cream);text-align:center;box-shadow:0 14px 34px rgba(21,16,12,.18)}
+.formula-big-label{margin-bottom:14px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.formula-big-main{margin-bottom:12px;font:700 clamp(17px,2.4vw,22px)/1.35 var(--display);letter-spacing:-.01em;color:var(--cream)}
+.formula-big-main span{margin:0 6px;color:var(--gold)}
+.formula-big-sub{font-size:14px;line-height:1.6;color:rgba(244,239,231,.7)}
+.formula{margin:14px 0;padding:16px 18px;border-radius:14px;background:var(--ink-2);color:rgba(244,239,231,.86);font:500 13px/1.7 var(--mono);white-space:pre-wrap}
+.steps-list{display:grid;gap:10px}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-dot{flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:600 11px var(--mono)}
+.step-text{padding-top:2px;font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);border:0;font:600 12px/1.4 var(--sans);color:var(--ink)}
+.tag-accent,.tag-green{background:rgba(var(--gold-rgb),.45)}
+.tag-blue,.tag-purple{background:rgba(var(--cool-rgb),.6)}
+.result-box{padding:16px 18px;border-radius:16px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);font-size:14.5px;line-height:1.6;color:var(--ink)}
+.result-label{margin-bottom:6px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.compare-grid,.vs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.pullquote{display:flex;gap:16px;align-items:flex-start;margin:16px 0;padding:20px 22px;border-radius:18px;background:var(--ink-2);color:var(--cream)}
+.pullquote-mark{flex:none;font:800 48px/.8 var(--display);color:var(--gold)}
+.pullquote-body{flex:1;display:grid;gap:10px}
+.pullquote-text{font-size:16px;font-weight:500;line-height:1.6;color:var(--cream)}
+.pullquote-author{display:flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pullquote-author:before{content:"";width:18px;height:1px;background:var(--gold)}
+.step-header{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.step-header-num{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ink-2);color:var(--gold);font:700 22px var(--display)}
+.step-header-content{flex:1;min-width:0}
+.step-header-title{margin-bottom:6px;font:700 clamp(24px,3.4vw,34px)/1.1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.step-header-time{display:inline-flex;margin-bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font:500 11px var(--mono);color:var(--ink)}
+.step-header-desc{margin-bottom:12px;font-size:15px;line-height:1.6;color:var(--text-mid)}
+.step-header-quote{margin-bottom:16px;padding:14px 18px;border-radius:16px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);font-size:15px;font-weight:500;line-height:1.6;color:var(--ink)}
+.step-header-tools{display:flex;flex-wrap:wrap;gap:8px}
+.step-tool-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fff!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;font-size:13px;font-weight:600;text-decoration:none;transition:transform .2s}
+.step-tool-badge:hover{transform:translateY(-1px)}
+.output-box{margin:24px 0;padding:20px 22px;border-radius:18px;background:var(--gold);color:var(--ink)}
+.output-box-label{display:flex;align-items:center;gap:12px;margin-bottom:8px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.output-box-label:after{content:"";flex:1;height:1px;background:rgba(21,16,12,.25)}
+.output-box-text{font-size:15px;line-height:1.6;color:var(--ink)}
+.action-block{margin:20px 0;padding:24px;border-radius:18px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55)}
+.prompt-box{margin:12px 0;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.prompt-box.open{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 10px 30px rgba(var(--gold-rgb),.12)}
+.prompt-box-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;user-select:none}
+.prompt-box-title,.prompt-box-title strong{font:700 15px/1.35 var(--display)!important;letter-spacing:-.01em;color:var(--ink)!important}
+.prompt-copy-btn{flex:none;padding:7px 14px;border-radius:999px;border:0;background:var(--ink-2);color:var(--cream);font:600 12.5px var(--sans);cursor:pointer;transition:transform .2s}
+.prompt-copy-btn:hover{transform:translateY(-1px)}
+.prompt-copy-btn.copied{background:var(--gold);color:var(--ink)}
+.prompt-box-header [id$="Icon"]{width:26px!important;height:26px!important;border-radius:50%!important;background:none!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;font:400 17px/1 var(--sans)!important}
+.prompt-box.open [id$="Icon"]{background:var(--gold)!important;border-color:var(--gold)!important}
+.prompt-box-body{display:none}
+.prompt-box.open .prompt-box-body{display:block;max-height:560px!important;overflow:auto!important}
+.prompt-box-body pre{margin:0;padding:16px 18px;border-top:1px solid var(--line);background:var(--ink-2);color:rgba(244,239,231,.88);font:500 13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.dr-ex,.faq-a{color:var(--text-mid)!important}
+.rmp{display:grid;grid-template-columns:3fr 4fr 3fr 4fr;gap:14px}
+.rmp-c{min-width:0;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.rmp-c:hover{transform:translateY(-3px)}
+.rmp-bar{height:10px;border-radius:10px;background:rgba(21,16,12,.12);overflow:hidden}
+.rmp-bar i{display:block;height:100%;border-radius:10px;background:var(--gold);transform-origin:left;animation:rmpGrow 1.1s cubic-bezier(.22,.61,.36,1) .2s both}
+@keyframes rmpGrow{from{transform:scaleX(0)}}
+.rmp-n{display:flex;justify-content:space-around;margin:6px 0 16px;font:500 10.5px var(--mono);color:var(--text-dim)}
+.rmp-n .on{padding:0 5px;border-radius:4px;background:var(--gold);color:var(--ink)}
+.rmp-k{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.rmp-c b{display:block;margin:4px 0 6px;font:700 15px/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.rmp-c p{font-size:13px;line-height:1.45;font-weight:500;color:var(--ink)}
+.rmp-dots{display:inline-flex;gap:3px;margin-left:8px;vertical-align:1px}
+.rmp-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.rmp-dot.br{background:#c9a27a}.rmp-dot.sv{background:#aab4bb}.rmp-dot.gd{background:#e6be00}
+.rmp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font:500 10.5px var(--mono);letter-spacing:.04em;color:var(--text-dim)}
+.rmp-leg>span{display:inline-flex;align-items:center;gap:6px}
+.rmp-here{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--ink-2);color:var(--gold);font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:600px){.rmp{grid-template-columns:minmax(0,1fr);gap:20px}}
+.btn i{transition:transform .2s}.btn:hover i{transform:translateX(2px)}
+.step [onmouseover]{transition:background .2s,border-color .2s,transform .2s}
+@media (max-width:760px){
+  .compare-grid,.vs-grid{grid-template-columns:minmax(0,1fr)}
+  .step [style*="grid-template-columns:repeat(3"],.step [style*="grid-template-columns:1fr 1fr"],.step [style*="grid-template-columns: 1fr 1fr"],.step [style*="repeat(2"]{grid-template-columns:minmax(0,1fr)!important}
+  .step [style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
+  .step [style*="margin-right:36px"]{margin-right:16px!important}
+  .step [style*="padding:24px 28px"],.step [style*="padding:28px"]{padding:16px!important}
+  .step [style*="gap:20px;align-items:flex-start"]{gap:12px!important}
+}
+@media (max-width:560px){
+  .step-header{gap:12px}.step-header-num{width:40px;height:40px;font-size:18px}
+  .prompt-box-header{flex-wrap:wrap}
+  .formula-big{padding:22px 16px}
+}
+
+/* компоненты гайда Воркшопа №3 */
+.warn{ display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: rgba(239,68,68,0.04); border: 1px solid rgba(239,68,68,0.2); border-left: 3px solid var(--red); border-radius: 8px; font-size: 13.5px; color: var(--text-mid); line-height: 1.65; }
+.tag-gray{ background: var(--gray-dim); border: 1px solid var(--gray-border); color: var(--text-mid); }
+.vs-card{ background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.vs-card-icon{ font-size: 32px; margin-bottom: 10px; line-height: 1; }
+.vs-card-title{ font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--heading); margin-bottom: 10px; }
+.vs-card-body{ font-size: 13.5px; color: var(--text-mid); line-height: 1.65; }
+.cta-btn{ display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--accent); color: var(--on-accent); border-radius: 10px; font-family: var(--display); font-weight: 800; font-size: 14px; text-decoration: none; letter-spacing: 0.02em; transition: transform 0.15s, box-shadow 0.15s; border: none; cursor: pointer; }
+.cta-btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 24px rgba(245,158,11,0.25); }
+.prompt-header{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+.prompt-title{ font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--heading); flex: 1; }
+.prompt-label{ font-size: 11px; color: var(--blue); padding: 4px 10px; background: rgba(59,130,246,0.1); border: 1px solid var(--blue-border); border-radius: 20px; white-space: nowrap; }
+.prompt-code-wrapper{ position: relative; }
+.prompt-code{ font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--text); white-space: pre-wrap; word-break: break-word; margin-bottom: 14px; }
+.prompt-footer{ font-size: 12.5px; color: var(--text-dim); line-height: 1.6; padding-top: 14px; border-top: 1px solid var(--border); }
+.copy-btn{ position: absolute; top: 0; right: 0; padding: 6px 12px; background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 6px; color: var(--accent); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.copy-btn:hover{ background: var(--accent); color: var(--on-accent); }
+.path-flow{ display:flex; flex-direction:column; gap:10px; }
+.path-row{ display:grid; grid-template-columns:48px 1.5fr 1.1fr 1.1fr; gap:16px; align-items:center; }
+.path-head{ padding:0 20px 4px; }
+.path-col-label{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-dim); }
+.path-card{ background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:15px 20px; transition:border-color .2s; }
+.path-card:hover{ border-color:var(--accent-border); }
+.path-num{ width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05)); border:1px solid var(--accent-border); display:flex; align-items:center; justify-content:center; font-family:'Unbounded',sans-serif; font-weight:800; font-size:13px; color:var(--accent); }
+.path-task{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:14px; color:var(--heading); line-height:1.3; }
+.path-task-sub{ display:block; font-family:'Manrope',sans-serif; font-weight:400; font-size:12px; color:var(--text-dim); margin-top:5px; line-height:1.5; }
+.path-tool{ font-size:13.5px; color:var(--accent); }
+.path-ckp{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:14px; color:var(--accent); line-height:1.3; }
+.path-ckp-sub{ display:block; font-family:'Manrope',sans-serif; font-weight:400; font-size:11px; color:var(--text-dim); margin-top:2px; }
+.path-arrow{ text-align:center; color:var(--accent); font-size:15px; opacity:0.6; }
+.path-converter{ background:linear-gradient(135deg, rgba(245,158,11,0.06), rgba(245,158,11,0.02)); border:1px solid var(--accent-border); border-radius:12px; padding:16px 20px; text-align:center; }
+.path-converter-title{ font-family:'Unbounded',sans-serif; font-weight:800; font-size:15px; color:var(--accent); margin-bottom:11px; }
+.path-converter-tags{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+@media (max-width:900px){.path-row{ grid-template-columns:34px 1fr; row-gap:4px; }.path-head{ display:none; }.path-tool, .path-ckp{ grid-column:2; }}
+.prompt-block{margin:20px 0;padding:20px}.prompt-block .prompt-code{color:rgba(244,239,231,.9)}.prompt-block .prompt-title{color:var(--cream)}.prompt-block .prompt-label{color:var(--gold);background:transparent;border-color:rgba(253,213,6,.45)}.prompt-block .prompt-footer{color:rgba(244,239,231,.6);border-color:rgba(244,239,231,.14)}.prompt-block .copy-btn{background:var(--gold);color:var(--ink);border-color:var(--gold)}.prompt-block .note{background:rgba(244,239,231,.07);border-color:rgba(244,239,231,.14);color:rgba(244,239,231,.82)}.prompt-block .note strong{color:var(--cream)}.prompt-block a{color:var(--gold)}a.cta-btn,.step a.cta-btn{background:var(--gold);color:var(--ink)!important;text-decoration:none}a.cta-btn:hover{box-shadow:0 8px 24px rgba(253,213,6,.35)}@media (max-width:640px){.bwa{flex-direction:column}.bwa>div{border-right:0!important;border-bottom:1px solid var(--border)}.await{grid-template-columns:minmax(0,1fr)!important}}
+
+@media (max-width:700px){.path-row{grid-template-columns:28px 1fr!important}.path-row>:nth-child(n+3){grid-column:2}.path-head{display:none!important}.vs-grid{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<button type="button" class="menu-btn" id="menu"><span></span><span class="ru">Меню</span><span class="uk">Меню</span><b id="menuNum"></b></button>
+<div id="lang" role="group" aria-label="Мова / Язык"><button type="button" data-lang="uk" aria-pressed="false">UA</button><button type="button" data-lang="ru" aria-pressed="true">RU</button></div>
+<div class="overlay" id="ov"></div>
+<div class="layout">
+  <aside class="sidebar" id="side">
+    <div class="sidebar-brand">
+      <span class="topnav"><span class="topnav-on">AI · Оператор</span><span class="topnav-beam"></span><span class="topnav-off">Воркшоп №3</span></span>
+      <p class="sidebar-sub"><span class="ru">Упаковка: ДНК клиента и оффер</span><span class="uk">Пакування: ДНК клієнта та офер</span></p>
+      <div class="sidebar-progress"><i id="sideFill"></i></div>
+    </div>
+    <nav class="sidebar-nav"><p class="nav-group"><span class="ru">Старт</span><span class="uk">Старт</span></p><button type="button" class="nav-item" data-go="0"><span class="nav-num">01</span><span><span class="ru">Обзор</span><span class="uk">Огляд</span></span></button><p class="nav-group"><span class="ru">Часть 1 – ДНК клиента</span><span class="uk">Частина 1 – ДНК клієнта</span></p><button type="button" class="nav-item" data-go="1"><span class="nav-num">02</span><span><span class="ru">ДНК клиента</span><span class="uk">ДНК клієнта</span></span></button><button type="button" class="nav-item" data-go="2"><span class="nav-num">03</span><span><span class="ru">Путь A: CustDev</span><span class="uk">Шлях A: CustDev</span></span></button><button type="button" class="nav-item" data-go="3"><span class="nav-num">04</span><span><span class="ru">Путь B: Deep Research</span><span class="uk">Шлях B: Deep Research</span></span></button><p class="nav-group"><span class="ru">Часть 2 – Оффер</span><span class="uk">Частина 2 – Оффер</span></p><button type="button" class="nav-item" data-go="4"><span class="nav-num">05</span><span><span class="ru">Оффер по Хормози</span><span class="uk">Оффер за Хормозі</span></span></button><button type="button" class="nav-item" data-go="5"><span class="nav-num">06</span><span><span class="ru">Прототип лендинга</span><span class="uk">Прототип лендінгу</span></span></button><button type="button" class="nav-item" data-go="6"><span class="nav-num">07</span><span><span class="ru">Финальная формула</span><span class="uk">Фінальна формула</span></span></button><p class="nav-group"><span class="ru">Продвинутый уровень</span><span class="uk">Просунутий рівень</span></p><button type="button" class="nav-item" data-go="7"><span class="nav-num">08</span><span><span class="ru">Продвинутый уровень</span><span class="uk">Просунутий рівень</span></span></button><p class="nav-group"><span class="ru">Практика и справочник</span><span class="uk">Практика і довідник</span></p><button type="button" class="nav-item" data-go="8"><span class="nav-num">09</span><span><span class="ru">Задание для внедрения</span><span class="uk">Завдання для впровадження</span></span></button><button type="button" class="nav-item" data-go="9"><span class="nav-num">10</span><span><span class="ru">Ресурсы</span><span class="uk">Ресурси</span></span></button><button type="button" class="nav-item" data-go="10"><span class="nav-num">11</span><span><span class="ru">Что дальше</span><span class="uk">Що далі</span></span></button></nav>
+  </aside>
+  <main class="main"><div class="wrap">
+    <header class="hero" id="hero">
+      <p class="eyebrow"><span class="ru">Воркшоп №3</span><span class="uk">Воркшоп №3</span></p>
+      <h1 class="hero-title"><span class="ru">Упаковка продукта</span><span class="uk">Пакування продукту</span></h1>
+      <span class="hero-sub"><span class="ru">От анализа аудитории до готового оффера и ТЗ на лендинг</span><span class="uk">Від аналізу аудиторії до готового оферу і ТЗ на лендинг</span></span>
+      <p class="hero-lead"><span class="ru">Соберем вместе ДНК бизнеса, Deep Research и ИИ-ассистентов, чтобы сделать за пару часов то, на что у агентств уходят недели. На выходе – <strong>1 аудитория + 1 боль + 1 продукт</strong>, подтвержденные данными.</span><span class="uk">Зберемо разом ДНК бізнесу, Deep Research та ШІ-асистентів, щоб зробити за пару годин те, на що в агенцій ідуть тижні. На виході – <strong>1 аудиторія + 1 біль + 1 продукт</strong>, підтверджені даними.</span></p>
+      <div class="hero-facts">
+        <div class="fact"><p class="fact-k"><span class="ru">2 ассистента</span><span class="uk">2 асистенти</span></p><p class="fact-v"><span class="ru">«ДНК клиента» и «Offer by Alex Hormozi»</span><span class="uk">«ДНК клієнта» та «Offer by Alex Hormozi»</span></p></div>
+        <div class="fact"><p class="fact-k"><span class="ru">10 блоков</span><span class="uk">10 блоків</span></p><p class="fact-v"><span class="ru">текстовый прототип лендинга – готовое ТЗ на сайт</span><span class="uk">текстовий прототип лендингу – готове ТЗ на сайт</span></p></div>
+        <div class="fact"><p class="fact-k"><span class="ru">4-5 часов</span><span class="uk">4-5 годин</span></p><p class="fact-v"><span class="ru">вместо месяца работы и от 5,000&nbsp;$ на агентство</span><span class="uk">замість місяця роботи і від 5,000&nbsp;$ на агенцію</span></p></div>
+      </div>
+    </header>
+    <div class="glass bar"><button type="button" class="arrow" id="prev" aria-label="Назад">←</button><div class="track" id="track"></div><span class="count" id="count"></span><button type="button" class="arrow" id="next" aria-label="Дальше">→</button></div>
+<article class="glass step" data-step="0" data-id="home" hidden>
+<div class="ru">
+  <h1 class="section-title">Маркетинг и упаковка:<br><em>От анализа ЦА до упакованного оффера</em></h1>
+  <p class="section-desc">Сегодня все навыки с предыдущих воркшопов – ассистенты, промптинг, Deep Research – складываются в одну цепочку. На выходе: готовый оффер и прототип лендинга, валидированные данными аудитории.</p>
+
+  <div class="h3">🛠 Инструменты модуля</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;">
+    <a href="https://claude.ai" target="_blank" class="tag tag-accent" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex:none"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Projects</a>
+    <a href="https://gemini.google.com" target="_blank" class="tag tag-accent" style="text-decoration:none;">Google Gems</a>
+    <a href="https://notebooklm.google.com" target="_blank" class="tag tag-blue" style="text-decoration:none;">NotebookLM</a>
+    <a href="https://www.perplexity.ai" target="_blank" class="tag tag-green" style="text-decoration:none;">Perplexity</a>
+    <a href="https://chatgpt.com" target="_blank" class="tag tag-accent" style="text-decoration:none;">ChatGPT</a>
+    <a href="https://desktop.telegram.org" target="_blank" class="tag tag-gray" style="text-decoration:none;">Telegram Desktop</a>
+  </div>
+
+  <div class="h2">&#128506; Путь воркшопа: от задачи к результату</div>
+    <p class="p-body">Под каждую задачу – свой инструмент. Каждый шаг дает конкретный результат (ЦКП).</p>
+  
+    <div class="path-flow" style="margin:28px 0;">
+      <div class="path-row path-head">
+        <div></div>
+        <div class="path-col-label">Задача</div>
+        <div class="path-col-label">Инструмент</div>
+        <div class="path-col-label">ЦКП</div>
+      </div>
+  
+      <div class="path-row path-card">
+        <div class="path-num">1</div>
+        <div class="path-task">Принять решение / Сделать стратегию</div>
+        <div class="path-tool">&#128269; Deep Research</div>
+        <div class="path-ckp">1-1-1 <span class="path-ckp-sub">(1 ниша, 1 продукт, 1 аудитория)</span></div>
+      </div>
+      <div class="path-arrow">&#8595;</div>
+  
+      <div class="path-row path-card">
+        <div class="path-num">2</div>
+        <div class="path-task">Сделать детальное описание ЦА<span class="path-task-sub">&bull; Искусственные данные (DR)<br>&bull; Кастдевы (реальные данные)</span></div>
+        <div class="path-tool" style="color:var(--purple);">&#129504; <a href="https://claude.ai" target="_blank" style="color:var(--purple);">ИИ-Ассистент</a></div>
+        <div class="path-ckp">ДНК Клиента</div>
+      </div>
+      <div class="path-arrow">&#8595;</div>
+  
+      <div class="path-row path-card">
+        <div class="path-num">3</div>
+        <div class="path-task">Сделать оффер</div>
+        <div class="path-tool">&#9889; ИИ-Ассистент (Hormozi)</div>
+        <div class="path-ckp">Готовое ТЗ на сайт / презу</div>
+      </div>
+      <div class="path-arrow">&#8595;</div>
+  
+      <div class="path-converter">
+        <div class="path-converter-title">Конвертер</div>
+        <div class="path-converter-tags">
+          <span class="tag tag-gray">VSL (видео)</span>
+          <span class="tag tag-gray">Презентация</span>
+          <span class="tag tag-gray">Сайт / Лендинг</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- Уровни пирамиды -->
+  <div class="h3">📦 Уровни «пирамиды»</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:28px;">
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--gray-dim);border:1px solid var(--gray-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--text-mid);flex-shrink:0;">0</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">Контекст о себе</div>
+        <div style="font-size:12px;color:var(--text-dim);"><a href="https://claude.ai" target="_blank" style="color:var(--text-dim);">Claude Project</a> / <a href="https://notebooklm.google.com" target="_blank" style="color:var(--text-dim);">NotebookLM</a></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--green-dim);border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--green);flex-shrink:0;">1</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">Стратегия + Решение</div>
+        <div style="font-size:12px;color:var(--text-dim);">Deep Research → 1-1-1</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);flex-shrink:0;">2</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">ДНК Клиента</div>
+        <div style="font-size:12px;color:var(--text-dim);">Ассистент + CustDev / Deep Research</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);flex-shrink:0;">3</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">Оффер</div>
+        <div style="font-size:12px;color:var(--text-dim);">Ассистент (Hormozi) → ТЗ на сайт</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--blue-dim);border:1px solid var(--blue-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--blue);flex-shrink:0;">4</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">Конвертер</div>
+        <div style="font-size:12px;color:var(--text-dim);">VSL, Презентация, Сайт</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h3">📍 Что тебя ждет</div>
+  <div class="await" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:32px;">
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div style="font-size:28px;margin-bottom:8px;">🧬</div>
+      <div class="card-title">ДНК клиента</div>
+      <div class="card-body">Глубокий анализ целевой аудитории: сегменты, портреты, цитаты, боли, желания – все в одном документе.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--green);">
+      <div style="font-size:28px;margin-bottom:8px;">💎</div>
+      <div class="card-title">Оффер по Хормози</div>
+      <div class="card-body">Продающее предложение по методологии $100M Offers – от формулы ценности до адаптации под твой стиль.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--blue);">
+      <div style="font-size:28px;margin-bottom:8px;">🖥</div>
+      <div class="card-title">Прототип лендинга</div>
+      <div class="card-body">Текстовый прототип из 10 блоков – готовое ТЗ для следующего модуля, где мы превратим его в сайт.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--purple);">
+      <div style="font-size:28px;margin-bottom:8px;">🔬</div>
+      <div class="card-title">Cross-check</div>
+      <div class="card-body">Верификация оффера и лендинга данными аудитории. Ничего не на глазок – все подтверждено ДНК.</div>
+    </div>
+  </div>
+
+  <!-- Было / Стало -->
+  <div class="bwa" style="display:flex;gap:0;align-items:stretch;margin-bottom:28px;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+    <div style="flex:1;background:rgba(239,68,68,0.06);border-right:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">🎯</div>
+      <div style="font-family:var(--display);font-weight:800;font-size:12px;color:#ef4444;">Было</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">Оффер «для всех».<br>Пишем о себе, не о клиенте.<br>Копируем конкурентов.<br>Неделями ждем лендинг.</div>
+    </div>
+    <div style="flex:1;background:rgba(245,158,11,0.06);border-right:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">⚡</div>
+      <div style="font-family:var(--display);font-weight:800;font-size:12px;color:var(--accent);">После этого воркшопа</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">Оффер бьет в конкретный сегмент.<br>Говоришь на языке клиента.<br>Знаешь возражения заранее.<br>Прототип за 30 минут.</div>
+    </div>
+    <div style="flex:1;background:rgba(34,197,94,0.06);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">🏗️</div>
+      <div style="font-family:var(--display);font-weight:800;font-size:12px;color:var(--green);">Дальше</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">Из текста – в сайт с дизайном.<br>AI-фото, анимации, деплой.<br>Все – голосом, без дизайнера.</div>
+    </div>
+  </div>
+
+  <!-- Прогресс модулей -->
+  <div style="margin-bottom:24px;"><div style="font-family:var(--display);font-weight:800;font-size:28px;color:var(--heading);margin-bottom:6px;">Твой прогресс</div><div style="width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:28px;"></div><div class="rmp"><div class="rmp-c"><div class="rmp-bar"><i style="width:100%"></i></div><div class="rmp-n"><span>✦</span><span>✦</span><span>✦</span></div><span class="rmp-k">Старт<span class="rmp-dots"><span class="rmp-dot br" title="Bronze"></span><span class="rmp-dot sv" title="Silver"></span><span class="rmp-dot gd" title="Gold"></span></span></span><b>Подготовка</b><p>Нейросети установлены</p></div><div class="rmp-c"><div class="rmp-bar"><i style="width:62%"></i></div><div class="rmp-n"><span>1</span><span>2</span><span class="on">3</span><span>4</span></div><span class="rmp-k">Уровень 1<span class="rmp-dots"><span class="rmp-dot br" title="Bronze"></span><span class="rmp-dot sv" title="Silver"></span><span class="rmp-dot gd" title="Gold"></span></span></span><b>Маркетинг и сайты</b><p>Первая услуга: AI-сайты</p><span class="rmp-here">Ты здесь · Маркетинг</span></div><div class="rmp-c"><div class="rmp-bar"><i style="width:0"></i></div><div class="rmp-n"><span>5</span><span>6</span><span>7</span></div><span class="rmp-k">Уровень 2<span class="rmp-dots"><span class="rmp-dot sv" title="Silver"></span><span class="rmp-dot gd" title="Gold"></span></span></span><b>Контент-завод</b><p>+3 услуги в прайсе</p></div><div class="rmp-c"><div class="rmp-bar"><i style="width:0"></i></div><div class="rmp-n"><span>8</span><span>9</span><span>10</span><span>11</span></div><span class="rmp-k">Уровень 3<span class="rmp-dots"><span class="rmp-dot gd" title="Gold"></span></span></span><b>Клиенты и продажи</b><p>7 услуг, клиент доведен до оплаты</p></div></div><div class="rmp-leg"><span><span class="rmp-dot br"></span>Bronze</span><span><span class="rmp-dot sv"></span>Silver</span><span><span class="rmp-dot gd"></span>Gold</span></div></div></div>
+<div class="uk">
+  <h1 class="section-title">Маркетинг і упаковка:<br><em>Від аналізу ЦА до упакованого оффера</em></h1>
+  <p class="section-desc">Сьогодні всі навички з попередніх воркшопів – асистенти, промптинг, Deep Research – складаються в один ланцюжок. На виході: готовий оффер і прототип лендінгу, валідовані даними аудиторії.</p>
+
+  <div class="h3">🛠 Інструменти модуля</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;">
+    <a href="https://claude.ai" target="_blank" class="tag tag-accent" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex:none"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Projects</a>
+    <a href="https://gemini.google.com" target="_blank" class="tag tag-accent" style="text-decoration:none;">Google Gems</a>
+    <a href="https://notebooklm.google.com" target="_blank" class="tag tag-blue" style="text-decoration:none;">NotebookLM</a>
+    <a href="https://www.perplexity.ai" target="_blank" class="tag tag-green" style="text-decoration:none;">Perplexity</a>
+    <a href="https://chatgpt.com" target="_blank" class="tag tag-accent" style="text-decoration:none;">ChatGPT</a>
+    <a href="https://desktop.telegram.org" target="_blank" class="tag tag-gray" style="text-decoration:none;">Telegram Desktop</a>
+  </div>
+
+  <div class="h2">&#128506; Шлях воркшопу: від задачі до результату</div>
+    <p class="p-body">Під кожну задачу – свій інструмент. Кожен крок дає конкретний результат (ЦКП).</p>
+  
+    <div class="path-flow" style="margin:28px 0;">
+      <div class="path-row path-head">
+        <div></div>
+        <div class="path-col-label">Задача</div>
+        <div class="path-col-label">Інструмент</div>
+        <div class="path-col-label">ЦКП</div>
+      </div>
+  
+      <div class="path-row path-card">
+        <div class="path-num">1</div>
+        <div class="path-task">Прийняти рішення / Зробити стратегію</div>
+        <div class="path-tool">&#128269; Deep Research</div>
+        <div class="path-ckp">1-1-1 <span class="path-ckp-sub">(1 ніша, 1 продукт, 1 аудиторія)</span></div>
+      </div>
+      <div class="path-arrow">&#8595;</div>
+  
+      <div class="path-row path-card">
+        <div class="path-num">2</div>
+        <div class="path-task">Зробити детальний опис ЦА<span class="path-task-sub">&bull; Штучні дані (DR)<br>&bull; Кастдеви (реальні дані)</span></div>
+        <div class="path-tool" style="color:var(--purple);">&#129504; <a href="https://claude.ai" target="_blank" style="color:var(--purple);">ШІ-Асистент</a></div>
+        <div class="path-ckp">ДНК Клієнта</div>
+      </div>
+      <div class="path-arrow">&#8595;</div>
+  
+      <div class="path-row path-card">
+        <div class="path-num">3</div>
+        <div class="path-task">Зробити оффер</div>
+        <div class="path-tool">&#9889; ШІ-Асистент (Hormozi)</div>
+        <div class="path-ckp">Готове ТЗ на сайт / презу</div>
+      </div>
+      <div class="path-arrow">&#8595;</div>
+  
+      <div class="path-converter">
+        <div class="path-converter-title">Конвертер</div>
+        <div class="path-converter-tags">
+          <span class="tag tag-gray">VSL (відео)</span>
+          <span class="tag tag-gray">Презентація</span>
+          <span class="tag tag-gray">Сайт / Лендінг</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- Уровни пирамиды -->
+  <div class="h3">📦 Рівні «піраміди»</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:28px;">
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--gray-dim);border:1px solid var(--gray-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--text-mid);flex-shrink:0;">0</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">Контекст про себе</div>
+        <div style="font-size:12px;color:var(--text-dim);"><a href="https://claude.ai" target="_blank" style="color:var(--text-dim);">Claude Project</a> / <a href="https://notebooklm.google.com" target="_blank" style="color:var(--text-dim);">NotebookLM</a></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--green-dim);border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--green);flex-shrink:0;">1</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">Стратегія + Рішення</div>
+        <div style="font-size:12px;color:var(--text-dim);">Deep Research → 1-1-1</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);flex-shrink:0;">2</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">ДНК Клієнта</div>
+        <div style="font-size:12px;color:var(--text-dim);">Асистент + CustDev / Deep Research</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);flex-shrink:0;">3</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">Оффер</div>
+        <div style="font-size:12px;color:var(--text-dim);">Асистент (Hormozi) → ТЗ на сайт</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;">
+      <div style="width:32px;height:32px;border-radius:7px;background:var(--blue-dim);border:1px solid var(--blue-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:13px;color:var(--blue);flex-shrink:0;">4</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);">Конвертер</div>
+        <div style="font-size:12px;color:var(--text-dim);">VSL, Презентація, Сайт</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h3">📍 Що на тебе чекає</div>
+  <div class="await" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:32px;">
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div style="font-size:28px;margin-bottom:8px;">🧬</div>
+      <div class="card-title">ДНК клієнта</div>
+      <div class="card-body">Глибокий аналіз цільової аудиторії: сегменти, портрети, цитати, болі, бажання – усе в одному документі.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--green);">
+      <div style="font-size:28px;margin-bottom:8px;">💎</div>
+      <div class="card-title">Оффер за Хормозі</div>
+      <div class="card-body">Продаюча пропозиція за методологією $100M Offers – від формули цінності до адаптації під твій стиль.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--blue);">
+      <div style="font-size:28px;margin-bottom:8px;">🖥</div>
+      <div class="card-title">Прототип лендінгу</div>
+      <div class="card-body">Текстовий прототип з 10 блоків – готове ТЗ для наступного модуля, де ми перетворимо його на сайт.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--purple);">
+      <div style="font-size:28px;margin-bottom:8px;">🔬</div>
+      <div class="card-title">Cross-check</div>
+      <div class="card-body">Верифікація оффера і лендінгу даними аудиторії. Нічого на око – усе підтверджено ДНК.</div>
+    </div>
+  </div>
+
+  <!-- Было / Стало -->
+  <div class="bwa" style="display:flex;gap:0;align-items:stretch;margin-bottom:28px;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+    <div style="flex:1;background:rgba(239,68,68,0.06);border-right:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">🎯</div>
+      <div style="font-family:var(--display);font-weight:800;font-size:12px;color:#ef4444;">Було</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">Оффер «для всіх».<br>Пишемо про себе, а не про клієнта.<br>Копіюємо конкурентів.<br>Тижнями чекаємо лендінг.</div>
+    </div>
+    <div style="flex:1;background:rgba(245,158,11,0.06);border-right:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">⚡</div>
+      <div style="font-family:var(--display);font-weight:800;font-size:12px;color:var(--accent);">Після цього воркшопу</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">Оффер влучає в конкретний сегмент.<br>Говориш мовою клієнта.<br>Знаєш заперечення заздалегідь.<br>Прототип за 30 хвилин.</div>
+    </div>
+    <div style="flex:1;background:rgba(34,197,94,0.06);padding:20px;display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:28px;">🏗️</div>
+      <div style="font-family:var(--display);font-weight:800;font-size:12px;color:var(--green);">Далі</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.5;">З тексту – у сайт з дизайном.<br>AI-фото, анімації, деплой.<br>Усе – голосом, без дизайнера.</div>
+    </div>
+  </div>
+
+  <!-- Прогресс модулей -->
+  <div style="margin-bottom:24px;"><div style="font-family:var(--display);font-weight:800;font-size:28px;color:var(--heading);margin-bottom:6px;">Твій прогрес</div><div style="width:40px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:28px;"></div><div class="rmp"><div class="rmp-c"><div class="rmp-bar"><i style="width:100%"></i></div><div class="rmp-n"><span>✦</span><span>✦</span><span>✦</span></div><span class="rmp-k">Старт<span class="rmp-dots"><span class="rmp-dot br" title="Bronze"></span><span class="rmp-dot sv" title="Silver"></span><span class="rmp-dot gd" title="Gold"></span></span></span><b>Підготовка</b><p>Нейромережі встановлені</p></div><div class="rmp-c"><div class="rmp-bar"><i style="width:62%"></i></div><div class="rmp-n"><span>1</span><span>2</span><span class="on">3</span><span>4</span></div><span class="rmp-k">Рівень 1<span class="rmp-dots"><span class="rmp-dot br" title="Bronze"></span><span class="rmp-dot sv" title="Silver"></span><span class="rmp-dot gd" title="Gold"></span></span></span><b>Маркетинг і сайти</b><p>Перша послуга: AI-сайти</p><span class="rmp-here">Ти тут · Маркетинг</span></div><div class="rmp-c"><div class="rmp-bar"><i style="width:0"></i></div><div class="rmp-n"><span>5</span><span>6</span><span>7</span></div><span class="rmp-k">Рівень 2<span class="rmp-dots"><span class="rmp-dot sv" title="Silver"></span><span class="rmp-dot gd" title="Gold"></span></span></span><b>Контент-завод</b><p>+3 послуги в прайсі</p></div><div class="rmp-c"><div class="rmp-bar"><i style="width:0"></i></div><div class="rmp-n"><span>8</span><span>9</span><span>10</span><span>11</span></div><span class="rmp-k">Рівень 3<span class="rmp-dots"><span class="rmp-dot gd" title="Gold"></span></span></span><b>Клієнти і продажі</b><p>7 послуг, клієнт доведений до оплати</p></div></div><div class="rmp-leg"><span><span class="rmp-dot br"></span>Bronze</span><span><span class="rmp-dot sv"></span>Silver</span><span><span class="rmp-dot gd"></span>Gold</span></div></div></div>
+</article>
+<article class="glass step" data-step="1" data-id="dna" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Создание ассистента "ДНК Клиента"</div>
+  <h1 class="section-title">ДНК<br><em>клиента</em></h1>
+  <p class="section-desc">Создаем ИИ-ассистента, который будет анализировать твою аудиторию. Весь контекст и инструкции уже готовы – нужно только скопировать и вставить.</p>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Не нужно разбираться в маркетинге – ассистент знает все за тебя.</span>
+  </div>
+
+  <div class="h2">Вариант A: Claude Project (рекомендуемый)</div>
+  
+  <div class="card" style="border-left:3px solid var(--accent);">
+    <div class="card-title">📋 Пошаговая инструкция</div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Откройте <a href="https://claude.ai" target="_blank">claude.ai</a> → Projects → Create Project</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Название: «ДНК Клиента (by Vlad Yasko)»</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Нажмите кнопку ниже → скопируйте ИНСТРУКЦИЮ → вставьте в поле Instructions проекта</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Загрузите 6 файлов из Google Doc: Часть 1–5 + Руководство</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Готово! Откройте чат внутри проекта и начните работать</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:20px 0;">
+    <a href="https://docs.google.com/document/d/1VNM0XxLCmUmCBngNJ1DDW5tY-unqIyGfqnTakF_DXKY/edit?usp=drive_link" target="_blank" class="cta-btn">📄 Получить инструкцию и файлы</a>
+  </div>
+
+  <div class="h3">🖼 Как должен выглядеть проект</div>
+  <div class="card" style="background:var(--bg3);border-left:3px solid var(--accent);">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:24px;">🧠</div>
+      <div>
+        <div style="font-family:var(--display);font-weight:800;font-size:15px;color:var(--heading);">ДНК Клиента (by Vlad Yasko)</div>
+        <div style="font-size:12px;color:var(--text-dim);">Claude Project</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>Так должен выглядеть твой Claude Project после настройки. Instructions + 6 файлов.</p>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:12px;color:var(--text-dim);">Файлы в проекте:</div>
+        <div style="font-size:13px;color:var(--text);">• Часть 1 – Основы анализа ЦА</div>
+        <div style="font-size:13px;color:var(--text);">• Часть 2 – Сегментация</div>
+        <div style="font-size:13px;color:var(--text);">• Часть 3 – Портреты</div>
+        <div style="font-size:13px;color:var(--text);">• Часть 4 – Боли и триггеры</div>
+        <div style="font-size:13px;color:var(--text);">• Часть 5 – Язык клиента</div>
+        <div style="font-size:13px;color:var(--text);">• Руководство</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span><strong>Совет:</strong> Все файлы и инструкцию берете из Google Doc по ссылке выше. Копируете инструкцию в поле Instructions, файлы загружаете через кнопку Add Content.</span>
+  </div>
+
+  <div class="h3">📚 Что внутри: структура ассистента</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:24px;">
+    <div class="card" style="padding:18px;">
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--accent);margin-bottom:8px;">Инструкция (Instructions)</div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">Системный промпт, который задает роль, правила и формат работы ассистента. Копируется в поле Instructions проекта.</div>
+    </div>
+    <div class="card" style="padding:18px;">
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--accent);margin-bottom:8px;">Части 1-5 (файлы)</div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">Методология анализа ЦА, разбитая на 5 частей: основы, сегментация, портреты, боли/триггеры, язык клиента. Загружаются как файлы.</div>
+    </div>
+    <div class="card" style="padding:18px;">
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--accent);margin-bottom:8px;">Руководство</div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">Детальное руководство по работе с ассистентом и интерпретации результатов.</div>
+    </div>
+  </div>
+
+  <div class="h2">Вариант B: Google Gem</div>
+  <div class="card" style="border-left:3px solid var(--blue);">
+    <div class="card-title">✨ Пошаговая инструкция для Gem</div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Откройте <a href="https://gemini.google.com" target="_blank">gemini.google.com</a> → Gem Manager → New Gem</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Скопируйте инструкцию из Google Doc в поле Instructions</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Загрузите файлы (части 1-5 + руководство)</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Удобно, если ты в Google-экосистеме (Drive, Docs, YouTube)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:20px 0;">
+    <a href="https://drive.google.com/drive/folders/18vcd9KE6KCP2uFb0YI9UkQDcJnr-o8fQ?usp=drive_link" target="_blank" class="cta-btn">✨ Google Gem (папка)</a>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">⚡</span>
+    <span><strong>Совет:</strong> Google Gem + <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a> = мощная связка. Gem работает как ассистент, а NotebookLM проверяет факты по источникам.</span>
+  </div>
+
+  <div class="h2">Какие данные загружать в ассистента</div>
+  <div class="card" style="border-left:3px solid var(--green);">
+    <div class="card-title">📦 Базовые данные (обязательно)</div>
+    <div class="card-body">
+      <p><strong>Из модуля 2 (Deep Research):</strong></p>
+      <p>• ДНК Бизнеса / формула 1-1-1<br>• Результаты Deep Research по аудитории</p>
+      <p><strong>Из CustDev (если проводил):</strong></p>
+      <p>• Анкеты Google Forms (CSV/PDF)<br>• Транскрипты интервью</p>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--blue);margin-top:12px;">
+    <div class="card-title">📎 Дополнительные данные (если есть)</div>
+    <div class="card-body">
+      <p><strong>Если есть клиенты:</strong></p>
+      <p>• Отзывы клиентов<br>• Скриншоты комментариев</p>
+      <p><strong>Бонус:</strong></p>
+      <p>• Ссылки на форумы/Reddit<br>• Рассылки конкурентов</p>
+    </div>
+  </div>
+
+  <div class="result-box" style="margin-top:20px;">
+    <div class="result-label">Output</div>
+    Ассистент «ДНК Клиента» создан с инструкцией и файлами. Готов к анализу аудитории.
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Створення асистента "ДНК Клієнта"</div>
+  <h1 class="section-title">ДНК<br><em>клієнта</em></h1>
+  <p class="section-desc">Створюємо ШІ-асистента, який аналізуватиме твою аудиторію. Весь контекст та інструкції вже готові – потрібно лише скопіювати і вставити.</p>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Не потрібно розбиратися в маркетингу – асистент знає все за тебе.</span>
+  </div>
+
+  <div class="h2">Варіант A: Claude Project (рекомендований)</div>
+
+  <div class="card" style="border-left:3px solid var(--accent);">
+    <div class="card-title">📋 Покрокова інструкція</div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Відкрийте <a href="https://claude.ai" target="_blank">claude.ai</a> → Projects → Create Project</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Назва: «ДНК Клієнта (by Vlad Yasko)»</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Натисніть кнопку нижче → скопіюйте ІНСТРУКЦІЮ → вставте в поле Instructions проекту</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Завантажте 6 файлів з Google Doc: Частина 1–5 + Посібник</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Готово! Відкрийте чат всередині проекту і почніть працювати</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:20px 0;">
+    <a href="https://docs.google.com/document/d/1VNM0XxLCmUmCBngNJ1DDW5tY-unqIyGfqnTakF_DXKY/edit?usp=drive_link" target="_blank" class="cta-btn">📄 Отримати інструкцію та файли</a>
+  </div>
+
+  <div class="h3">🖼 Як має виглядати проект</div>
+  <div class="card" style="background:var(--bg3);border-left:3px solid var(--accent);">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:24px;">🧠</div>
+      <div>
+        <div style="font-family:var(--display);font-weight:800;font-size:15px;color:var(--heading);">ДНК Клієнта (by Vlad Yasko)</div>
+        <div style="font-size:12px;color:var(--text-dim);">Claude Project</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>Так має виглядати твій Claude Project після налаштування. Instructions + 6 файлів.</p>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:12px;color:var(--text-dim);">Файли в проекті:</div>
+        <div style="font-size:13px;color:var(--text);">• Частина 1 – Основи аналізу ЦА</div>
+        <div style="font-size:13px;color:var(--text);">• Частина 2 – Сегментація</div>
+        <div style="font-size:13px;color:var(--text);">• Частина 3 – Портрети</div>
+        <div style="font-size:13px;color:var(--text);">• Частина 4 – Болі та тригери</div>
+        <div style="font-size:13px;color:var(--text);">• Частина 5 – Мова клієнта</div>
+        <div style="font-size:13px;color:var(--text);">• Посібник</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span><strong>Порада:</strong> Усі файли та інструкцію берете з Google Doc за посиланням вище. Копіюєте інструкцію в поле Instructions, файли завантажуєте через кнопку Add Content.</span>
+  </div>
+
+  <div class="h3">📚 Що всередині: структура асистента</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:24px;">
+    <div class="card" style="padding:18px;">
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--accent);margin-bottom:8px;">Інструкція (Instructions)</div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">Системний промпт, який задає роль, правила та формат роботи асистента. Копіюється в поле Instructions проекту.</div>
+    </div>
+    <div class="card" style="padding:18px;">
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--accent);margin-bottom:8px;">Частини 1-5 (файли)</div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">Методологія аналізу ЦА, розбита на 5 частин: основи, сегментація, портрети, болі/тригери, мова клієнта. Завантажуються як файли.</div>
+    </div>
+    <div class="card" style="padding:18px;">
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--accent);margin-bottom:8px;">Посібник</div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.6;">Детальний посібник з роботи з асистентом та інтерпретації результатів.</div>
+    </div>
+  </div>
+
+  <div class="h2">Варіант B: Google Gem</div>
+  <div class="card" style="border-left:3px solid var(--blue);">
+    <div class="card-title">✨ Покрокова інструкція для Gem</div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Відкрийте <a href="https://gemini.google.com" target="_blank">gemini.google.com</a> → Gem Manager → New Gem</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Скопіюйте інструкцію з Google Doc у поле Instructions</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Завантажте файли (частини 1-5 + посібник)</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Зручно, якщо ти в Google-екосистемі (Drive, Docs, YouTube)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:20px 0;">
+    <a href="https://drive.google.com/drive/folders/18vcd9KE6KCP2uFb0YI9UkQDcJnr-o8fQ?usp=drive_link" target="_blank" class="cta-btn">✨ Google Gem (папка)</a>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">⚡</span>
+    <span><strong>Порада:</strong> Google Gem + <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a> = потужна зв'язка. Gem працює як асистент, а NotebookLM перевіряє факти за джерелами.</span>
+  </div>
+
+  <div class="h2">Які дані завантажувати в асистента</div>
+  <div class="card" style="border-left:3px solid var(--green);">
+    <div class="card-title">📦 Базові дані (обов'язково)</div>
+    <div class="card-body">
+      <p><strong>З модуля 2 (Deep Research):</strong></p>
+      <p>• ДНК Бізнесу / формула 1-1-1<br>• Результати Deep Research по аудиторії</p>
+      <p><strong>З CustDev (якщо проводив):</strong></p>
+      <p>• Анкети Google Forms (CSV/PDF)<br>• Транскрипти інтерв'ю</p>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--blue);margin-top:12px;">
+    <div class="card-title">📎 Додаткові дані (якщо є)</div>
+    <div class="card-body">
+      <p><strong>Якщо є клієнти:</strong></p>
+      <p>• Відгуки клієнтів<br>• Скриншоти коментарів</p>
+      <p><strong>Бонус:</strong></p>
+      <p>• Посилання на форуми/Reddit<br>• Розсилки конкурентів</p>
+    </div>
+  </div>
+
+  <div class="result-box" style="margin-top:20px;">
+    <div class="result-label">Output</div>
+    Асистента «ДНК Клієнта» створено з інструкцією та файлами. Готовий до аналізу аудиторії.
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="2" data-id="custdev" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Путь A: CustDev – реальные данные</div>
+  <h1 class="section-title">Путь A:<br><em>CustDev</em></h1>
+  <p class="section-desc">Если у тебя есть аудитория (подписчики, клиенты, база) – CustDev дает самые точные данные. Реальные цитаты клиентов = готовые заголовки.</p>
+
+  <div class="note">
+    <span class="note-icon">💬</span>
+    <span>Реальные цитаты клиентов = готовые заголовки для рекламы.</span>
+  </div>
+
+  <div class="h2">📝 Создание CustDev-анкеты</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: CustDev анкета</div>
+      <div class="prompt-label">Ассистент ДНК Клиента</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопировать</button>
+      <div class="prompt-code">Создай профессиональную CustDev анкету для моего бизнеса.
+
+Контекст: [ОПИСАНИЕ БИЗНЕСА ИЗ ДНК-ДОКУМЕНТА]
+Целевая аудитория: [ОПИСАНИЕ ЦА]
+
+Требования к анкете:
+1. 15-25 вопросов, разделенных на блоки
+2. Блоки: демография, текущая ситуация, боли, желания, опыт покупок, возражения, триггеры решений
+3. Открытые вопросы (не да/нет) – нужны развернутые ответы
+4. Вопросы-провокации для честных ответов
+5. Вопрос «волшебная палочка» в конце
+
+Формат: готовая анкета для Google Forms.</div>
+    </div>
+    </div>
+    <div class="prompt-footer">Ассистент с загруженным ДНК Бизнеса персонализирует анкету автоматически.</div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span><strong>Совет:</strong> Отправляйте анкету через Telegram-канал, email, посты в соцсетях. Минимум 10 ответов для анализа.</span>
+  </div>
+
+  <div class="h2">Глубинные интервью</div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:24px;">
+    <div class="card" style="padding:18px;border-left:3px solid var(--accent);">
+      <div style="font-size:24px;margin-bottom:8px;">🎙</div>
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);margin-bottom:6px;">Запись</div>
+      <div style="font-size:12.5px;color:var(--text-dim);">Записывайте на YouTube (unlisted) или Zoom. Автоматические субтитры = готовый транскрипт.</div>
+    </div>
+    <div class="card" style="padding:18px;border-left:3px solid var(--blue);">
+      <div style="font-size:24px;margin-bottom:8px;">⏱</div>
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);margin-bottom:6px;">Время</div>
+      <div style="font-size:12.5px;color:var(--text-dim);">30-45 минут на интервью. Больше – устанет, меньше – не раскроется.</div>
+    </div>
+    <div class="card" style="padding:18px;border-left:3px solid var(--green);">
+      <div style="font-size:24px;margin-bottom:8px;">💬</div>
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);margin-bottom:6px;">Слушайте</div>
+      <div style="font-size:12.5px;color:var(--text-dim);">80% времени говорит собеседник, 20% – ты. Не продавайте.</div>
+    </div>
+    <div class="card" style="padding:18px;border-left:3px solid var(--purple);">
+      <div style="font-size:24px;margin-bottom:8px;">🔍</div>
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);margin-bottom:6px;">Копайте</div>
+      <div style="font-size:12.5px;color:var(--text-dim);">«Расскажите подробнее», «А что вы имеете в виду?», «Почему?»</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">⚡</span>
+    <span><strong>Совет:</strong> 5-10 интервью достаточно. Загружайте каждый транскрипт как файл в ассистента «ДНК Клиента».</span>
+  </div>
+
+  <div class="h2">Сегментация и портреты</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Сегментация аудитории</div>
+      <div class="prompt-label">Ассистент ДНК Клиента</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопировать</button>
+      <div class="prompt-code">Проанализируй все загруженные анкеты и транскрипты интервью.
+
+Выдели 3-5 сегментов аудитории. Для каждого сегмента:
+
+1. НАЗВАНИЕ сегмента (яркое, запоминающееся)
+2. ДЕМОГРАФИКА: возраст, пол, доход, статус, локация
+3. ПРЕДСТАВИТЕЛИ: имена реальных респондентов
+4. КЛЮЧЕВЫЕ БОЛИ – подтверди прямыми цитатами с именем
+5. ТРИГГЕРЫ РЕШЕНИЙ – что мотивирует к покупке (цитаты)
+6. ВОЗРАЖЕНИЯ – почему сомневаются (4-5 штук)
+7. ОТВЕТЫ НА ВОЗРАЖЕНИЯ – цитатами других клиентов
+8. ГОТОВЫ ЗАПЛАТИТЬ: ценовой диапазон
+9. КОНТЕНТ-ТЕМЫ: 3-5 тем для привлечения
+
+ВАЖНО: каждый тезис подтверждай прямой цитатой с именем респондента.</div>
+  </div>
+
+  <div class="result-box" style="margin-top:20px;">
+    <div class="result-label">Output</div>
+    • 3-5 сегментов ЦА с демографикой<br>
+    • Боли, триггеры, возражения с цитатами<br>
+    • <strong>Готовые портреты аудитории (ДНК Клиента)</strong>
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Шлях A: CustDev – реальні дані</div>
+  <h1 class="section-title">Шлях A:<br><em>CustDev</em></h1>
+  <p class="section-desc">Якщо в тебе є аудиторія (підписники, клієнти, база) – CustDev дає найточніші дані. Реальні цитати клієнтів = готові заголовки.</p>
+
+  <div class="note">
+    <span class="note-icon">💬</span>
+    <span>Реальні цитати клієнтів = готові заголовки для реклами.</span>
+  </div>
+
+  <div class="h2">📝 Створення CustDev-анкети</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: CustDev анкета</div>
+      <div class="prompt-label">Асистент ДНК Клієнта</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button>
+      <div class="prompt-code">Створи професійну CustDev анкету для мого бізнесу.
+
+Контекст: [ОПИС БІЗНЕСУ З ДНК-ДОКУМЕНТА]
+Цільова аудиторія: [ОПИС ЦА]
+
+Вимоги до анкети:
+1. 15-25 запитань, поділених на блоки
+2. Блоки: демографія, поточна ситуація, болі, бажання, досвід покупок, заперечення, тригери рішень
+3. Відкриті запитання (не так/ні) – потрібні розгорнуті відповіді
+4. Запитання-провокації для чесних відповідей
+5. Запитання «чарівна паличка» наприкінці
+
+Формат: готова анкета для Google Forms.</div>
+    </div>
+    </div>
+    <div class="prompt-footer">Асистент із завантаженим ДНК Бізнесу персоналізує анкету автоматично.</div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span><strong>Порада:</strong> Надсилайте анкету через Telegram-канал, email, пости в соцмережах. Мінімум 10 відповідей для аналізу.</span>
+  </div>
+
+  <div class="h2">Глибинні інтерв'ю</div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:24px;">
+    <div class="card" style="padding:18px;border-left:3px solid var(--accent);">
+      <div style="font-size:24px;margin-bottom:8px;">🎙</div>
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);margin-bottom:6px;">Запис</div>
+      <div style="font-size:12.5px;color:var(--text-dim);">Записуйте на YouTube (unlisted) або Zoom. Автоматичні субтитри = готовий транскрипт.</div>
+    </div>
+    <div class="card" style="padding:18px;border-left:3px solid var(--blue);">
+      <div style="font-size:24px;margin-bottom:8px;">⏱</div>
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);margin-bottom:6px;">Час</div>
+      <div style="font-size:12.5px;color:var(--text-dim);">30-45 хвилин на інтерв'ю. Більше – втомиться, менше – не розкриється.</div>
+    </div>
+    <div class="card" style="padding:18px;border-left:3px solid var(--green);">
+      <div style="font-size:24px;margin-bottom:8px;">💬</div>
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);margin-bottom:6px;">Слухайте</div>
+      <div style="font-size:12.5px;color:var(--text-dim);">80% часу говорить співрозмовник, 20% – ти. Не продавайте.</div>
+    </div>
+    <div class="card" style="padding:18px;border-left:3px solid var(--purple);">
+      <div style="font-size:24px;margin-bottom:8px;">🔍</div>
+      <div style="font-family:var(--display);font-weight:700;font-size:13px;color:var(--heading);margin-bottom:6px;">Копайте</div>
+      <div style="font-size:12.5px;color:var(--text-dim);">«Розкажіть детальніше», «А що ви маєте на увазі?», «Чому?»</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">⚡</span>
+    <span><strong>Порада:</strong> 5-10 інтерв'ю достатньо. Завантажуйте кожен транскрипт як файл в асистента «ДНК Клієнта».</span>
+  </div>
+
+  <div class="h2">Сегментація та портрети</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Сегментація аудиторії</div>
+      <div class="prompt-label">Асистент ДНК Клієнта</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button>
+      <div class="prompt-code">Проаналізуй усі завантажені анкети та транскрипти інтерв'ю.
+
+Виділи 3-5 сегментів аудиторії. Для кожного сегмента:
+
+1. НАЗВА сегмента (яскрава, така, що запам'ятовується)
+2. ДЕМОГРАФІЯ: вік, стать, дохід, статус, локація
+3. ПРЕДСТАВНИКИ: імена реальних респондентів
+4. КЛЮЧОВІ БОЛІ – підтверди прямими цитатами з ім'ям
+5. ТРИГЕРИ РІШЕНЬ – що мотивує до покупки (цитати)
+6. ЗАПЕРЕЧЕННЯ – чому сумніваються (4-5 штук)
+7. ВІДПОВІДІ НА ЗАПЕРЕЧЕННЯ – цитатами інших клієнтів
+8. ГОТОВІ ЗАПЛАТИТИ: ціновий діапазон
+9. КОНТЕНТ-ТЕМИ: 3-5 тем для залучення
+
+ВАЖЛИВО: кожну тезу підтверджуй прямою цитатою з ім'ям респондента.</div>
+  </div>
+
+  <div class="result-box" style="margin-top:20px;">
+    <div class="result-label">Output</div>
+    • 3-5 сегментів ЦА з демографією<br>
+    • Болі, тригери, заперечення з цитатами<br>
+    • <strong>Готові портрети аудиторії (ДНК Клієнта)</strong>
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="3" data-id="deepresearch" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Путь B: Deep Research – искусственные данные</div>
+  <h1 class="section-title">Путь B:<br><em>Deep Research</em></h1>
+  <p class="section-desc">Нет своей аудитории? ИИ найдет данные о твоей ЦА из открытых источников: форумов, отзывов, Reddit, подкастов.</p>
+
+  <div class="note">
+    <span class="note-icon">🔍</span>
+    <span>Deep Research дает масштаб, CustDev дает глубину. Идеально – оба.</span>
+  </div>
+
+  <div class="h2">Промпт для Deep Research</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Исследование ЦА через Deep Research</div>
+      <div class="prompt-label"><a href="https://www.perplexity.ai" target="_blank" style="color:var(--blue);">Perplexity</a> / <a href="https://chatgpt.com" target="_blank" style="color:var(--blue);">ChatGPT</a> / <a href="https://gemini.google.com" target="_blank" style="color:var(--blue);">Gemini</a></div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопировать</button>
+      <div class="prompt-code">Роль: ты – исследователь потребительского поведения уровня Nielsen.
+
+Контекст: я запускаю [ТИП БИЗНЕСА] для [ЦА] в [ГЕОГРАФИЯ].
+У меня пока нет своей аудитории.
+
+Задача: найди реальные данные о моей целевой аудитории из открытых источников.
+
+Где искать:
+- Форумы и Reddit: реальные обсуждения болей
+- Отзывы конкурентов (Google Reviews, Trustpilot)
+- YouTube-комментарии: под тематическими видео
+- Подкасты экспертов ниши
+
+Выведи:
+1. ТОП-10 болей аудитории (с цитатами и ссылками)
+2. 3-5 сегментов ЦА с демографикой
+3. Барьеры покупки – почему НЕ покупают
+4. Драйверы покупки – почему ПОКУПАЮТ
+5. Язык клиента: 10+ реальных фраз для маркетинга
+6. Скрытые потребности: что хотят, но не говорят вслух
+
+Формат: структурированный отчет. Каждый тезис – с ссылкой.</div>
+    </div>
+    <div class="prompt-footer">Отправьте параллельно в 3 нейросети. Минимум 3 запуска, оптимально 9+.</div>
+  </div>
+
+  <div class="warn">
+    <span class="note-icon">⚠</span>
+    <span>Запускайте Deep Research в 3 нейросетях ПАРАЛЛЕЛЬНО. Соберите результаты в <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a> или в ассистента.</span>
+  </div>
+
+  <div class="h2">Портреты из DR данных</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Живые портреты из данных</div>
+      <div class="prompt-label">Ассистент ДНК Клиента / <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);">NotebookLM</a></div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопировать</button>
+      <div class="prompt-code">На основе ВСЕХ загруженных данных Deep Research создай живые портреты аудитории.
+
+Для каждого из 3-5 сегментов:
+1. ИМЯ-АВАТАР (Анна, 32, маркетолог в декрете)
+2. ДЕНЬ ИЗ ЖИЗНИ – как проходит типичный день
+3. ЧТО ЧИТАЕТ / СМОТРИТ – каналы информации
+4. ГЛАВНАЯ БОЛЬ одним предложением
+5. ТАЙНОЕ ЖЕЛАНИЕ – о чем мечтает
+6. ПОЧЕМУ НЕ КУПИЛ РАНЬШЕ – барьер
+7. ЧТО СКАЖЕТ мужу/подруге после покупки
+8. ГОТОВ ЗАПЛАТИТЬ: диапазон
+
+Формат: живые истории, не сухие таблицы.</div>
+  </div>
+
+  <div class="result-box" style="margin-top:20px;">
+    <div class="result-label">Output</div>
+    • 3-5 живых портретов из открытых источников<br>
+    • Боли и триггеры с ссылками<br>
+    • <strong>Готовое ДНК Клиента для создания оффера</strong>
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Шлях B: Deep Research – штучні дані</div>
+  <h1 class="section-title">Шлях B:<br><em>Deep Research</em></h1>
+  <p class="section-desc">Немає своєї аудиторії? ШІ знайде дані про твою ЦА з відкритих джерел: форумів, відгуків, Reddit, подкастів.</p>
+
+  <div class="note">
+    <span class="note-icon">🔍</span>
+    <span>Deep Research дає масштаб, CustDev дає глибину. Ідеально – обидва.</span>
+  </div>
+
+  <div class="h2">Промпт для Deep Research</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Дослідження ЦА через Deep Research</div>
+      <div class="prompt-label"><a href="https://www.perplexity.ai" target="_blank" style="color:var(--blue);">Perplexity</a> / <a href="https://chatgpt.com" target="_blank" style="color:var(--blue);">ChatGPT</a> / <a href="https://gemini.google.com" target="_blank" style="color:var(--blue);">Gemini</a></div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button>
+      <div class="prompt-code">Роль: ти – дослідник споживчої поведінки рівня Nielsen.
+
+Контекст: я запускаю [ТИП БІЗНЕСУ] для [ЦА] у [ГЕОГРАФІЯ].
+У мене поки немає своєї аудиторії.
+
+Завдання: знайди реальні дані про мою цільову аудиторію з відкритих джерел.
+
+Де шукати:
+- Форуми та Reddit: реальні обговорення болів
+- Відгуки конкурентів (Google Reviews, Trustpilot)
+- YouTube-коментарі: під тематичними відео
+- Подкасти експертів ніші
+
+Виведи:
+1. ТОП-10 болів аудиторії (з цитатами та посиланнями)
+2. 3-5 сегментів ЦА з демографікою
+3. Бар'єри покупки – чому НЕ купують
+4. Драйвери покупки – чому КУПУЮТЬ
+5. Мова клієнта: 10+ реальних фраз для маркетингу
+6. Приховані потреби: що хочуть, але не говорять вголос
+
+Формат: структурований звіт. Кожна теза – з посиланням.</div>
+    </div>
+    <div class="prompt-footer">Надішліть паралельно в 3 нейромережі. Мінімум 3 запуски, оптимально 9+.</div>
+  </div>
+
+  <div class="warn">
+    <span class="note-icon">⚠</span>
+    <span>Запускайте Deep Research у 3 нейромережах ПАРАЛЕЛЬНО. Зберіть результати в <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a> або в асистента.</span>
+  </div>
+
+  <div class="h2">Портрети з DR даних</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Живі портрети з даних</div>
+      <div class="prompt-label">Асистент ДНК Клієнта / <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);">NotebookLM</a></div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button>
+      <div class="prompt-code">На основі ВСІХ завантажених даних Deep Research створи живі портрети аудиторії.
+
+Для кожного з 3-5 сегментів:
+1. ІМ'Я-АВАТАР (Анна, 32, маркетолог у декреті)
+2. ДЕНЬ ІЗ ЖИТТЯ – як проходить типовий день
+3. ЩО ЧИТАЄ / ДИВИТЬСЯ – канали інформації
+4. ГОЛОВНИЙ БІЛЬ одним реченням
+5. ТАЄМНЕ БАЖАННЯ – про що мріє
+6. ЧОМУ НЕ КУПИВ РАНІШЕ – бар'єр
+7. ЩО СКАЖЕ чоловіку/подрузі після покупки
+8. ГОТОВИЙ ЗАПЛАТИТИ: діапазон
+
+Формат: живі історії, не сухі таблиці.</div>
+  </div>
+
+  <div class="result-box" style="margin-top:20px;">
+    <div class="result-label">Output</div>
+    • 3-5 живих портретів з відкритих джерел<br>
+    • Болі та тригери з посиланнями<br>
+    • <strong>Готове ДНК Клієнта для створення оффера</strong>
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="4" data-id="hormozi" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Создание оффера: ассистент Hormozi</div>
+  <h1 class="section-title">Оффер<br><em>по Хормози</em></h1>
+  <p class="section-desc">Создаем второго ИИ-ассистента – для генерации оффера по методологии $100M Offers Алекса Хормози.</p>
+
+  <div class="formula" style="text-align:center;font-size:18px;padding:24px;">Ценность = (Результат мечты × Вероятность) / (Время × Усилия)</div>
+
+  <p class="p-body">Чтобы оффер был неотразимым – <strong>увеличивай числитель</strong> (результат + вероятность достижения) и <strong>уменьшай знаменатель</strong> (время + усилия клиента). Не нужно быть маркетологом – ассистент знает формулу за тебя.</p>
+
+  <div class="h2">Создание ассистента «Offer by Alex Hormozi»</div>
+
+  <div class="card" style="border-left:3px solid var(--accent);">
+    <div class="card-title">📋 Пошаговая инструкция</div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Откройте <a href="https://claude.ai" target="_blank">claude.ai</a> → Projects → Create Project</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Название: «Offer by Alex Hormozi»</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Скачайте материалы по ссылке ниже</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Загрузите 4 файла: Книга $100M Offers, Методология, Примеры, Продающая страница</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Вставьте инструкцию (Instructions) из материалов</div></div>
+        <div class="step-item"><div class="step-dot">6</div><div class="step-text">Загрузите ваш ДНК Клиента как дополнительный файл</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:20px 0;">
+    <a href="https://drive.google.com/drive/folders/1XMyNn6nhy8UIODgM0aOygA24hSpUD0D8?usp=drive_link" target="_blank" class="cta-btn">📁 Материалы для ассистента Offer</a>
+  </div>
+
+  <div class="h3">🖼 Как должен выглядеть проект</div>
+  <div class="card" style="background:var(--bg3);border-left:3px solid var(--accent);">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:24px;">🧠</div>
+      <div>
+        <div style="font-family:var(--display);font-weight:800;font-size:15px;color:var(--heading);">Offer by Alex Hormozi</div>
+        <div style="font-size:12px;color:var(--text-dim);">Claude Project</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>Так должен выглядеть твой Claude Project для создания офферов. Instructions + 4 файла.</p>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:12px;color:var(--text-dim);">Файлы в проекте:</div>
+        <div style="font-size:13px;color:var(--text);">• Книга $100M Offer Alex Hormozi</div>
+        <div style="font-size:13px;color:var(--text);">• Методология создания офферов Алекса Хормози</div>
+        <div style="font-size:13px;color:var(--text);">• Примеры идеальных сильных офферов</div>
+        <div style="font-size:13px;color:var(--text);">• Полная продающая страница по методологии</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">⚡</span>
+    <span><strong>Совет:</strong> Загрузите в этот проект также ДНК Клиента – и ассистент создаст оффер на основе реальных данных вашей аудитории.</span>
+  </div>
+
+  <div class="h2">Агрессивный оффер (Hormozi)</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Агрессивный оффер</div>
+      <div class="prompt-label">Ассистент "Offer by Alex Hormozi"</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопировать</button>
+      <div class="prompt-code">Создай максимально агрессивный, провокационный оффер в стиле Хормози.
+
+Используй ДНК Клиента (загруженный файл) для понимания аудитории.
+
+Включи:
+1. ЗАГОЛОВОК-КРЮЧОК – из реальных цитат клиентов
+2. ОБЕЩАНИЕ: [РЕЗУЛЬТАТ] за [КОНКРЕТНЫЙ СРОК]
+3. ДАЖЕ ЕСЛИ: [ГЛАВНЫЙ БАРЬЕР СЕГМЕНТА]
+4. СТЕКИНГ БОНУСОВ – 5-7 бонусов с ценностью каждого
+5. ГАРАНТИЯ – полностью снимает риск покупателя
+6. СРОЧНОСТЬ + ДЕФИЦИТ
+7. ЦЕНА С ЯКОРЕМ – сравнение с реальной ценностью
+
+Стиль: дерзкий, уверенный, с конкретными цифрами.</div>
+    </div>
+    <div class="prompt-footer">Сначала нужно увидеть максимум. Агрессивный оффер показывает предел возможного.</div>
+  </div>
+
+  <div class="warn">
+    <span class="note-icon">⚠</span>
+    <span>Этот оффер будет «перегретым» – это нормально. Следующий шаг – адаптация под вашу реальность.</span>
+  </div>
+
+  <div class="h2">Адаптация под твой стиль</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Адаптация оффера</div>
+      <div class="prompt-label">Ассистент "Offer by Alex Hormozi"</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопировать</button>
+      <div class="prompt-code">Возьми агрессивный оффер и адаптируй под экспертный стиль.
+
+УБЕРИ:
+- Фейковые дедлайны и искусственный дефицит
+- Манипулятивные триггеры (страх, давление)
+- Нереалистичные обещания
+
+ОСТАВЬ:
+- Конкретный результат с цифрами
+- Реальные цитаты клиентов
+- Понятную структуру ценности
+- Честную гарантию
+- Формулу: [РЕЗУЛЬТАТ] за [СРОК] даже если [БАРЬЕР]
+
+Выведи финальный оффер в двух форматах:
+1. Короткий (для соцсетей, 2-3 предложения)
+2. Развернутый (для лендинга, все блоки)</div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">⚡</span>
+    <span><strong>Совет:</strong> Сравните два оффера. Агрессивный показывает максимум, адаптированный – то, что вы реально можете обещать.</span>
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Створення оффера: асистент Hormozi</div>
+  <h1 class="section-title">Оффер<br><em>за Хормозі</em></h1>
+  <p class="section-desc">Створюємо другого ШІ-асистента – для генерації оффера за методологією $100M Offers Алекса Хормозі.</p>
+
+  <div class="formula" style="text-align:center;font-size:18px;padding:24px;">Цінність = (Результат мрії × Імовірність) / (Час × Зусилля)</div>
+
+  <p class="p-body">Щоб оффер був неперевершеним – <strong>збільшуй чисельник</strong> (результат + імовірність досягнення) і <strong>зменшуй знаменник</strong> (час + зусилля клієнта). Не потрібно бути маркетологом – асистент знає формулу замість тебе.</p>
+
+  <div class="h2">Створення асистента «Offer by Alex Hormozi»</div>
+
+  <div class="card" style="border-left:3px solid var(--accent);">
+    <div class="card-title">📋 Покрокова інструкція</div>
+    <div class="card-body">
+      <div class="steps-list">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Відкрийте <a href="https://claude.ai" target="_blank">claude.ai</a> → Projects → Create Project</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Назва: «Offer by Alex Hormozi»</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Завантажте матеріали за посиланням нижче</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Завантажте 4 файли: Книга $100M Offers, Методологія, Приклади, Продавальна сторінка</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Вставте інструкцію (Instructions) з матеріалів</div></div>
+        <div class="step-item"><div class="step-dot">6</div><div class="step-text">Завантажте ваш ДНК Клієнта як додатковий файл</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin:20px 0;">
+    <a href="https://drive.google.com/drive/folders/1XMyNn6nhy8UIODgM0aOygA24hSpUD0D8?usp=drive_link" target="_blank" class="cta-btn">📁 Матеріали для асистента Offer</a>
+  </div>
+
+  <div class="h3">🖼 Як має виглядати проєкт</div>
+  <div class="card" style="background:var(--bg3);border-left:3px solid var(--accent);">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:24px;">🧠</div>
+      <div>
+        <div style="font-family:var(--display);font-weight:800;font-size:15px;color:var(--heading);">Offer by Alex Hormozi</div>
+        <div style="font-size:12px;color:var(--text-dim);">Claude Project</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>Так має виглядати твій Claude Project для створення офферів. Instructions + 4 файли.</p>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:12px;color:var(--text-dim);">Файли в проєкті:</div>
+        <div style="font-size:13px;color:var(--text);">• Книга $100M Offer Alex Hormozi</div>
+        <div style="font-size:13px;color:var(--text);">• Методологія створення офферів Алекса Хормозі</div>
+        <div style="font-size:13px;color:var(--text);">• Приклади ідеальних сильних офферів</div>
+        <div style="font-size:13px;color:var(--text);">• Повна продавальна сторінка за методологією</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">⚡</span>
+    <span><strong>Порада:</strong> Завантажте в цей проєкт також ДНК Клієнта – і асистент створить оффер на основі реальних даних вашої аудиторії.</span>
+  </div>
+
+  <div class="h2">Агресивний оффер (Hormozi)</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Агресивний оффер</div>
+      <div class="prompt-label">Асистент "Offer by Alex Hormozi"</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button>
+      <div class="prompt-code">Створи максимально агресивний, провокаційний оффер у стилі Хормозі.
+
+Використай ДНК Клієнта (завантажений файл) для розуміння аудиторії.
+
+Включи:
+1. ЗАГОЛОВОК-ГАЧОК – з реальних цитат клієнтів
+2. ОБІЦЯНКА: [РЕЗУЛЬТАТ] за [КОНКРЕТНИЙ ТЕРМІН]
+3. НАВІТЬ ЯКЩО: [ГОЛОВНИЙ БАР'ЄР СЕГМЕНТА]
+4. СТЕКІНГ БОНУСІВ – 5-7 бонусів з цінністю кожного
+5. ГАРАНТІЯ – повністю знімає ризик покупця
+6. ТЕРМІНОВІСТЬ + ДЕФІЦИТ
+7. ЦІНА З ЯКОРЕМ – порівняння з реальною цінністю
+
+Стиль: зухвалий, упевнений, з конкретними цифрами.</div>
+    </div>
+    <div class="prompt-footer">Спочатку потрібно побачити максимум. Агресивний оффер показує межу можливого.</div>
+  </div>
+
+  <div class="warn">
+    <span class="note-icon">⚠</span>
+    <span>Цей оффер буде «перегрітим» – це нормально. Наступний крок – адаптація під вашу реальність.</span>
+  </div>
+
+  <div class="h2">Адаптація під твій стиль</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Адаптація оффера</div>
+      <div class="prompt-label">Асистент "Offer by Alex Hormozi"</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button>
+      <div class="prompt-code">Візьми агресивний оффер і адаптуй під експертний стиль.
+
+ПРИБЕРИ:
+- Фейкові дедлайни та штучний дефіцит
+- Маніпулятивні тригери (страх, тиск)
+- Нереалістичні обіцянки
+
+ЗАЛИШ:
+- Конкретний результат з цифрами
+- Реальні цитати клієнтів
+- Зрозумілу структуру цінності
+- Чесну гарантію
+- Формулу: [РЕЗУЛЬТАТ] за [ТЕРМІН] навіть якщо [БАР'ЄР]
+
+Виведи фінальний оффер у двох форматах:
+1. Короткий (для соцмереж, 2-3 речення)
+2. Розгорнутий (для лендінга, усі блоки)</div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">⚡</span>
+    <span><strong>Порада:</strong> Порівняйте два оффери. Агресивний показує максимум, адаптований – те, що ви реально можете обіцяти.</span>
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="5" data-id="landing" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Прототип лендинга + кросс-чек</div>
+  <h1 class="section-title">Прототип<br><em>лендинга</em></h1>
+  <p class="section-desc">Создайте текстовый прототип лендинга и проверьте его на соответствие данным аудитории.</p>
+
+  <div class="h2">Текстовый прототип лендинга</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Текстовый прототип лендинга</div>
+      <div class="prompt-label">Ассистент "Offer by Alex Hormozi"</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопировать</button>
+      <div class="prompt-code">На базе адаптированного оффера создай текстовый прототип лендинга.
+
+Структура:
+1. HERO: заголовок-крючок (из цитат клиентов) + подзаголовок + CTA
+2. БОЛЬ: 3 главных боли сегмента (прямыми цитатами)
+3. РЕШЕНИЕ: что предлагаем и почему это работает
+4. КАК РАБОТАЕТ: 3-5 простых шагов
+5. РЕЗУЛЬТАТ: что получит клиент (конкретные цифры)
+6. СОЦИАЛЬНОЕ ДОКАЗАТЕЛЬСТВО: отзывы / кейсы
+7. ОФФЕР: что входит + стекинг бонусов + цена с якорем
+8. ГАРАНТИЯ: снятие риска
+9. CTA: финальный призыв к действию
+10. FAQ: ответы на 5 главных возражений (из анализа ЦА)
+
+Используй цитаты из ДНК Клиента как заголовки и подзаголовки.</div>
+    </div>
+    <div class="prompt-footer">Текстовый прототип – скелет вашего лендинга. Это готовое ТЗ для дизайнера или конвертера (Модуль 4).</div>
+  </div>
+
+  <div class="h2">Кросс-чек оффера данными</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Кросс-чек</div>
+      <div class="prompt-label">Ассистент ДНК Клиента / <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);">NotebookLM</a></div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопировать</button>
+      <div class="prompt-code">Проверь мой оффер и лендинг на соответствие данным аудитории.
+
+Вопросы для проверки:
+1. Заголовок использует ЯЗЫК КЛИЕНТА? (сравни с цитатами)
+2. Боли совпадают с РЕАЛЬНЫМИ ЦИТАТАМИ из анализа?
+3. Обещание РЕАЛИСТИЧНО для выбранного сегмента?
+4. Цена в диапазоне ГОТОВНОСТИ ПЛАТИТЬ этого сегмента?
+5. Все ТОП-5 возражений ЗАКРЫТЫ в FAQ?
+6. CTA соответствует ТРИГГЕРАМ РЕШЕНИЙ сегмента?
+
+Выведи:
+- Что совпадает (зеленый)
+- Что не совпадает (красный)
+- Как улучшить каждый пункт</div>
+  </div>
+
+  <div class="warn">
+    <span class="note-icon">⚠</span>
+    <span>Если оффер не бьется с данными – вернитесь к портретам. Оффер должен быть подтвержден данными, а не интуицией.</span>
+  </div>
+
+  <div class="result-box" style="margin-top:20px;">
+    <div class="result-label">Output</div>
+    • Текстовый прототип лендинга (10 блоков)<br>
+    • Верифицированный оффер на данных<br>
+    • FAQ на реальных возражениях<br>
+    • <strong>Готовое ТЗ на сайт / презентацию</strong>
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Прототип лендінгу + крос-чек</div>
+  <h1 class="section-title">Прототип<br><em>лендінгу</em></h1>
+  <p class="section-desc">Створіть текстовий прототип лендінгу та перевірте його на відповідність даним аудиторії.</p>
+
+  <div class="h2">Текстовий прототип лендінгу</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Текстовий прототип лендінгу</div>
+      <div class="prompt-label">Асистент "Offer by Alex Hormozi"</div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button>
+      <div class="prompt-code">На базі адаптованого оффера створи текстовий прототип лендінгу.
+
+Структура:
+1. HERO: заголовок-гачок (з цитат клієнтів) + підзаголовок + CTA
+2. БІЛЬ: 3 головні болі сегмента (прямими цитатами)
+3. РІШЕННЯ: що пропонуємо і чому це працює
+4. ЯК ПРАЦЮЄ: 3-5 простих кроків
+5. РЕЗУЛЬТАТ: що отримає клієнт (конкретні цифри)
+6. СОЦІАЛЬНИЙ ДОКАЗ: відгуки / кейси
+7. ОФФЕР: що входить + стекінг бонусів + ціна з якорем
+8. ГАРАНТІЯ: зняття ризику
+9. CTA: фінальний заклик до дії
+10. FAQ: відповіді на 5 головних заперечень (з аналізу ЦА)
+
+Використовуй цитати з ДНК Клієнта як заголовки та підзаголовки.</div>
+    </div>
+    <div class="prompt-footer">Текстовий прототип – скелет вашого лендінгу. Це готове ТЗ для дизайнера або конвертера (Модуль 4).</div>
+  </div>
+
+  <div class="h2">Крос-чек оффера даними</div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <div class="prompt-title">Промпт: Крос-чек</div>
+      <div class="prompt-label">Асистент ДНК Клієнта / <a href="https://notebooklm.google.com" target="_blank" style="color:var(--blue);">NotebookLM</a></div>
+    </div>
+    <div class="prompt-code-wrapper">
+      <button class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button>
+      <div class="prompt-code">Перевір мій оффер і лендінг на відповідність даним аудиторії.
+
+Питання для перевірки:
+1. Заголовок використовує МОВУ КЛІЄНТА? (порівняй з цитатами)
+2. Болі збігаються з РЕАЛЬНИМИ ЦИТАТАМИ з аналізу?
+3. Обіцянка РЕАЛІСТИЧНА для обраного сегмента?
+4. Ціна в діапазоні ГОТОВНОСТІ ПЛАТИТИ цього сегмента?
+5. Усі ТОП-5 заперечень ЗАКРИТІ у FAQ?
+6. CTA відповідає ТРИГЕРАМ РІШЕНЬ сегмента?
+
+Виведи:
+- Що збігається (зелений)
+- Що не збігається (червоний)
+- Як покращити кожен пункт</div>
+  </div>
+
+  <div class="warn">
+    <span class="note-icon">⚠</span>
+    <span>Якщо оффер не б'ється з даними – поверніться до портретів. Оффер має бути підтверджений даними, а не інтуїцією.</span>
+  </div>
+
+  <div class="result-box" style="margin-top:20px;">
+    <div class="result-label">Output</div>
+    • Текстовий прототип лендінгу (10 блоків)<br>
+    • Верифікований оффер на даних<br>
+    • FAQ на реальних запереченнях<br>
+    • <strong>Готове ТЗ на сайт / презентацію</strong>
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="6" data-id="formula" hidden>
+<div class="ru">
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+    <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:22px;color:var(--accent);">6</div>
+    <div>
+      <h1 class="section-title" style="margin:0;font-size:36px;">Финальная формула</h1>
+      <div style="font-size:13px;color:var(--text-dim);margin-top:4px;">⏱ ~5 мин</div>
+    </div>
+  </div>
+  
+  <p class="section-desc">Зафиксируйте результат. Одна аудитория + одна боль + один продукт = готовая гипотеза.</p>
+
+  <div style="background:linear-gradient(135deg, rgba(245,158,11,0.08), rgba(245,158,11,0.02));border:2px solid var(--accent-border);border-radius:16px;padding:32px;text-align:center;margin:32px 0;">
+    <div style="font-family:var(--display);font-weight:800;font-size:clamp(20px, 4vw, 32px);color:var(--accent);line-height:1.4;margin-bottom:8px;">1 Аудитория + 1 Боль + 1 Продукт</div>
+    <div style="font-size:16px;color:var(--text-mid);">= Готовая гипотеза для запуска</div>
+  </div>
+
+  <div class="h2">Что у вас на руках после этого модуля:</div>
+
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:24px;">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">Модуль 2:</div>
+        <div style="font-size:14px;color:var(--text-mid);">Deep Research: рынок, тренды, конкуренты, 1-1-1</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">ДНК Клиента:</div>
+        <div style="font-size:14px;color:var(--text-mid);">3-5 сегментов с портретами, болями, цитатами</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">Оффер:</div>
+        <div style="font-size:14px;color:var(--text-mid);">Формула: [Результат] за [Срок] даже если [Барьер]</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">ТЗ на сайт:</div>
+        <div style="font-size:14px;color:var(--text-mid);">Текстовый прототип лендинга из 10 блоков</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">Кросс-чек:</div>
+        <div style="font-size:14px;color:var(--text-mid);">Все верифицировано данными аудитории</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h2">Весь путь одним взглядом</div>
+
+  <div style="display:flex;flex-direction:column;gap:16px;margin:32px 0;">
+    <!-- Step 1 -->
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);">1</div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЗАДАЧА</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:15px;color:var(--heading);margin-bottom:8px;">Принять решение / Сделать стратегию</div>
+        <div style="font-size:13px;color:var(--text-mid);">🔍 Deep Research</div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЦКП</div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);">1-1-1</div>
+        <div style="font-size:11px;color:var(--text-dim);">(1 ниша, 1 продукт, 1 аудитория)</div>
+      </div>
+    </div>
+    
+    <div style="text-align:center;color:var(--accent);font-size:20px;">↓</div>
+    
+    <!-- Step 2 -->
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, rgba(139,92,246,0.2), rgba(139,92,246,0.05));border:2px solid var(--purple-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--purple);">2</div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЗАДАЧА</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:15px;color:var(--heading);margin-bottom:4px;">Сделать детальное описание ЦА</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:6px;">• Искусственные данные (DR)<br>• Кастдевы (реальные данные)</div>
+        <div style="font-size:13px;color:var(--purple);">🧠 ИИ-Ассистент</div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЦКП</div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);">ДНК Клиента</div>
+      </div>
+    </div>
+    
+    <div style="text-align:center;color:var(--accent);font-size:20px;">↓</div>
+    
+    <!-- Step 3 -->
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);">3</div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЗАДАЧА</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:15px;color:var(--heading);margin-bottom:8px;">Сделать оффер</div>
+        <div style="font-size:13px;color:var(--accent);">⚡ ИИ-Ассистент (Hormozi)</div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЦКП</div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);">Готовое ТЗ на сайт / презу</div>
+      </div>
+    </div>
+    
+    <div style="text-align:center;color:var(--accent);font-size:20px;">↓</div>
+    
+    <!-- Step 4 -->
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);">4</div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЗАДАЧА</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:15px;color:var(--heading);margin-bottom:8px;">Конвертер</div>
+        <div style="font-size:13px;color:var(--text-mid);display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:11.5px;">VSL (видео)</span>
+          <span style="padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:11.5px;">Презентация</span>
+          <span style="padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:11.5px;">Сайт / Лендинг</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЦКП</div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);">Конвертер</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg, rgba(245,158,11,0.12), rgba(245,158,11,0.04));border:2px solid var(--accent-border);border-radius:14px;padding:32px;margin:32px 0;">
+    <p style="font-size:16px;color:var(--text);text-align:center;line-height:1.8;margin:0;">
+      Раньше это заняло бы <span style="text-decoration:line-through;color:var(--text-dim);font-weight:500;">2-3 недели</span> и <span style="text-decoration:line-through;color:var(--text-dim);font-weight:500;">5,000+&nbsp;$</span> на агентство.<br>
+      Теперь – <strong style="color:var(--accent);font-family:var(--display);font-size:18px;">4-5 часов</strong> с помощью ИИ.
+    </p>
+  </div>
+</div>
+<div class="uk">
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+    <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:22px;color:var(--accent);">6</div>
+    <div>
+      <h1 class="section-title" style="margin:0;font-size:36px;">Фінальна формула</h1>
+      <div style="font-size:13px;color:var(--text-dim);margin-top:4px;">⏱ ~5 хв</div>
+    </div>
+  </div>
+
+  <p class="section-desc">Зафіксуйте результат. Одна аудиторія + один біль + один продукт = готова гіпотеза.</p>
+
+  <div style="background:linear-gradient(135deg, rgba(245,158,11,0.08), rgba(245,158,11,0.02));border:2px solid var(--accent-border);border-radius:16px;padding:32px;text-align:center;margin:32px 0;">
+    <div style="font-family:var(--display);font-weight:800;font-size:clamp(20px, 4vw, 32px);color:var(--accent);line-height:1.4;margin-bottom:8px;">1 Аудиторія + 1 Біль + 1 Продукт</div>
+    <div style="font-size:16px;color:var(--text-mid);">= Готова гіпотеза для запуску</div>
+  </div>
+
+  <div class="h2">Що у вас на руках після цього модуля:</div>
+
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:24px;">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">Модуль 2:</div>
+        <div style="font-size:14px;color:var(--text-mid);">Deep Research: ринок, тренди, конкуренти, 1-1-1</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">ДНК Клієнта:</div>
+        <div style="font-size:14px;color:var(--text-mid);">3-5 сегментів з портретами, болями, цитатами</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">Оффер:</div>
+        <div style="font-size:14px;color:var(--text-mid);">Формула: [Результат] за [Термін] навіть якщо [Бар'єр]</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">ТЗ на сайт:</div>
+        <div style="font-size:14px;color:var(--text-mid);">Текстовий прототип лендінгу з 10 блоків</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start;">
+        <div style="font-family:var(--display);font-weight:800;font-size:13px;color:var(--accent);min-width:140px;">Крос-чек:</div>
+        <div style="font-size:14px;color:var(--text-mid);">Усе верифіковано даними аудиторії</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h2">Весь шлях одним поглядом</div>
+
+  <div style="display:flex;flex-direction:column;gap:16px;margin:32px 0;">
+    <!-- Step 1 -->
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);">1</div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЗАВДАННЯ</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:15px;color:var(--heading);margin-bottom:8px;">Прийняти рішення / Зробити стратегію</div>
+        <div style="font-size:13px;color:var(--text-mid);">🔍 Deep Research</div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЦКП</div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);">1-1-1</div>
+        <div style="font-size:11px;color:var(--text-dim);">(1 ніша, 1 продукт, 1 аудиторія)</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:var(--accent);font-size:20px;">↓</div>
+
+    <!-- Step 2 -->
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, rgba(139,92,246,0.2), rgba(139,92,246,0.05));border:2px solid var(--purple-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--purple);">2</div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЗАВДАННЯ</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:15px;color:var(--heading);margin-bottom:4px;">Зробити детальний опис ЦА</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-bottom:6px;">• Штучні дані (DR)<br>• Кастдеви (реальні дані)</div>
+        <div style="font-size:13px;color:var(--purple);">🧠 ШІ-Асистент</div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЦКП</div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);">ДНК Клієнта</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:var(--accent);font-size:20px;">↓</div>
+
+    <!-- Step 3 -->
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);">3</div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЗАВДАННЯ</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:15px;color:var(--heading);margin-bottom:8px;">Зробити оффер</div>
+        <div style="font-size:13px;color:var(--accent);">⚡ ШІ-Асистент (Hormozi)</div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЦКП</div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);">Готове ТЗ на сайт / презу</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:var(--accent);font-size:20px;">↓</div>
+
+    <!-- Step 4 -->
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;">
+      <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05));border:2px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);">4</div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЗАВДАННЯ</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:15px;color:var(--heading);margin-bottom:8px;">Конвертер</div>
+        <div style="font-size:13px;color:var(--text-mid);display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:11.5px;">VSL (відео)</span>
+          <span style="padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:11.5px;">Презентація</span>
+          <span style="padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:11.5px;">Сайт / Лендінг</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;">ЦКП</div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--accent);">Конвертер</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg, rgba(245,158,11,0.12), rgba(245,158,11,0.04));border:2px solid var(--accent-border);border-radius:14px;padding:32px;margin:32px 0;">
+    <p style="font-size:16px;color:var(--text);text-align:center;line-height:1.8;margin:0;">
+      Раніше це зайняло б <span style="text-decoration:line-through;color:var(--text-dim);font-weight:500;">2-3 тижні</span> і <span style="text-decoration:line-through;color:var(--text-dim);font-weight:500;">5,000+&nbsp;$</span> на агентство.<br>
+      Тепер – <strong style="color:var(--accent);font-family:var(--display);font-size:18px;">4-5 годин</strong> за допомогою ШІ.
+    </p>
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="7" data-id="nextlevel" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Продвинутый подход</div>
+  <h1 class="section-title">Next<br><em>Level</em></h1>
+  <p class="section-desc">Когда стандартного промпта недостаточно и нужно обработать большой объем данных – переходи от «сделай анализ» к «напиши программу, которая сделает анализ».</p>
+
+  <div class="h2">«Сделай анализ» vs «Напиши программу»</div>
+
+  <div class="vs-grid" style="margin-bottom:24px;">
+    <div class="vs-card" style="border-left:3px solid var(--blue);">
+      <div class="vs-card-icon">💬</div>
+      <div class="vs-card-title">Промпт-подход</div>
+      <div class="vs-card-body">
+        «Проанализируй конкурентов и сделай досье». AI обрабатывает все разом, может пропустить детали, выдает поверхностный результат на больших объемах.
+        <br><br>
+        <strong style="color:var(--text);">Когда подходит:</strong> малый объем данных, быстрая задача, первый черновик.
+      </div>
+    </div>
+    <div class="vs-card" style="border-left:3px solid var(--accent);">
+      <div class="vs-card-icon">⚙</div>
+      <div class="vs-card-title">Программный подход</div>
+      <div class="vs-card-body">
+        «Напиши программу, которая проанализирует <strong>каждого</strong> конкурента отдельно и сделает детальное досье». AI пишет код, код обрабатывает данные системно.
+        <br><br>
+        <strong style="color:var(--accent);">Когда подходит:</strong> много объектов, нужна глубина по каждому, системный анализ.
+      </div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-bottom:16px;">
+    <span class="note-icon">💡</span>
+    <span><strong>Ключевая разница:</strong> промпт «проанализируй 33 компании» → поверхностный обзор. Промпт «напиши программу, которая каждую из 33 компаний проанализирует отдельно, найдет логотип, сделает досье и представит в удобном виде» → глубокий результат по каждой.</span>
+  </div>
+
+  <p class="p-body">Этот подход применим не только к конкурентам. Любая задача, где нужно обработать <strong>много однотипных объектов с одинаковой глубиной</strong> – переписки, звонки, лиды, продукты – выигрывает от программного подхода. <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a> умеет писать и запускать такие программы.</p>
+
+  <div class="h2">Скиллы Claude Code</div>
+
+  <p class="p-body">Если в <a href="https://claude.ai" target="_blank">Claude Projects</a> загрузить слишком много контекста (гигабайты переписок, сотни транскриптов) – он может потратить много токенов, работать долго или выдать поверхностный результат. Для этого есть <strong>скиллы</strong>.</p>
+
+  <div class="action-block">
+    <div style="font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">Аналогия: босс в кабинете</div>
+    <div style="font-size:14px;color:var(--text-mid);line-height:1.7;">
+      <strong style="color:var(--text);">Без скиллов:</strong> ходишь к каждому сотруднику в отдельный кабинет, каждый раз пересказываешь контекст, ждешь результат, несешь к следующему.
+      <br><br>
+      <strong style="color:var(--text);">Со скиллами:</strong> сидишь как босс в одном кабинете. Провел планерку – все в курсе. Вызываешь каждого сотрудника по очереди, они работают последовательно в одном месте с одной информацией.
+    </div>
+  </div>
+
+  <div class="h3"><a href="https://www.anthropic.com/claude/code" target="_blank" style="color:var(--heading);">Claude Code</a> + <a href="https://notebooklm.google.com" target="_blank" style="color:var(--heading);">NotebookLM</a> через скилл</div>
+  <p class="p-body">Связка, которая решает проблему больших объемов данных. Все данные хранятся в <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a> (как на удаленном сервере), а <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a> обращается к ним через скилл – запрашивает нужные ответы, получает синтезированные данные и выполняет задачу.</p>
+
+  <div class="steps-list" style="margin-bottom:24px;">
+    <div class="step-item"><div class="step-dot">1</div><div class="step-text"><strong>Данные в <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a></strong> – загрузи Telegram, Instagram, Deep Research в отдельные ноутбуки</div></div>
+    <div class="step-item"><div class="step-dot">2</div><div class="step-text"><strong>Скилл NLM</strong> – позволяет <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a> обращаться к <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a> за вопросами, которые нужны</div></div>
+    <div class="step-item"><div class="step-dot">3</div><div class="step-text"><strong>Скилл ДНК клиента</strong> – задает правила анализа, прогоняет данные по методологии</div></div>
+    <div class="step-item"><div class="step-dot">4</div><div class="step-text"><strong>Результат</strong> – в одном чатике <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a> вызывает нужные скиллы по очереди, не теряя контекст</div></div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Скиллы – это next level. Для большинства задач первого уровня сложности достаточно обычного ассистента в <a href="https://claude.ai" target="_blank">Claude Projects</a>. Скиллы нужны, когда данных много и нужно <strong>соединить несколько процессов в одну цепочку</strong>.</span>
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Просунутий підхід</div>
+  <h1 class="section-title">Next<br><em>Level</em></h1>
+  <p class="section-desc">Коли стандартного промпта недостатньо і потрібно обробити великий обсяг даних – переходь від «зроби аналіз» до «напиши програму, яка зробить аналіз».</p>
+
+  <div class="h2">«Зроби аналіз» vs «Напиши програму»</div>
+
+  <div class="vs-grid" style="margin-bottom:24px;">
+    <div class="vs-card" style="border-left:3px solid var(--blue);">
+      <div class="vs-card-icon">💬</div>
+      <div class="vs-card-title">Промпт-підхід</div>
+      <div class="vs-card-body">
+        «Проаналізуй конкурентів і зроби досьє». AI обробляє все разом, може пропустити деталі, видає поверхневий результат на великих обсягах.
+        <br><br>
+        <strong style="color:var(--text);">Коли підходить:</strong> малий обсяг даних, швидке завдання, перший чернетковий варіант.
+      </div>
+    </div>
+    <div class="vs-card" style="border-left:3px solid var(--accent);">
+      <div class="vs-card-icon">⚙</div>
+      <div class="vs-card-title">Програмний підхід</div>
+      <div class="vs-card-body">
+        «Напиши програму, яка проаналізує <strong>кожного</strong> конкурента окремо і зробить детальне досьє». AI пише код, код обробляє дані системно.
+        <br><br>
+        <strong style="color:var(--accent);">Коли підходить:</strong> багато об'єктів, потрібна глибина по кожному, системний аналіз.
+      </div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-bottom:16px;">
+    <span class="note-icon">💡</span>
+    <span><strong>Ключова різниця:</strong> промпт «проаналізуй 33 компанії» → поверхневий огляд. Промпт «напиши програму, яка кожну з 33 компаній проаналізує окремо, знайде логотип, зробить досьє і подасть у зручному вигляді» → глибокий результат по кожній.</span>
+  </div>
+
+  <p class="p-body">Цей підхід застосовний не лише до конкурентів. Будь-яке завдання, де потрібно обробити <strong>багато однотипних об'єктів з однаковою глибиною</strong> – листування, дзвінки, ліди, продукти – виграє від програмного підходу. <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a> вміє писати і запускати такі програми.</p>
+
+  <div class="h2">Скіли Claude Code</div>
+
+  <p class="p-body">Якщо у <a href="https://claude.ai" target="_blank">Claude Projects</a> завантажити забагато контексту (гігабайти листувань, сотні транскриптів) – він може витратити багато токенів, працювати довго або видати поверхневий результат. Для цього є <strong>скіли</strong>.</p>
+
+  <div class="action-block">
+    <div style="font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">Аналогія: бос у кабінеті</div>
+    <div style="font-size:14px;color:var(--text-mid);line-height:1.7;">
+      <strong style="color:var(--text);">Без скілів:</strong> ходиш до кожного співробітника в окремий кабінет, щоразу переказуєш контекст, чекаєш результат, несеш до наступного.
+      <br><br>
+      <strong style="color:var(--text);">Зі скілами:</strong> сидиш як бос в одному кабінеті. Провів планерку – усі в курсі. Викликаєш кожного співробітника по черзі, вони працюють послідовно в одному місці з однією інформацією.
+    </div>
+  </div>
+
+  <div class="h3"><a href="https://www.anthropic.com/claude/code" target="_blank" style="color:var(--heading);">Claude Code</a> + <a href="https://notebooklm.google.com" target="_blank" style="color:var(--heading);">NotebookLM</a> через скіл</div>
+  <p class="p-body">Зв'язка, яка вирішує проблему великих обсягів даних. Усі дані зберігаються в <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a> (як на віддаленому сервері), а <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a> звертається до них через скіл – запитує потрібні відповіді, отримує синтезовані дані і виконує завдання.</p>
+
+  <div class="steps-list" style="margin-bottom:24px;">
+    <div class="step-item"><div class="step-dot">1</div><div class="step-text"><strong>Дані в <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a></strong> – завантаж Telegram, Instagram, Deep Research в окремі ноутбуки</div></div>
+    <div class="step-item"><div class="step-dot">2</div><div class="step-text"><strong>Скіл NLM</strong> – дозволяє <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a> звертатися до <a href="https://notebooklm.google.com" target="_blank">NotebookLM</a> за потрібними питаннями</div></div>
+    <div class="step-item"><div class="step-dot">3</div><div class="step-text"><strong>Скіл ДНК клієнта</strong> – задає правила аналізу, проганяє дані за методологією</div></div>
+    <div class="step-item"><div class="step-dot">4</div><div class="step-text"><strong>Результат</strong> – в одному чатику <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a> викликає потрібні скіли по черзі, не втрачаючи контекст</div></div>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Скіли – це next level. Для більшості завдань першого рівня складності достатньо звичайного асистента в <a href="https://claude.ai" target="_blank">Claude Projects</a>. Скіли потрібні, коли даних багато і треба <strong>з'єднати кілька процесів в один ланцюжок</strong>.</span>
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="8" data-id="homework" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Задание для внедрения</div>
+  <h1 class="section-title">Задание<br><em>на сегодня</em></h1>
+  <p class="section-desc">Ваша задача – пройти полный цикл от «ДНК клиента» до текстового прототипа лендинга, валидированного данными аудитории.</p>
+
+  <div class="h2">Workflow (4 шага)</div>
+
+  <div class="steps-list" style="margin-bottom:24px;">
+    <div class="step-item">
+      <div class="step-dot" style="background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);">1</div>
+      <div class="step-text"><strong>Создайте ДНК Клиента</strong> – используйте ассистента ДНК, загрузите Deep Research ИЛИ CustDev-данные</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot" style="background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);">2</div>
+      <div class="step-text"><strong>Создайте оффер через Хормози-ассистента</strong> – сначала агрессивный оффер, потом адаптация под себя</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot" style="background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);">3</div>
+      <div class="step-text"><strong>Создайте текстовый прототип лендинга</strong> – 10-блочная структура на базе оффера</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot" style="background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);">4</div>
+      <div class="step-text"><strong>Сделайте кросс-чек</strong> – проверьте оффер и лендинг на соответствие данным ДНК</div>
+    </div>
+  </div>
+
+  <div class="h3">Промпт для смягчения оффера</div>
+  <p class="p-body">Хормози часто делает достаточно агрессивный оффер. Если тебе ближе экологичный подход – используй специальный промпт для адаптации (уже есть в секции «Хормози»). Он снижает давление, убирает манипулятивные триггеры, но сохраняет структуру и силу предложения.</p>
+
+  <div class="result-box" style="margin-bottom:16px;">
+    <div class="result-label">№1 Домашнее задание считается выполненным, когда</div>
+    у вас на руках есть текстовый прототип (ТЗ), верифицированный данными вашей аудитории. Это фундамент, который на следующем этапе превратится в работающий сайт за несколько минут.
+  </div>
+
+  <div class="result-box">
+    <div class="result-label">№2 Присылайте в ответ:</div>
+    • Ссылку на Claude Project с «ДНК Клиента»<br>
+    • Ссылку на Claude Project с «Оффером по Хормози»<br>
+    • PDF или Google Doc с текстовым прототипом лендинга
+  </div>
+
+  <div class="h2">Следующие шаги</div>
+  <div class="note" style="margin-bottom:24px;">
+    <span class="note-icon">📅</span>
+    <span>На Q&A-сессии в субботу, 12.12 в 11:00 по Киеву, мы на ваших кейсах разберем, как на основе «ДНК клиента» сформировать твердую маркетинговую гипотезу «1 аудитория + 1 боль + 1 продукт» и упаковать ее в верифицированный данными текстовый прототип лендинга из 10 смысловых блоков.</span>
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Завдання для впровадження</div>
+  <h1 class="section-title">Завдання<br><em>на сьогодні</em></h1>
+  <p class="section-desc">Ваше завдання – пройти повний цикл від «ДНК клієнта» до текстового прототипу лендінгу, валідованого даними аудиторії.</p>
+
+  <div class="h2">Workflow (4 кроки)</div>
+
+  <div class="steps-list" style="margin-bottom:24px;">
+    <div class="step-item">
+      <div class="step-dot" style="background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);">1</div>
+      <div class="step-text"><strong>Створіть ДНК Клієнта</strong> – використовуйте асистента ДНК, завантажте Deep Research АБО CustDev-дані</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot" style="background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);">2</div>
+      <div class="step-text"><strong>Створіть оффер через Хормозі-асистента</strong> – спочатку агресивний оффер, потім адаптація під себе</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot" style="background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);">3</div>
+      <div class="step-text"><strong>Створіть текстовий прототип лендінгу</strong> – 10-блочна структура на базі офферу</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot" style="background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent);">4</div>
+      <div class="step-text"><strong>Зробіть крос-чек</strong> – перевірте оффер і лендінг на відповідність даним ДНК</div>
+    </div>
+  </div>
+
+  <div class="h3">Промпт для «пом'якшення» офферу</div>
+  <p class="p-body">Хормозі часто робить досить агресивний оффер. Якщо тобі ближчий екологічний підхід – використовуй спеціальний промпт для адаптації (вже є в секції «Хормозі»). Він знижує тиск, прибирає маніпулятивні тригери, але зберігає структуру і силу пропозиції.</p>
+
+  <div class="result-box" style="margin-bottom:16px;">
+    <div class="result-label">№1 Домашнє завдання вважається виконаним, коли</div>
+    у вас на руках є текстовий прототип (ТЗ), верифікований даними вашої аудиторії. Це фундамент, який на наступному етапі перетвориться на робочий сайт за кілька хвилин.
+  </div>
+
+  <div class="result-box">
+    <div class="result-label">№2 Надсилайте у відповідь:</div>
+    • Посилання на Claude Project з «ДНК Клієнта»<br>
+    • Посилання на Claude Project з «Оффером по Хормозі»<br>
+    • PDF або Google Doc з текстовим прототипом лендінгу
+  </div>
+
+  <div class="h2">Наступні кроки</div>
+  <div class="note" style="margin-bottom:24px;">
+    <span class="note-icon">📅</span>
+    <span>На Q&A-сесії в суботу, 12.12 об 11:00 за Києвом, ми на ваших кейсах розберемо, як на основі «ДНК клієнта» сформувати тверду маркетингову гіпотезу «1 аудиторія + 1 біль + 1 продукт» і запакувати її у верифікований даними текстовий прототип лендінгу з 10 смислових блоків.</span>
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="9" data-id="resources" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Полезные ссылки</div>
+  <h1 class="section-title">Ресурсы<br><em>воркшопа</em></h1>
+  <p class="section-desc">Все материалы для прохождения задания в одном месте. Инструкции, шаблоны и готовые ассистенты – открывайте по ссылкам ниже.</p>
+
+  <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
+    <a href="https://docs.google.com/document/d/1VNM0XxLCmUmCBngNJ1DDW5tY-unqIyGfqnTakF_DXKY/edit?usp=drive_link" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--accent);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">📄</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Инструкция ДНК Клиента</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">Google Docs – инструкция и файлы для ассистента</div>
+      </div>
+      <div style="color:var(--accent);font-size:18px;flex-shrink:0;">→</div>
+    </a>
+
+    <a href="https://drive.google.com/drive/folders/1XMyNn6nhy8UIODgM0aOygA24hSpUD0D8?usp=drive_link" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--green);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--green-dim);border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">📁</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Материалы Offer</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">Google Drive – материалы по офферу Хормози</div>
+      </div>
+      <div style="color:var(--green);font-size:18px;flex-shrink:0;">→</div>
+    </a>
+
+    <a href="https://drive.google.com/drive/folders/18vcd9KE6KCP2uFb0YI9UkQDcJnr-o8fQ?usp=drive_link" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--purple);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--purple-dim);border:1px solid var(--purple-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">✨</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Google Gem</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">Google Drive – папка с Gem для Gemini</div>
+      </div>
+      <div style="color:var(--purple);font-size:18px;flex-shrink:0;">→</div>
+    </a>
+
+    <a href="https://virtual-employees-personal.vercel.app/" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--blue);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--blue-dim);border:1px solid var(--blue-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🤖</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Виртуальные сотрудники</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">virtual-employees-personal.vercel.app</div>
+      </div>
+      <div style="color:var(--blue);font-size:18px;flex-shrink:0;">→</div>
+    </a> <a href="https://www.youtube.com/watch?v=dU8iv_X89pI" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--red);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;"> <div style="width:48px;height:48px;border-radius:10px;background:var(--orange-dim);border:1px solid var(--orange-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">▶️</div> <div style="flex:1;min-width:0;"> <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Как собирать данные из Телеграм</div> <div style="font-size:12.5px;color:var(--text-dim);">YouTube – Telegram, NotebookLM и Claude Code: переписка аудитории для ДНК клиента</div> </div> <div style="color:var(--red);font-size:18px;flex-shrink:0;">→</div> </a>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Все ссылки открываются в новой вкладке. Сохраните эту страницу в закладки, чтобы быстро возвращаться к материалам.</span>
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Корисні посилання</div>
+  <h1 class="section-title">Ресурси<br><em>воркшопу</em></h1>
+  <p class="section-desc">Усі матеріали для проходження завдання в одному місці. Інструкції, шаблони та готові асистенти – відкривайте за посиланнями нижче.</p>
+
+  <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
+    <a href="https://docs.google.com/document/d/1VNM0XxLCmUmCBngNJ1DDW5tY-unqIyGfqnTakF_DXKY/edit?usp=drive_link" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--accent);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">📄</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Інструкція ДНК Клієнта</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">Google Docs – інструкція та файли для асистента</div>
+      </div>
+      <div style="color:var(--accent);font-size:18px;flex-shrink:0;">→</div>
+    </a>
+
+    <a href="https://drive.google.com/drive/folders/1XMyNn6nhy8UIODgM0aOygA24hSpUD0D8?usp=drive_link" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--green);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--green-dim);border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">📁</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Матеріали Offer</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">Google Drive – матеріали по оферу Хормозі</div>
+      </div>
+      <div style="color:var(--green);font-size:18px;flex-shrink:0;">→</div>
+    </a>
+
+    <a href="https://drive.google.com/drive/folders/18vcd9KE6KCP2uFb0YI9UkQDcJnr-o8fQ?usp=drive_link" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--purple);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--purple-dim);border:1px solid var(--purple-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">✨</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Google Gem</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">Google Drive – папка з Gem для Gemini</div>
+      </div>
+      <div style="color:var(--purple);font-size:18px;flex-shrink:0;">→</div>
+    </a>
+
+    <a href="https://virtual-employees-personal.vercel.app/" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--blue);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;">
+      <div style="width:48px;height:48px;border-radius:10px;background:var(--blue-dim);border:1px solid var(--blue-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🤖</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Віртуальні співробітники</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">virtual-employees-personal.vercel.app</div>
+      </div>
+      <div style="color:var(--blue);font-size:18px;flex-shrink:0;">→</div>
+    </a> <a href="https://www.youtube.com/watch?v=dU8iv_X89pI" target="_blank" class="card" style="display:flex;align-items:center;gap:16px;border-left:3px solid var(--red);text-decoration:none;margin-bottom:0;transition:border-color 0.2s,transform 0.2s;"> <div style="width:48px;height:48px;border-radius:10px;background:var(--orange-dim);border:1px solid var(--orange-border);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">▶️</div> <div style="flex:1;min-width:0;"> <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:2px;">Як збирати дані з Телеграму</div> <div style="font-size:12.5px;color:var(--text-dim);">YouTube – Telegram, NotebookLM і Claude Code: листування аудиторії для ДНК клієнта</div> </div> <div style="color:var(--red);font-size:18px;flex-shrink:0;">→</div> </a>
+  </div>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Усі посилання відкриваються в новій вкладці. Збережіть цю сторінку в закладки, щоб швидко повертатися до матеріалів.</span>
+  </div>
+</div>
+</article>
+<article class="glass step" data-step="10" data-id="next" hidden>
+<div class="ru">
+  <div class="section-eyebrow">Следующие модули</div>
+  <h1 class="section-title">Что<br><em>дальше</em></h1>
+  <p class="section-desc">Смысловая часть готова. Теперь – техническая: превращаем текст в работающий сайт с дизайном, фото, анимациями. И дальше – в полную автоматизацию.</p>
+
+  <div class="card" style="border-left:3px solid var(--green);margin-bottom:16px;">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+      <div style="width:42px;height:42px;border-radius:10px;background:var(--green-dim);border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:14px;color:var(--green);flex-shrink:0;">4</div>
+      <div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--heading);">Вайб-кодинг: создание лендингов</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">Модуль 4 – следующий воркшоп</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p><strong>Что внутри:</strong></p>
+      <p>• Из текста – в конверсионный сайт через <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a>, голосом<br>
+      • AI-фото через Nano Banana Pro и FlowWith<br>
+      • Анимация из фото через Grok – без видеографа<br>
+      • Интерактивы: ROI-калькуляторы, квизы, визуализаторы<br>
+      • Публикация за 5 минут через Vercel</p>
+      <p><strong>Результат:</strong> Работающий лендинг с дизайном, фото, анимациями – доступный по ссылке.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+        <a href="https://www.anthropic.com/claude/code" target="_blank" class="tag tag-accent" style="text-decoration:none;">Claude Code</a>
+        <a href="https://nanobanana.pro" target="_blank" class="tag tag-accent" style="text-decoration:none;">Nano Banana Pro</a>
+        <a href="https://flowwith.io" target="_blank" class="tag tag-blue" style="text-decoration:none;">FlowWith</a>
+        <a href="https://grok.x.ai" target="_blank" class="tag tag-gray" style="text-decoration:none;">Grok</a>
+        <a href="https://vercel.com" target="_blank" class="tag tag-green" style="text-decoration:none;">Vercel</a>
+        <a href="https://chatgpt.com" target="_blank" class="tag tag-accent" style="text-decoration:none;">ChatGPT</a>
+        <a href="https://docs.google.com" target="_blank" class="tag tag-gray" style="text-decoration:none;">Google Docs</a>
+      </div>
+      <p style="margin-top:12px;"><strong>Навык на выходе:</strong></p>
+      <p>✓ Лендинг за 2-4 часа с дизайном и интерактивами<br>
+      ✓ Визуал без дизайнера и фотографа<br>
+      ✓ Публикация за 5 минут через Vercel</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+    <div class="card" style="border-left:3px solid var(--purple);">
+      <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:8px;">Модуль 5 – 16 форматов контента</div>
+      <div class="card-body">16 форматов контента для соцсетей и блога. Системная контент-стратегия вместо хаотичных постов.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--teal);">
+      <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:8px;">Модуль 6 – Видео, фото, голос, аватар</div>
+      <div class="card-body">Фото, видео, карусели и AI-аватары. Визуал для соцсетей и рекламы без дизайнера и оператора.</div>
+    </div>
+  </div>
+
+  <div class="h2">Финальная формула</div>
+  <div class="formula" style="text-align:center;font-size:20px;padding:28px;margin-bottom:24px;">1 Аудитория + 1 Боль + 1 Продукт<br>= Готовая гипотеза для запуска</div>
+
+  <div class="h3">Что у тебя на руках после этого модуля</div>
+  <table style="margin-bottom:24px;">
+    <tbody>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">Deep Research:</td>
+        <td>рынок, тренды, конкуренты, 1-1-1</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">ДНК Клиента:</td>
+        <td>3-5 сегментов с портретами, болями, цитатами</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">Оффер:</td>
+        <td>Формула: [Результат] за [Срок] даже если [Барьер]</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">ТЗ на сайт:</td>
+        <td>Текстовый прототип лендинга из 10 блоков</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">Кросс-чек:</td>
+        <td>Все верифицировано данными аудитории</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Раньше это заняло бы 2-3 недели и 5,000+&nbsp;$ на агентство. Теперь – 4-5 часов с помощью ИИ.</span>
+  </div>
+
+  <div style="margin-top:32px;">
+    <button class="cta-btn" onclick="showSection('homework', document.querySelector('.nav-item[onclick*=homework]'))">Перейти к заданию →</button>
+  </div>
+</div>
+<div class="uk">
+  <div class="section-eyebrow">Наступні модулі</div>
+  <h1 class="section-title">Що<br><em>далі</em></h1>
+  <p class="section-desc">Смислова частина готова. Тепер – технічна: перетворюємо текст на робочий сайт з дизайном, фото, анімаціями. І далі – у повну автоматизацію.</p>
+
+  <div class="card" style="border-left:3px solid var(--green);margin-bottom:16px;">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+      <div style="width:42px;height:42px;border-radius:10px;background:var(--green-dim);border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:14px;color:var(--green);flex-shrink:0;">4</div>
+      <div>
+        <div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--heading);">Вайб-кодинг: створення лендінгів</div>
+        <div style="font-size:12.5px;color:var(--text-dim);">Модуль 4 – наступний воркшоп</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p><strong>Що всередині:</strong></p>
+      <p>• З тексту – у конверсійний сайт через <a href="https://www.anthropic.com/claude/code" target="_blank">Claude Code</a>, голосом<br>
+      • AI-фото через Nano Banana Pro і FlowWith<br>
+      • Анімація з фото через Grok – без відеографа<br>
+      • Інтерактиви: ROI-калькулятори, квізи, візуалізатори<br>
+      • Публікація за 5 хвилин через Vercel</p>
+      <p><strong>Результат:</strong> Робочий лендинг з дизайном, фото, анімаціями – доступний за посиланням.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+        <a href="https://www.anthropic.com/claude/code" target="_blank" class="tag tag-accent" style="text-decoration:none;">Claude Code</a>
+        <a href="https://nanobanana.pro" target="_blank" class="tag tag-accent" style="text-decoration:none;">Nano Banana Pro</a>
+        <a href="https://flowwith.io" target="_blank" class="tag tag-blue" style="text-decoration:none;">FlowWith</a>
+        <a href="https://grok.x.ai" target="_blank" class="tag tag-gray" style="text-decoration:none;">Grok</a>
+        <a href="https://vercel.com" target="_blank" class="tag tag-green" style="text-decoration:none;">Vercel</a>
+        <a href="https://chatgpt.com" target="_blank" class="tag tag-accent" style="text-decoration:none;">ChatGPT</a>
+        <a href="https://docs.google.com" target="_blank" class="tag tag-gray" style="text-decoration:none;">Google Docs</a>
+      </div>
+      <p style="margin-top:12px;"><strong>Навичка на виході:</strong></p>
+      <p>✓ Лендинг за 2-4 години з дизайном та інтерактивами<br>
+      ✓ Візуал без дизайнера і фотографа<br>
+      ✓ Публікація за 5 хвилин через Vercel</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+    <div class="card" style="border-left:3px solid var(--purple);">
+      <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:8px;">Модуль 5 – 16 форматов контента</div>
+      <div class="card-body">16 форматів контенту для соцмереж і блогу. Системна контент-стратегія замість хаотичних постів.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--teal);">
+      <div style="font-family:var(--display);font-weight:700;font-size:14px;color:var(--heading);margin-bottom:8px;">Модуль 6 – Відео, фото, голос, аватар</div>
+      <div class="card-body">Фото, відео, каруселі та AI-аватари. Візуал для соцмереж і реклами без дизайнера й оператора.</div>
+    </div>
+  </div>
+
+  <div class="h2">Фінальна формула</div>
+  <div class="formula" style="text-align:center;font-size:20px;padding:28px;margin-bottom:24px;">1 Аудиторія + 1 Біль + 1 Продукт<br>= Готова гіпотеза для запуску</div>
+
+  <div class="h3">Що в тебе на руках після цього модуля</div>
+  <table style="margin-bottom:24px;">
+    <tbody>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">Deep Research:</td>
+        <td>ринок, тренди, конкуренти, 1-1-1</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">ДНК Клієнта:</td>
+        <td>3-5 сегментів з портретами, болями, цитатами</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">Оффер:</td>
+        <td>Формула: [Результат] за [Термін] навіть якщо [Бар'єр]</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">ТЗ на сайт:</td>
+        <td>Текстовий прототип лендингу з 10 блоків</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;color:var(--text);">Крос-чек:</td>
+        <td>Усе верифіковано даними аудиторії</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <span class="note-icon">💡</span>
+    <span>Раніше це зайняло б 2-3 тижні і 5,000+&nbsp;$ на агентство. Тепер – 4-5 годин за допомогою ШІ.</span>
+  </div>
+
+  <div style="margin-top:32px;">
+    <button class="cta-btn" onclick="showSection('homework', document.querySelector('.nav-item[onclick*=homework]'))">Перейти до завдання →</button>
+  </div>
+</div>
+</article>
+  </div></main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,steps=[].slice.call(document.querySelectorAll('.step')),N=steps.length,cur=0;
+  var IDS=steps.map(function(s){return s.dataset.id;});
+  var hero=document.getElementById('hero'),track=document.getElementById('track'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next'),fill=document.getElementById('sideFill');
+  var side=document.getElementById('side'),ov=document.getElementById('ov'),menuNum=document.getElementById('menuNum');
+  var items=[].slice.call(document.querySelectorAll('.nav-item'));
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  var seen=(store('op-w3-seen')||'').split(',').filter(Boolean).map(Number);
+  steps.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',String(i+1));b.addEventListener('click',function(){show(i);});track.appendChild(b);});
+  var dots=[].slice.call(track.children);
+  function pad(n){return (n<10?'0':'')+n;}
+  function show(n,keep){
+    cur=Math.max(0,Math.min(N-1,n));
+    if(seen.indexOf(cur)<0){seen.push(cur);store('op-w3-seen',seen.join(','));}
+    steps.forEach(function(s,i){s.hidden=i!==cur;});
+    hero.hidden=cur!==0;
+    dots.forEach(function(b,i){b.classList.toggle('on',i===cur);b.classList.toggle('seen',seen.indexOf(i)>-1&&i!==cur);});
+    items.forEach(function(b,i){b.classList.toggle('active',i===cur);b.classList.toggle('seen',seen.indexOf(i)>-1&&i!==cur);if(i===cur){b.setAttribute('aria-current','step');}else b.removeAttribute('aria-current');});
+    count.innerHTML='<b>'+pad(cur+1)+'</b> / '+pad(N);
+    menuNum.textContent=pad(cur+1)+'/'+pad(N);
+    fill.style.width=((cur+1)/N*100)+'%';
+    prev.disabled=cur===0;next.disabled=cur===N-1;
+    side.classList.remove('open');ov.classList.remove('open');
+    try{history.replaceState(null,'',location.search+'#'+(cur+1));}catch(e){}
+    if(!keep)window.scrollTo(0,0);
+  }
+  window.showSection=function(id){var i=IDS.indexOf(id);if(i>-1)show(i);};
+  window.goToNext=function(id){var i=IDS.indexOf(id);show(i+1);};
+  window.togglePromptBox=function(id){
+    var b=document.getElementById(id+'Body');if(!b)return;
+    var box=b.closest('.prompt-box'),o=box.classList.toggle('open');
+    var ic=document.getElementById(id+'Icon');if(ic)ic.style.transform=o?'rotate(45deg)':'rotate(0deg)';
+  };
+  var COPY={ru:{idle:'Скопировать',done:'✓ Скопировано'},uk:{idle:'Скопіювати',done:'✓ Скопійовано'}};
+  window.copyPromptBox=function(id){
+    var tx=document.getElementById(id+'Text'),btn=document.getElementById(id+'CopyBtn');if(!tx||!btn)return;
+    var L=COPY[root.lang==='uk'?'uk':'ru'];
+    function ok(){btn.textContent=L.done;btn.classList.add('copied');setTimeout(function(){btn.textContent=L.idle;btn.classList.remove('copied');},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx.textContent).then(ok,function(){});}
+    else{var r=document.createRange();r.selectNodeContents(tx);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok();}catch(e){}s.removeAllRanges();}
+  };
+  prev.addEventListener('click',function(){show(cur-1);});
+  next.addEventListener('click',function(){show(cur+1);});
+  document.addEventListener('click',function(e){
+    var go=e.target.closest('[data-go]');
+    if(go){show(+go.dataset.go);return;}
+  });
+  addEventListener('keydown',function(e){
+    if(e.target.closest&&e.target.closest('input,textarea'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+    if(e.key==='Escape'){side.classList.remove('open');ov.classList.remove('open');}
+  });
+  document.getElementById('menu').addEventListener('click',function(){side.classList.add('open');ov.classList.add('open');});
+  ov.addEventListener('click',function(){side.classList.remove('open');ov.classList.remove('open');});
+  document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
+  /* короткие слова не висят в конце строки */
+  var SHORT=/(^|[\s(«"])(в|во|с|со|и|к|ко|у|а|о|об|на|по|за|до|от|из|не|ни|для|без|про|при|та|й|з|із|зі|що|як|чи|це|то)\s+/gi;
+  (function nb(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement.closest('pre,code,script,style,textarea')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}}),n;
+    while((n=w.nextNode())){var v=n.nodeValue.replace(SHORT,function(m,a,b){return a+b+' ';}).replace(/(\d)\s(\$|%)/g,'$1 $2');if(v!==n.nodeValue)n.nodeValue=v;}
+  })(document.body);
+  var langs=[].slice.call(document.querySelectorAll('[data-lang]'));
+  function setLang(l,keep){
+    root.lang=l;
+    langs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l));});
+    document.querySelectorAll('.prompt-copy-btn').forEach(function(b){if(!b.classList.contains('copied'))b.textContent=COPY[l].idle;});
+    if(keep)store('op-w3-lang',l);
+  }
+  langs.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);});});
+  var q=new URLSearchParams(location.search).get('lang');
+  setLang(q==='ru'||q==='uk'?q:(store('op-w3-lang')==='uk'?'uk':'ru'));
+  show((parseInt(location.hash.slice(1),10)||1)-1,true);
+})();
+</script>
+<script>
+function copyPrompt(btn){var b=btn.closest('.prompt-block'),c=b&&b.querySelector('.prompt-code');if(!c)return;var t=c.textContent,uk=document.documentElement.lang==='uk',o=btn.textContent;
+function ok(){btn.textContent=uk?'✓ Скопійовано':'✓ Скопировано';setTimeout(function(){btn.textContent=o;},2000);}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){});}
+</script>
+</body>
+</html>
