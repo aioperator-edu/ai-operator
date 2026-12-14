@@ -196,10 +196,10 @@ h1{font:700 clamp(30px,3.3vw,40px)/1.06 var(--display);letter-spacing:-.03em;tex
     buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
     var n=document.querySelector('.sch li.next');if(n)n.setAttribute('data-next',l==='uk'?'найближча':'ближайшая');
   }
-  /* Прошедшие эфиры бледнее, ближайший отмечен. Эфир считается прошедшим со следующего дня. */
+  /* Прошедшие эфиры бледнее, ближайший отмечен. Эфир считается прошедшим в 14:00 по Киеву в день эфира (зимнее время, UTC+2). */
   var now=Date.now(),found=false;
   document.querySelectorAll('#sch li').forEach(function(li){
-    var end=Date.parse(li.dataset.day+'T22:00:00Z');
+    var end=Date.parse(li.dataset.day+'T14:00:00+02:00');
     if(now>=end)li.classList.add('past');else if(!found){li.classList.add('next');found=true;}
   });
   var nx=document.querySelector('#sch li.next'),near=document.getElementById('near');
