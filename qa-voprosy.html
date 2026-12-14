@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(window.parent!==window||/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');</script>
 <title>Онлайн-разбор вопросов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,6 +280,26 @@ fieldset.fld{border:0}
   .vote{width:48px;height:58px}
   .done{align-items:flex-start;padding:18px}
 }
+/* В окне кабинета высота страницы не меняется: все, что раскрывается, ложится поверх, список вопросов – в отдельной вкладке */
+.feedlink{display:none}
+html.embed,html.embed body{overflow:hidden}
+html.embed #feed{display:none}
+html.embed .feedlink{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.feedlink .h2{margin-top:8px}
+.feedlink p.sub{margin-top:8px;max-width:520px}
+.feedlink .btn-main{text-decoration:none}
+html.embed textarea.inp{resize:none}
+html.embed details.ex{position:relative}
+html.embed details.ex[open]{border-radius:16px 16px 0 0}
+html.embed .exb{position:absolute;left:0;right:0;top:100%;z-index:6;background:#f7f4ee;border-radius:0 0 16px 16px;box-shadow:0 18px 34px rgba(21,16,12,.16)}
+html.embed .fld{position:relative}
+html.embed .err{position:absolute;right:12px;bottom:-13px;z-index:5;max-width:calc(100% - 24px);padding:4px 10px;font-size:12.5px;line-height:1.35;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(194,56,31,.35),0 8px 20px rgba(21,16,12,.12)}
+html.embed .sim{position:absolute;left:0;right:0;top:100%;z-index:8;margin-top:8px;background:#fffbe6;box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.7),0 18px 34px rgba(21,16,12,.16)}
+html.embed .lrow .x,html.embed #addLink{display:none}
+html.embed .send{position:relative}
+html.embed .msg{position:absolute;left:0;right:0;top:100%;z-index:7;margin-top:8px;padding:8px 12px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(194,56,31,.35),0 8px 20px rgba(21,16,12,.12)}
+html.embed #formWrap{position:relative}
+html.embed .done{position:absolute;left:0;right:0;top:0;z-index:9;margin-top:0;box-shadow:0 18px 34px rgba(21,16,12,.18)}
 </style>
 </head>
 <body>
@@ -403,6 +424,15 @@ fieldset.fld{border:0}
     </div>
   </section>
 
+  <section class="card feedlink">
+    <div>
+      <p class="mk"><span class="uk">Питання учасників</span><span class="ru">Вопросы участников</span></p>
+      <h2 class="h2"><span class="uk">Підтримай питання голосом</span><span class="ru">Поддержи вопросы голосом</span></h2>
+      <p class="sub"><span class="uk">Список питань до ефіру відкривається в новій вкладці. Першими на ефірі розбираємо питання, які мають більше голосів.</span><span class="ru">Список вопросов к эфиру открывается в новой вкладке. Первыми на эфире разбираем вопросы, у которых больше голосов.</span></p>
+    </div>
+    <a class="btn-main uk" href="https://aioperator-edu.github.io/ai-operator/qa-voprosy.html?lang=uk#feed" target="_blank" rel="noopener"><span>Відкрити питання</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></i></a>
+    <a class="btn-main ru" href="https://aioperator-edu.github.io/ai-operator/qa-voprosy.html#feed" target="_blank" rel="noopener"><span>Открыть вопросы</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></i></a>
+  </section>
   <section class="card" id="feed">
     <div class="fh">
       <h2 class="h2"><span class="uk">Питання учасників</span><span class="ru">Вопросы участников</span><span class="cnt" id="cnt"></span></h2>
@@ -489,12 +519,12 @@ qaNb(document.querySelector('.task'));
 </script>
 <script>
 (function(){
-  var C=window.QA_CONFIG,SESSION=String(C.session);
+  var C=window.QA_CONFIG,SESSION=String(C.session),EMBED=document.documentElement.classList.contains('embed');
   var T={
     ru:{req:'Заполни это поле',tg:'Напиши ник в Телеграме, например @anna_nails',link:'Проверь ссылку: она должна вести на сайт, например https://...',
       sendFail:'Не получилось отправить. Проверь интернет и нажми еще раз.',voteFail:'Голос не сохранился. Попробуй еще раз.',
       noApi:'Прием вопросов откроется перед эфиром.',
-      donePub:'Он уже в ленте ниже – участники могут поддержать его голосом.',donePriv:'Его видишь только ты и команда, в ленте ниже он с пометкой «Личный».',
+      donePub:'Он уже в ленте ниже – участники могут поддержать его голосом.',donePubE:'Он уже в списке вопросов участников, там его можно поддержать голосом.',donePrivE:'Его видишь только ты и команда, в списке вопросов он с пометкой «Личный».',voteWho:'Чтобы поддержать вопрос, впиши имя и ник в Телеграме',donePriv:'Его видишь только ты и команда, в ленте ниже он с пометкой «Личный».',
       loading:'Загружаем вопросы...',loadFail:'Не получилось загрузить вопросы. Обнови страницу.',feedNoApi:'Лента появится, когда откроется прием вопросов.',
       empty:'Пока вопросов нет. Задай первый – он окажется вверху ленты.',emptyF:'В этом разделе пока пусто.',
       task:'Что разобрать',result:'Какой результат нужен',links:'Ссылки',answer:'Ответ команды',watch:'Смотреть в записи',
@@ -504,7 +534,7 @@ qaNb(document.querySelector('.task'));
     uk:{req:'Заповни це поле',tg:'Напиши нік у Телеграмі, наприклад @anna_nails',link:'Перевір посилання: воно має вести на сайт, наприклад https://...',
       sendFail:'Не вдалося надіслати. Перевір інтернет і натисни ще раз.',voteFail:'Голос не зберігся. Спробуй ще раз.',
       noApi:'Прийом питань відкриється перед ефіром.',
-      donePub:'Воно вже у стрічці нижче – учасники можуть підтримати його голосом.',donePriv:'Його бачиш тільки ти і команда, у стрічці нижче воно з позначкою «Особисте».',
+      donePub:'Воно вже у стрічці нижче – учасники можуть підтримати його голосом.',donePubE:'Воно вже у списку питань учасників, там його можна підтримати голосом.',donePrivE:'Його бачиш тільки ти і команда, у списку питань воно з позначкою «Особисте».',voteWho:'Щоб підтримати питання, впиши ім\u2019я і нік у Телеграмі',donePriv:'Його бачиш тільки ти і команда, у стрічці нижче воно з позначкою «Особисте».',
       loading:'Завантажуємо питання...',loadFail:'Не вдалося завантажити питання. Онови сторінку.',feedNoApi:'Стрічка з’явиться, коли відкриється прийом питань.',
       empty:'Поки питань немає. Постав перше – воно буде вгорі стрічки.',emptyF:'У цьому розділі поки порожньо.',
       task:'Що розібрати',result:'Який результат потрібен',links:'Посилання',answer:'Відповідь команди',watch:'Дивитися в записі',
@@ -546,7 +576,7 @@ qaNb(document.querySelector('.task'));
   /* ----- форма ----- */
   var form=$('qf'),lnk=$('lnk'),f={name:$('f-name'),tg:$('f-tg'),title:$('f-title'),task:$('f-task'),result:$('f-result')};
   function addLink(val){
-    if(lnk.children.length>=6)return;
+    if(lnk.children.length>=(EMBED?3:6))return;
     var row=document.createElement('div');row.className='lrow';
     row.innerHTML='<input class="inp" type="url" inputmode="url" maxlength="500" autocomplete="off"><button type="button" class="x" aria-label="×">×</button>';
     var inp=row.querySelector('input');inp.value=val||'';inp.placeholder=t('linkPh');
@@ -567,9 +597,11 @@ qaNb(document.querySelector('.task'));
     f.name.value=me.name||'';f.tg.value=me.tg||'';
     f.title.value=d.title||'';f.task.value=d.task||'';f.result.value=d.result||'';
     lnk.innerHTML='';(d.links&&d.links.length?d.links:['']).forEach(function(v){addLink(v);});
+    if(EMBED)while(lnk.children.length<3)addLink('');
     if(d.vis)form.vis.value=d.vis;
   }
   fillForm();
+  if(EMBED){form.querySelector('[data-f="title"]').appendChild($('sim'));form.querySelector('.send').appendChild($('sendMsg'));$('formWrap').appendChild($('done'));}
   form.addEventListener('input',function(e){
     var box=e.target.closest('.fld');if(box)box.classList.remove('bad');
     saveDraft();
@@ -597,14 +629,16 @@ qaNb(document.querySelector('.task'));
         save(DRAFT_KEY,{});
         if(d.question){d.question.fresh=true;Q=Q.filter(function(q){return q.id!==d.question.id;});Q.unshift(d.question);}
         flt='all';sortBy='new';$('sort').value='new';syncSeg();render();
-        $('formWrap').hidden=true;$('done').hidden=false;$('doneTxt').textContent=t(vis==='private'?'donePriv':'donePub');
-        $('doneTxt').dataset.k=vis==='private'?'donePriv':'donePub';
+        var dk=(vis==='private'?'donePriv':'donePub')+(EMBED?'E':'');
+        if(EMBED){fillForm();$('sim').hidden=true;}else $('formWrap').hidden=true;
+        $('done').hidden=false;$('doneTxt').textContent=t(dk);
+        $('doneTxt').dataset.k=dk;
         qaNb($('done'));
       })
       .catch(function(){msg.textContent=t('sendFail');msg.hidden=false;})
       .then(function(){btn.disabled=false;});
   });
-  $('again').addEventListener('click',function(){fillForm();$('sim').hidden=true;$('done').hidden=true;$('formWrap').hidden=false;f.title.focus();});
+  $('again').addEventListener('click',function(){if(!EMBED)fillForm();$('sim').hidden=true;$('done').hidden=true;$('formWrap').hidden=false;f.title.focus();});
 
   /* похожие вопросы */
   var STOP='как,почему,зачем,какой,какая,какие,что,чтобы,через,можно,нужно,надо,если,когда,где,это,для,мой,моя,мое,мои,свой,своя,свое,свои,сделать,делать,чому,який,яка,які,щоб,через,можна,треба,коли,де,мій,моя,моє,мої,свій,своя,своє,свої,зробити,робити,якщо'.split(',');
@@ -703,6 +737,7 @@ qaNb(document.querySelector('.task'));
   function find(id){for(var i=0;i<Q.length;i++)if(String(Q[i].id)===String(id))return Q[i];return null;}
   function vote(id){
     var q=find(id);if(!q||q.private||q.mine)return;
+    if(EMBED&&(!me.name||!okTg(normTg(me.tg)))){var nb=!me.name?bad('name',t('voteWho')):bad('tg',t('voteWho'));nb.querySelector('input').focus();return;}
     if(!me.name||!okTg(normTg(me.tg))){pendingVote=id;var w=$('who');w.hidden=false;$('w-name').value=me.name||'';$('w-tg').value=me.tg||'';(me.name?$('w-tg'):$('w-name')).focus();return;}
     var was=q.voted;
     q.voted=!was;q.votes+=was?-1:1;q.voters=q.voters||[];
