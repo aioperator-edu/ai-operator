@@ -133,6 +133,41 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
   .say .next b{font-size:15px;margin-bottom:4px}
   .say .next p{font-size:13.5px;line-height:1.45}
 }
+/* редизайн блоков 14.12 */
+.page>h1{font-size:clamp(24px,2.6vw,30px);margin-top:4px}
+.cards{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "l" "r"}
+.lc{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.lc-t{display:flex;flex-direction:column;justify-content:center}
+.lc-t h2{margin-bottom:8px}
+.nx{display:flex;gap:14px;align-items:flex-start;margin:0!important;padding:18px 20px!important;border:0!important;border-radius:18px;background:var(--ink-2);color:var(--cream)}
+.nx i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--gold)}
+.nx svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nx b{color:var(--gold)!important;font-size:15px!important}
+.glass .nx p{color:rgba(244,239,231,.8);font-size:14px;line-height:1.45}
+.levels h2{margin-bottom:4px}
+.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.do li{padding:16px 0 4px 44px!important;background:none!important;border:0!important;border-top:1px solid var(--line-2)!important;border-radius:0!important}
+.do li:before{left:0!important;top:16px!important;width:30px;height:30px;font-size:11px}
+.do li b{font-size:16px}
+.say .res{position:relative}
+.say .res>div{padding-left:16px;border-left:2px solid var(--gold)}
+@media (max-width:640px){
+  .lc{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media (max-width:560px){
+  .do{grid-template-columns:minmax(0,1fr)}
+  .do li:before{width:26px;height:26px;font-size:10px}
+  .do li b{font-size:15px}
+  .lc{gap:12px}
+  .nx{display:block;padding:12px 14px!important;border-radius:14px}
+  .nx i{float:left;width:26px;height:26px;margin:-3px 10px 0 0;border-radius:8px}
+  .nx svg{width:17px;height:17px}
+  .nx b{margin-bottom:6px!important;font-size:14px!important}
+  .glass .nx p{clear:left;font-size:13px}
+  .do li{padding:10px 0 2px 38px!important}
+  .do li:before{top:10px!important}
+  .say .res>div{padding-left:12px}
+}
 </style>
 </head>
 <body>
@@ -156,10 +191,10 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
   <h1><span class="uk">Що буде</span><span class="ru">Что будет</span></h1>
 
   <div class="cards">
-    <section class="glass">
-      <h2><span class="uk">Від тексту до робочого сайту</span><span class="ru">От текста до работающего сайта</span></h2>
-      <p><span class="uk">Створиш окрему папку для проєкту в Claude Code і передаси йому текст із минулого модуля. Потім обереш оформлення, додаси зображення й налаштуєш кнопки. Побачиш увесь процес створення сайту.</span><span class="ru">Создашь отдельную папку для проекта в Claude Code и передашь ему текст из прошлого модуля. Затем выберешь оформление, добавишь изображения и настроишь кнопки. Увидишь весь процесс создания сайта.</span></p>
-      <div class="nx"><b><span class="uk">Наступний крок – агент «Ленд-мейкер»</span><span class="ru">Следующий шаг – агент «Ленд-мейкер»</span></b><p><span class="uk">У другому уроці ти встановиш готового агента, який створюватиме сайти за твоїми завданнями. Досвід першого уроку допоможе передавати йому потрібні матеріали, обирати оформлення й пояснювати правки.</span><span class="ru">Во втором уроке ты установишь готового агента, который будет создавать сайты по твоим заданиям. Опыт первого урока поможет передавать ему нужные материалы, выбирать оформление и объяснять правки.</span></p></div>
+    <section class="glass lc">
+      <div class="lc-t"><h2><span class="uk">Від тексту до робочого сайту</span><span class="ru">От текста до работающего сайта</span></h2>
+      <p><span class="uk">Створиш окрему папку для проєкту в Claude Code і передаси йому текст із минулого модуля. Потім обереш оформлення, додаси зображення й налаштуєш кнопки. Побачиш увесь процес створення сайту.</span><span class="ru">Создашь отдельную папку для проекта в Claude Code и передашь ему текст из прошлого модуля. Затем выберешь оформление, добавишь изображения и настроишь кнопки. Увидишь весь процесс создания сайта.</span></p></div>
+      <div class="nx"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.5" r="1"/><circle cx="9.5" cy="13" r=".6"/><circle cx="14.5" cy="13" r=".6"/><path d="M9.5 16.2h5"/><path d="M3 12v3M21 12v3"/></svg></i><div><b><span class="uk">Наступний крок – агент <span style="white-space:nowrap">«Ленд-мейкер»</span></span><span class="ru">Следующий шаг – агент <span style="white-space:nowrap">«Ленд-мейкер»</span></span></b><p><span class="uk">У другому уроці ти встановиш готового агента, який створюватиме сайти за твоїми завданнями. Досвід першого уроку допоможе передавати йому потрібні матеріали, обирати оформлення й пояснювати правки.</span><span class="ru">Во втором уроке ты установишь готового агента, который будет создавать сайты по твоим заданиям. Опыт первого урока поможет передавать ему нужные материалы, выбирать оформление и объяснять правки.</span></p></div></div>
     </section>
     <section class="glass levels">
       <h2><span class="uk">Що розберемо на практиці</span><span class="ru">Что разберем на практике</span></h2>
