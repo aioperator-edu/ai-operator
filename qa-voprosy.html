@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q&amp;A-сессия третьего модуля</title>
+<title>Онлайн-разбор вопросов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -284,13 +284,13 @@ fieldset.fld{border:0}
 <body>
 <main class="task">
   <div class="hdr">
-    <p class="mk" id="sMk"><span class="uk">Q&amp;A · Модуль 3</span><span class="ru">Q&amp;A · Модуль 3</span></p>
+    <p class="mk"><span class="uk">Q&amp;A-сесія</span><span class="ru">Q&amp;A-сессия</span></p>
     <div class="switch" role="group" aria-label="Мова / Язык">
       <button type="button" data-set="uk" aria-pressed="false">UA</button>
       <button type="button" data-set="ru" aria-pressed="true">RU</button>
     </div>
   </div>
-  <h1 id="sH1"><span class="uk">Q&amp;A-сесія третього модуля</span><span class="ru">Q&amp;A-сессия третьего модуля</span></h1>
+  <h1><span class="uk">Онлайн-розбір питань</span><span class="ru">Онлайн-разбор вопросов</span></h1>
   <section class="card">
     <div class="c-grid">
       <div class="c-l">
@@ -435,36 +435,31 @@ fieldset.fld{border:0}
 <script>
 /* Вопросы к эфиру.
    api – адрес веб-приложения Google Apps Script (таблица «AI-Оператор · Вопросы к Q&A»), инструкция в файле скрипта.
-   sessions – расписание эфиров: дата на странице, дата в календаре, номер модуля.
+   sessions – расписание эфиров: дата на странице, дата в календаре.
    Страница сама показывает ближайший эфир: в день эфира – его, со следующего дня – следующий.
    Ленту прошедшего эфира можно открыть ссылкой с ?s=дата, например ?s=12.12.
    Новый эфир – одна строка в sessions. */
 var QA_CONFIG={
   api:'',
   sessions:[
-    ['12.12','2026-12-12',3],
-    ['19.12','2026-12-19',4],
-    ['9.01','2027-01-09',5],
-    ['16.01','2027-01-16',6],
-    ['23.01','2027-01-23',7],
-    ['30.01','2027-01-30',8],
-    ['6.02','2027-02-06',9],
-    ['13.02','2027-02-13',10],
-    ['20.02','2027-02-20',11]
+    ['12.12','2026-12-12'],
+    ['19.12','2026-12-19'],
+    ['9.01','2027-01-09'],
+    ['16.01','2027-01-16'],
+    ['23.01','2027-01-23'],
+    ['30.01','2027-01-30'],
+    ['6.02','2027-02-06'],
+    ['13.02','2027-02-13'],
+    ['20.02','2027-02-20']
   ]
 };
 (function(C){
-  var ord={ru:{1:'первого',2:'второго',3:'третьего',4:'четвертого',5:'пятого',6:'шестого',7:'седьмого',8:'восьмого',9:'девятого',10:'десятого',11:'одиннадцатого'},
-           uk:{1:'першого',2:'другого',3:'третього',4:'четвертого',5:'п\u2019ятого',6:'шостого',7:'сьомого',8:'восьмого',9:'дев\u2019ятого',10:'десятого',11:'одинадцятого'}};
   var list=C.sessions,want=new URLSearchParams(location.search).get('s'),cur=null,now=Date.now();
   list.forEach(function(x){if(x[0]===want)cur=x;});
   if(!cur){for(var i=0;i<list.length;i++){if(now<Date.parse(list[i][1]+'T22:00:00Z')){cur=list[i];break;}}}
   if(!cur)cur=list[list.length-1];
-  C.session=cur[0];C.module=cur[2];
-  C.titles={uk:'Q&A-сесія '+ord.uk[cur[2]]+' модуля',ru:'Q&A-сессия '+ord.ru[cur[2]]+' модуля'};
-  function two(uk,ru){return '<span class="uk">'+uk+'</span><span class="ru">'+ru+'</span>';}
-  document.getElementById('sMk').innerHTML=two('Q&amp;A · Модуль '+cur[2],'Q&amp;A · Модуль '+cur[2]);
-  document.getElementById('sH1').innerHTML=two(C.titles.uk.replace('&','&amp;'),C.titles.ru.replace('&','&amp;'));
+  C.session=cur[0];
+  C.titles={uk:'Онлайн-розбір питань',ru:'Онлайн-разбор вопросов'};
   document.getElementById('sDate').textContent=cur[0];
 })(QA_CONFIG);
 </script>
