@@ -40,9 +40,9 @@ html.embed .page{min-height:0;justify-content:flex-start}
 .switch button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 h1{margin:12px 0 0;font:700 clamp(30px,3.6vw,44px)/1.05 var(--display);letter-spacing:-.03em}
 
-.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"a l" "s l" "r r";gap:12px;min-width:0}
-.cards>:nth-child(1){grid-area:a}.cards>:nth-child(2){grid-area:l}.cards>:nth-child(3){grid-area:s}.cards>:nth-child(4){grid-area:r}
-.cards>:nth-child(1),.cards>:nth-child(3){display:flex;flex-direction:column;justify-content:center}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"a l" "r r";gap:12px;min-width:0}
+.cards>:nth-child(1){grid-area:a}.cards>:nth-child(2){grid-area:l}.cards>:nth-child(3){grid-area:r}
+.cards>:nth-child(1){display:flex;flex-direction:column;justify-content:center}
 .glass{position:relative;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
 .glass p{font-size:15px;line-height:1.5;color:var(--text-mid)}
@@ -67,7 +67,7 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
 .what-l b{display:block;margin-bottom:2px;font:700 15px/1.25 var(--display);letter-spacing:-.01em}
 .what-l p{font-size:13px;line-height:1.4;color:var(--text-mid)}
 .page>h1,.lead-col>*,.cards>*{animation:in .5s cubic-bezier(.22,.61,.36,1) backwards}
-.cards>:nth-child(2){animation-delay:.06s}.cards>:nth-child(3){animation-delay:.12s}.cards>:nth-child(4){animation-delay:.18s}
+.cards>:nth-child(2){animation-delay:.06s}.cards>:nth-child(3){animation-delay:.12s}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 
@@ -86,7 +86,7 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
   h1{margin:6px 0 0;font-size:28px}
   .what-h h2{font-size:24px}
   .what-logo{width:34px;height:34px;margin-right:8px;vertical-align:-9px;border-radius:9px}
-  .cards{grid-template-columns:1fr;grid-template-areas:"a" "l" "s" "r";gap:8px}
+  .cards{grid-template-columns:1fr;grid-template-areas:"a" "l" "r";gap:8px}
   .glass,.say{padding:12px 14px;border-radius:16px}
   h2{font-size:16px;margin-bottom:3px}
   .glass p{font-size:13.5px;line-height:1.4}
@@ -111,7 +111,9 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
 .say .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
 .say .res b{display:block;margin-bottom:6px;font:700 16px/1.25 var(--display);color:var(--gold)}
 .say .res p{font:400 15px/1.5 var(--sans);letter-spacing:0;color:rgba(244,239,231,.82);text-wrap:pretty}
-.say .next{margin-top:16px;padding-top:14px;border-top:1px solid rgba(244,239,231,.14);font:600 16px/1.35 var(--display);color:var(--cream)}
+.say .next{margin-top:16px;padding-top:14px;border-top:1px solid rgba(244,239,231,.14)}
+.say .next b{display:block;margin-bottom:6px;font:700 16px/1.25 var(--display);color:var(--cream)}
+.say .next p{font:400 15px/1.5 var(--sans);letter-spacing:0;color:rgba(244,239,231,.82);text-wrap:pretty}
 @media (max-width:820px){.what-t{font-size:26px}}
 @media (max-width:560px){
   .what-t{font-size:21px;margin-bottom:8px}
@@ -123,7 +125,9 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
   .say .res{grid-template-columns:1fr;gap:12px}
   .say .res b{font-size:15px;margin-bottom:4px}
   .say .res p{font-size:13.5px;line-height:1.45}
-  .say .next{margin-top:12px;padding-top:10px;font-size:14.5px}
+  .say .next{margin-top:12px;padding-top:10px}
+  .say .next b{font-size:15px;margin-bottom:4px}
+  .say .next p{font-size:13.5px;line-height:1.45}
 }
 </style>
 </head>
@@ -140,33 +144,29 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
   </section>
 
   <section class="what">
-    <h2 class="what-t"><span class="uk">Свій сайт за кілька годин – без програміста</span><span class="ru">Свой сайт за несколько часов – без программиста</span></h2>
-    <p><span class="uk">На воркшопі ви зробите справжній сайт для своєї справи. Ви звичайними словами пишете, що потрібно, а Claude сам створює сайт. Уміти програмувати не треба.</span><span class="ru">На воркшопе вы сделаете настоящий сайт для своего дела. Вы обычными словами пишете, что нужно, а Claude сам создает сайт. Уметь программировать не нужно.</span></p>
-    <p><span class="uk"><b>Що це дасть:</b> ви зможете самі робити прості односторінкові сайти, 4–6 штук за кілька годин, і не платити тисячі доларів дизайнеру та програмісту.</span><span class="ru"><b>Что это даст:</b> вы сможете сами делать простые одностраничные сайты, 4–6 штук за пару часов, и не платить тысячи долларов дизайнеру и программисту.</span></p>
+    <h2 class="what-t"><span class="uk">Як створюється сайт</span><span class="ru">Как создается сайт</span></h2>
+    <p><span class="uk">У попередніх модулях ти вивчив покупців, склав пропозицію та підготував текст сайту. Тепер розберешся, як перетворити ці матеріали на робочу сторінку.</span><span class="ru">В предыдущих модулях ты изучил покупателей, составил предложение и подготовил текст сайта. Теперь разберешься, как превратить эти материалы в работающую страницу.</span></p>
+    <p><span class="uk">Цей урок підготує тебе до роботи з агентом «Ленд-мейкер». Ти зрозумієш, які матеріали йому потрібні, які рішення доведеться ухвалити тобі і як перевірити готовий сайт.</span><span class="ru">Этот урок подготовит тебя к работе с агентом «Ленд-мейкер». Ты поймешь, какие материалы ему нужны, какие решения предстоит принять тебе и как проверить готовый сайт.</span></p>
   </section>
 
   <h1><span class="uk">Що буде</span><span class="ru">Что будет</span></h1>
 
   <div class="cards">
     <section class="glass">
-      <h2><span class="uk">Розділ Code і папка для сайту</span><span class="ru">Раздел Code и папка для сайта</span></h2>
-      <p><span class="uk">У програмі Claude відкриваємо розділ Code: там Claude сам створює файли сайту. Робимо для сайту окрему папку й обираємо версію Claude: Sonnet підходить для більшості сайтів, Opus – для складних.</span><span class="ru">В программе Claude открываем раздел Code: там Claude сам создает файлы сайта. Делаем для сайта отдельную папку и выбираем версию Claude: Sonnet подходит для большинства сайтов, Opus – для сложных.</span></p>
+      <h2><span class="uk">Від тексту до робочого сайту</span><span class="ru">От текста до работающего сайта</span></h2>
+      <p><span class="uk">Створиш окрему папку для проєкту в Claude Code і передаси йому текст із минулого модуля. Потім обереш оформлення, додаси зображення й налаштуєш кнопки. Побачиш увесь процес створення сайту.</span><span class="ru">Создашь отдельную папку для проекта в Claude Code и передашь ему текст из прошлого модуля. Затем выберешь оформление, добавишь изображения и настроишь кнопки. Увидишь весь процесс создания сайта.</span></p>
     </section>
     <section class="glass levels">
       <h2><span class="uk">Що розберемо на практиці</span><span class="ru">Что разберем на практике</span></h2>
-      <ol class="do"><li><b><span class="uk">Калькулятор або опитування на сайті</span><span class="ru">Калькулятор или опрос на сайте</span></b><p><span class="uk">Наприклад, відвідувач відповідає на кілька запитань і одразу бачить ціну. Claude сам підкаже, що підійде вашому сайту.</span><span class="ru">Например, посетитель отвечает на несколько вопросов и сразу видит цену. Claude сам подскажет, что подойдет вашему сайту.</span></p></li><li><b><span class="uk">Як зробити сайт гарним</span><span class="ru">Как сделать сайт красивым</span></b><p><span class="uk">Claude може сам придумати оформлення або повторити кольори й шрифти сайту, який вам подобається, чи вашої компанії.</span><span class="ru">Claude может сам придумать оформление или повторить цвета и шрифты сайта, который вам нравится, или вашей компании.</span></p></li><li><b><span class="uk">Фото й відео вгорі сайту</span><span class="ru">Фото и видео вверху сайта</span></b><p><span class="uk">Це перше, що людина бачить, коли відкриває сайт. Фото робимо в Gemini і Flowith, а з фото – коротке відео в Grok.</span><span class="ru">Это первое, что человек видит, когда открывает сайт. Фото делаем в Gemini и Flowith, а из фото – короткое видео в Grok.</span></p></li></ol>
-    </section>
-    <section class="glass">
-      <h2><span class="uk">Як викласти сайт в інтернет</span><span class="ru">Как выложить сайт в интернет</span></h2>
-      <p><span class="uk">Робимо кнопку «Написати в Telegram» і безкоштовно викладаємо сайт в інтернет через Vercel. Ви отримаєте посилання, яке можна надіслати клієнтові або друзям.</span><span class="ru">Делаем кнопку «Написать в Telegram» и бесплатно выкладываем сайт в интернет через Vercel. Вы получите ссылку, которую можно отправить клиенту или друзьям.</span></p>
+      <ol class="do"><li><b><span class="uk">Калькулятор або опитування</span><span class="ru">Калькулятор или опрос</span></b><p><span class="uk">Попросиш Claude запропонувати корисну функцію для твого сайту. Наприклад, розрахунок вартості або підбір послуги за відповідями відвідувача.</span><span class="ru">Попросишь Claude предложить полезную функцию для твоего сайта. Например, расчет стоимости или подбор услуги по ответам посетителя.</span></p></li><li><b><span class="uk">Оформлення сайту</span><span class="ru">Оформление сайта</span></b><p><span class="uk">Обереш кольори, шрифти й розташування блоків. Зможеш використати стиль своєї компанії або показати приклад сайту, який тобі подобається.</span><span class="ru">Выберешь цвета, шрифты и расположение блоков. Сможешь использовать стиль своей компании или показать пример сайта, который тебе нравится.</span></p></li><li><b><span class="uk">Фотографії та відео</span><span class="ru">Фотографии и видео</span></b><p><span class="uk">Підготуєш зображення для першого екрана – тієї частини сайту, яку відвідувач бачить одразу після відкриття. За бажання перетвориш фотографію на коротке відео.</span><span class="ru">Подготовишь изображение для первого экрана – той части сайта, которую посетитель видит сразу после открытия. При желании превратишь фотографию в короткое видео.</span></p></li><li><b><span class="uk">Кнопки й публікація</span><span class="ru">Кнопки и публикация</span></b><p><span class="uk">Додаси перехід у Telegram або інше потрібне посилання. Розмістиш сайт в інтернеті через Vercel і отримаєш посилання, яке можна надіслати іншій людині.</span><span class="ru">Добавишь переход в Telegram или другую нужную ссылку. Разместишь сайт в интернете через Vercel и получишь ссылку, которую можно отправить другому человеку.</span></p></li></ol>
     </section>
     <section class="say">
       <span class="who"><span class="uk">Результат</span><span class="ru">Результат</span></span>
       <div class="res">
-        <div><b><span class="uk">Для своєї справи</span><span class="ru">Для своего дела</span></b><p><span class="uk">Сайт вашого товару чи послуги, який відкривається за посиланням: з фото, калькулятором чи опитуванням і кнопкою в Telegram. Так само можна зробити звіт або презентацію для команди.</span><span class="ru">Сайт вашего товара или услуги, который открывается по ссылке: с фото, калькулятором или опросом и кнопкой в Telegram. Так же можно сделать отчет или презентацию для команды.</span></p></div>
-        <div><b><span class="uk">Для роботи на замовлення</span><span class="ru">Для работы на заказ</span></b><p><span class="uk">Ви знатимете всі кроки від опису сайту до готового посилання і зможете робити сайти для клієнтів. Перший сайт можна показувати як приклад своєї роботи.</span><span class="ru">Вы будете знать все шаги от описания сайта до готовой ссылки и сможете делать сайты для клиентов. Первый сайт можно показывать как пример своей работы.</span></p></div>
+        <div><b><span class="uk">Для свого бізнесу</span><span class="ru">Для своего бизнеса</span></b><p><span class="uk">У тебе буде перша версія сайту з твоєю пропозицією, оформленням і кнопкою для зв'язку. Ти зрозумієш, що перевірити і які правки потрібні перед використанням сайту.</span><span class="ru">У тебя будет первая версия сайта с твоим предложением, оформлением и кнопкой для связи. Ты поймешь, что проверить и какие правки нужны перед использованием сайта.</span></p></div>
+        <div><b><span class="uk">Для роботи із замовниками</span><span class="ru">Для работы с заказчиками</span></b><p><span class="uk">Ти розумітимеш етапи створення сайту і зможеш пояснити замовникові, які матеріали потрібні для роботи. Перший сайт стане в пригоді як приклад того, що ти вмієш робити.</span><span class="ru">Ты будешь понимать этапы создания сайта и сможешь объяснить заказчику, какие материалы нужны для работы. Первый сайт пригодится как пример того, что ты умеешь делать.</span></p></div>
       </div>
-      <p class="next"><span class="uk">Опис сайту, який ви склали на минулому воркшопі, тут стає готовим сайтом.</span><span class="ru">Описание сайта, которое вы составили на прошлом воркшопе, здесь становится готовым сайтом.</span></p>
+      <div class="next"><b><span class="uk">Наступний крок – агент «Ленд-мейкер»</span><span class="ru">Следующий шаг – агент «Ленд-мейкер»</span></b><p><span class="uk">У другому уроці ти встановиш готового агента, який створюватиме сайти за твоїми завданнями. Досвід першого уроку допоможе передавати йому потрібні матеріали, обирати оформлення й пояснювати правки.</span><span class="ru">Во втором уроке ты установишь готового агента, который будет создавать сайты по твоим заданиям. Опыт первого урока поможет передавать ему нужные материалы, выбирать оформление и объяснять правки.</span></p></div>
     </section>
   </div>
 </main>
