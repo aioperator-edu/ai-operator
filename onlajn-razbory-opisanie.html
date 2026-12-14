@@ -20,7 +20,7 @@ body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--sans);-webki
 html[lang="uk"] .ru,html[lang="ru"] .uk{display:none!important}
 html.embed,html.embed body{height:auto;overflow:hidden}
 
-.page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr auto;grid-template-areas:"sw sw" "hero main" "res main";gap:16px;width:100%;max-width:1120px;margin:0 auto;padding:24px}
+.page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto auto;grid-template-areas:"sw sw" "hero main" "prep main" "prep res";align-items:start;gap:16px;width:100%;max-width:1120px;margin:0 auto;padding:24px}
 
 .hero{grid-area:hero;display:flex;flex-direction:column;padding:28px;border-radius:24px;background:var(--ink-2);color:var(--cream)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
@@ -40,6 +40,8 @@ h1{font:700 clamp(30px,3.3vw,40px)/1.06 var(--display);letter-spacing:-.03em;tex
 .res b{display:block;margin-bottom:8px;font:700 22px/1.15 var(--display);letter-spacing:-.02em}
 .res p{font-size:15px;line-height:1.45}
 
+.prep{grid-area:prep;min-width:0}
+.prep .sc{grid-template-columns:minmax(0,1fr)}
 .main{grid-area:main;display:flex;flex-direction:column;gap:20px;min-width:0}
 .main>section:not(.ai){flex:1 1 auto;display:flex;flex-direction:column}
 .parts,.sc{flex:1 1 auto}
@@ -87,7 +89,7 @@ h1{font:700 clamp(30px,3.3vw,40px)/1.06 var(--display);letter-spacing:-.03em;tex
   .sc li{flex-direction:column;gap:8px;padding:12px;border-radius:14px}
 }
 @media (max-width:600px){
-  .page{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"sw" "hero" "main" "res";gap:16px;align-content:start}
+  .page{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"sw" "hero" "main" "prep" "res";gap:16px;align-content:start}
   h1{font-size:28px}
 }
 @media (max-width:560px){
@@ -138,6 +140,14 @@ h1{font:700 clamp(30px,3.3vw,40px)/1.06 var(--display);letter-spacing:-.03em;tex
     <h1><span class="uk">Онлайн-розбори</span><span class="ru">Онлайн-разборы</span></h1>
     <p class="lead"><span class="uk">По суботах об&nbsp;11:00 за Києвом зустрічаємося в Zoom. Розбираємо завдання, сайти й тексти учасників, відповідаємо на запитання й показуємо, як виправити помилки. Зустріч триває до двох годин.</span><span class="ru">По субботам в&nbsp;11:00 по Киеву встречаемся в Zoom. Разбираем задания, сайты и тексты участников, отвечаем на вопросы и показываем, как исправить ошибки. Встреча длится до двух часов.</span></p>
   </header>
+  <section class="prep">
+    <h2 class="lbl"><span class="uk">Як підготуватися</span><span class="ru">Как подготовиться</span></h2>
+    <ul class="sc">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b><span class="uk">Здай завдання до ефіру</span><span class="ru">Сдай задание до эфира</span></b><p><span class="uk">Так твою роботу можна буде взяти на розбір.</span><span class="ru">Так твою работу можно будет взять на разбор.</span></p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><div><b><span class="uk">Сформулюй запитання заздалегідь</span><span class="ru">Сформулируй вопрос заранее</span></b><p><span class="uk">Опиши, що хотів отримати, що зробив і що вийшло. Додай приклад, щоб ми могли розібратися.</span><span class="ru">Опиши, что хотел получить, что сделал и что получилось. Приложи пример, чтобы мы могли разобраться.</span></p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 010 7"/><path d="M18 14c2 .7 3 2.8 3 6"/></svg><div><b><span class="uk">Подивися розбори інших учасників</span><span class="ru">Посмотри разборы других участников</span></b><p><span class="uk">У них можна знайти відповіді й для своєї роботи.</span><span class="ru">В них можно найти ответы и для своей работы.</span></p></div></li>
+    </ul>
+  </section>
   <section class="res">
     <span class="lb"><span class="uk">Що отримаєш</span><span class="ru">Что получишь</span></span>
     <p><span class="uk">Зрозумієш, що виправити в роботі і як це зробити. До запису й інструкцій можна повертатися протягом усього терміну доступу.</span><span class="ru">Поймешь, что исправить в работе и как это сделать. К записи и инструкциям можно возвращаться в течение всего срока доступа.</span></p>
@@ -163,14 +173,6 @@ h1{font:700 clamp(30px,3.3vw,40px)/1.06 var(--display);letter-spacing:-.03em;tex
       </ul>
     </section>
 
-    <section>
-      <h2 class="lbl"><span class="uk">Як підготуватися</span><span class="ru">Как подготовиться</span></h2>
-      <ul class="sc">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b><span class="uk">Здай завдання до ефіру</span><span class="ru">Сдай задание до эфира</span></b><p><span class="uk">Так твою роботу можна буде взяти на розбір.</span><span class="ru">Так твою работу можно будет взять на разбор.</span></p></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><div><b><span class="uk">Сформулюй запитання заздалегідь</span><span class="ru">Сформулируй вопрос заранее</span></b><p><span class="uk">Опиши, що хотів отримати, що зробив і що вийшло. Додай приклад, щоб ми могли розібратися.</span><span class="ru">Опиши, что хотел получить, что сделал и что получилось. Приложи пример, чтобы мы могли разобраться.</span></p></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 010 7"/><path d="M18 14c2 .7 3 2.8 3 6"/></svg><div><b><span class="uk">Подивися розбори інших учасників</span><span class="ru">Посмотри разборы других участников</span></b><p><span class="uk">У них можна знайти відповіді й для своєї роботи.</span><span class="ru">В них можно найти ответы и для своей работы.</span></p></div></li>
-      </ul>
-    </section>
 
   <section class="ai">
     <b><span class="uk">Розклад зустрічей</span><span class="ru">Расписание встреч</span></b>
