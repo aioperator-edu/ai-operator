@@ -28,20 +28,22 @@ h1{font:700 clamp(26px,3.4vw,40px)/1.08 var(--display);letter-spacing:-.03em;tex
 .mk{display:inline-flex;align-items:center;gap:8px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
 .mk:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.3)}
 .say{margin-top:12px;font:700 clamp(17px,1.8vw,20px)/1.3 var(--display);letter-spacing:-.015em;text-wrap:balance}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;list-style:none;counter-reset:s}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:440px;margin-top:20px;list-style:none;counter-reset:s}
 .steps li{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#f7f4ee;font-size:15px;line-height:1.4;counter-increment:s}
 .steps li:before{content:counter(s);flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink-2);color:var(--gold);font:700 18px/1 var(--display)}
 .steps li:last-child{background:rgba(var(--gold-rgb),.9)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:24px;align-items:center}
+.pic{display:block;width:100%;height:auto;max-width:320px;aspect-ratio:1;justify-self:center;object-fit:contain;mix-blend-mode:multiply}
 
 .zn>*{animation:in .5s var(--ease) backwards}
 .zn>:nth-child(2){animation-delay:.04s}.zn>:nth-child(3){animation-delay:.08s}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-@media (max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
   .card{padding:18px;border-radius:20px}
   .steps li{padding:14px 16px}
+  .card{grid-template-columns:minmax(0,1fr);gap:8px}.pic{order:-1;max-width:180px}
 }
 </style>
 </head>
@@ -50,6 +52,7 @@ h1{font:700 clamp(26px,3.4vw,40px)/1.08 var(--display);letter-spacing:-.03em;tex
   <h1><span class="uk">Перш ніж почати – давай познайомимося.</span><span class="ru">Прежде чем начать – давай познакомимся.</span></h1>
   <p class="lead"><span class="uk">Розкажи про себе, так ми зможемо краще зрозуміти саме твій запит і зробити програму максимально корисною для тебе.</span><span class="ru">Расскажи о себе, так мы сможем лучше понять именно твой запрос и сделать программу максимально полезной для тебя.</span></p>
   <section class="card">
+    <div class="tx">
     <p class="mk"><span class="uk">Зверни увагу</span><span class="ru">Обрати внимание</span></p>
     <p class="say"><span class="uk">Для того щоб отримати доступ до наступних розділів, необхідно:</span><span class="ru">Для того чтоб получить доступ к следующим разделам необходимо:</span></p>
     <ol class="steps">
@@ -57,6 +60,8 @@ h1{font:700 clamp(26px,3.4vw,40px)/1.08 var(--display);letter-spacing:-.03em;tex
       <li><span class="uk">натиснути на кнопку відправити</span><span class="ru">нажать на кнопку отправить</span></li>
       <li><span class="uk">натиснути на квадрат «Відмітити пройденим» внизу сторінки</span><span class="ru">нажать на квадрат «Отметить пройденым» внизу страницы</span></li>
     </ol>
+    </div>
+    <img class="pic" src="img/znakomstvo-zamok.webp" width="640" height="640" alt="">
   </section>
 </main>
 <script>
