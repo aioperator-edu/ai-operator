@@ -466,7 +466,7 @@ html.embed .done{position:absolute;left:0;right:0;top:0;z-index:9;margin-top:0;b
 /* Вопросы к эфиру.
    api – адрес веб-приложения Google Apps Script (таблица «AI-Оператор · Вопросы к Q&A»), инструкция в файле скрипта.
    sessions – расписание эфиров: дата на странице, дата в календаре.
-   Страница сама показывает ближайший эфир: в день эфира – его, со следующего дня – следующий.
+   Страница сама показывает ближайший эфир: прием на следующий открывается в день эфира в 14:00 по Киеву, сразу после его окончания.
    Ленту прошедшего эфира можно открыть ссылкой с ?s=дата, например ?s=12.12.
    Новый эфир – одна строка в sessions. */
 var QA_CONFIG={
@@ -486,7 +486,7 @@ var QA_CONFIG={
 (function(C){
   var list=C.sessions,want=new URLSearchParams(location.search).get('s'),cur=null,now=Date.now();
   list.forEach(function(x){if(x[0]===want)cur=x;});
-  if(!cur){for(var i=0;i<list.length;i++){if(now<Date.parse(list[i][1]+'T22:00:00Z')){cur=list[i];break;}}}
+  if(!cur){for(var i=0;i<list.length;i++){if(now<Date.parse(list[i][1]+'T14:00:00+02:00')){cur=list[i];break;}}}
   if(!cur)cur=list[list.length-1];
   C.session=cur[0];
   C.titles={uk:'Онлайн-розбір питань',ru:'Онлайн-разбор вопросов'};
