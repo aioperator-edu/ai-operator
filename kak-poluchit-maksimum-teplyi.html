@@ -261,7 +261,7 @@ h2{margin-top:12px;font:700 clamp(26px,3vw,34px)/1.1 var(--display);letter-spaci
   function setLang(l,keep){root.lang=l;document.title=T[l];langs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l));});if(keep)store('aio-lang',l);}
   langs.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);});});
   var q=new URLSearchParams(location.search).get('lang');
-  setLang(q==='uk'||q==='ru'?q:(store('aio-lang')==='uk'?'uk':'ru'));
+  setLang(q==='uk'?'uk':'ru');
   var els=[].slice.call(document.querySelectorAll('.rv'));
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
