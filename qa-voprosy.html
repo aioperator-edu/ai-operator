@@ -386,13 +386,13 @@ html.embed .done{position:absolute;left:0;right:0;top:0;z-index:9;margin-top:0;b
           <ul id="simList"></ul>
         </div>
         <div class="fld" data-f="task">
-          <label for="f-task"><span class="uk">Що хочеш розібрати</span><span class="ru">Что хочешь разобрать</span> <span class="req">*</span></label>
+          <label for="f-task"><span class="uk">Що хочеш розібрати</span><span class="ru">Что хочешь разобрать</span></label>
           <span class="hint"><span class="uk">Опиши задачу, що вже зроблено і де виникла складність.</span><span class="ru">Опиши задачу, что уже сделано и где возникла сложность.</span></span>
           <textarea class="inp" id="f-task" name="task" maxlength="4000" rows="4"></textarea>
           <span class="err"></span>
         </div>
         <div class="fld" data-f="result">
-          <label for="f-result"><span class="uk">Який результат хочеш отримати</span><span class="ru">Какой результат хочешь получить</span> <span class="req">*</span></label>
+          <label for="f-result"><span class="uk">Який результат хочеш отримати</span><span class="ru">Какой результат хочешь получить</span></label>
           <span class="hint"><span class="uk">Якою має бути відповідь: готовий текст, план, промпт, вибір із двох варіантів.</span><span class="ru">Каким должен быть ответ: готовый текст, план, промпт, выбор из двух вариантов.</span></span>
           <textarea class="inp" id="f-result" name="result" maxlength="2000" rows="3"></textarea>
           <span class="err"></span>
@@ -614,7 +614,7 @@ qaNb(document.querySelector('.task'));
     e.preventDefault();
     form.querySelectorAll('.fld.bad').forEach(function(b){b.classList.remove('bad');});
     var first=null,tg=normTg(f.tg.value);
-    ['name','tg','title','task','result'].forEach(function(k){if(!f[k].value.trim()){var b=bad(k,t('req'));first=first||b;}});
+    ['name','tg','title'].forEach(function(k){if(!f[k].value.trim()){var b=bad(k,t('req'));first=first||b;}});
     if(f.tg.value.trim()&&!okTg(tg)){first=first||bad('tg',t('tg'));}
     var links=Array.prototype.map.call(lnk.querySelectorAll('input'),function(i){i.value=fixUrl(i.value);return i.value;}).filter(Boolean);
     if(links.some(function(u){return !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u);})){first=first||bad('links',t('link'));}
@@ -694,7 +694,7 @@ qaNb(document.querySelector('.task'));
     return '<li class="q'+(q.fresh?' fresh':'')+'" id="q-'+esc(q.id)+'">'+btn+'<div>'+
       '<div class="qt">'+tags+'<span>'+esc(q.name)+(q.date?' · '+esc(String(q.date).slice(0,5)):'')+'</span></div>'+
       '<h4>'+esc(q.title)+'</h4>'+
-      '<div class="cl"><div class="qb"><p><span class="k">'+t('task')+'</span>'+esc(q.task)+'</p><p><span class="k">'+t('result')+'</span>'+esc(q.result)+'</p></div>'+
+      '<div class="cl"><div class="qb">'+(q.task?'<p><span class="k">'+t('task')+'</span>'+esc(q.task)+'</p>':'')+(q.result?'<p><span class="k">'+t('result')+'</span>'+esc(q.result)+'</p>':'')+'</div>'+
       '<button type="button" class="more" hidden>'+t('more')+'</button></div>'+
       (links.length?'<ul class="links">'+links.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+ICON_LINK+esc(host(u))+'</a></li>';}).join('')+'</ul>':'')+
       ans+(q.private?'<p class="vt">'+t('privNote')+'</p>':voters(q))+
