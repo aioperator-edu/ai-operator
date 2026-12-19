@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q&amp;A-сессия второго модуля</title>
+<title>Разборы онлайн</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -128,13 +128,13 @@ h1{margin-top:12px;font:700 clamp(28px,3.6vw,44px)/1.05 var(--display);letter-sp
 <body>
 <main class="task">
   <div class="hdr">
-    <p class="mk"><span class="uk">Q&amp;A · Модуль 2</span><span class="ru">Q&amp;A · Модуль 2</span></p>
+    <p class="mk"><span class="uk">Q&amp;A</span><span class="ru">Q&amp;A</span></p>
     <div class="switch" role="group" aria-label="Мова / Язык">
       <button type="button" data-set="uk" aria-pressed="false">UA</button>
       <button type="button" data-set="ru" aria-pressed="true">RU</button>
     </div>
   </div>
-  <h1><span class="uk">Q&amp;A-сесія другого модуля</span><span class="ru">Q&amp;A-сессия второго модуля</span></h1>
+  <h1><span class="uk">Розбори онлайн</span><span class="ru">Разборы онлайн</span></h1>
   <section class="card">
     <div class="top">
       <div class="when">
@@ -155,7 +155,7 @@ h1{margin-top:12px;font:700 clamp(28px,3.6vw,44px)/1.05 var(--display);letter-sp
 <script>
 (function(){
   var root=document.documentElement,buttons=document.querySelectorAll('[data-set]');
-  var titles={uk:'Q&A-сесія другого модуля',ru:'Q&A-сессия второго модуля'};
+  var titles={uk:'Розбори онлайн',ru:'Разборы онлайн'};
   function setLang(l){root.lang=l;document.title=titles[l];buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});}
   buttons.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
   setLang(new URLSearchParams(location.search).get('lang')==='uk'?'uk':'ru');
