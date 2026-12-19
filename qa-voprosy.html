@@ -283,8 +283,10 @@ fieldset.fld{border:0}
 /* В окне кабинета высота страницы не меняется: все, что раскрывается, ложится поверх, список вопросов – в отдельной вкладке */
 .feedlink{display:none}
 html.embed,html.embed body{overflow:hidden}
-html.embed #feed{display:none}
-html.embed .feedlink{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+html.embed #feed{display:flex;flex-direction:column;height:640px}
+html.embed #feed>*{flex:none}
+html.embed #feed .list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
+html.embed .feedlink{display:none}
 .feedlink .h2{margin-top:8px}
 .feedlink p.sub{margin-top:8px;max-width:520px}
 .feedlink .btn-main{text-decoration:none}
@@ -737,7 +739,6 @@ qaNb(document.querySelector('.task'));
   function find(id){for(var i=0;i<Q.length;i++)if(String(Q[i].id)===String(id))return Q[i];return null;}
   function vote(id){
     var q=find(id);if(!q||q.private||q.mine)return;
-    if(EMBED&&(!me.name||!okTg(normTg(me.tg)))){var nb=!me.name?bad('name',t('voteWho')):bad('tg',t('voteWho'));nb.querySelector('input').focus();return;}
     if(!me.name||!okTg(normTg(me.tg))){pendingVote=id;var w=$('who');w.hidden=false;$('w-name').value=me.name||'';$('w-tg').value=me.tg||'';(me.name?$('w-tg'):$('w-name')).focus();return;}
     var was=q.voted;
     q.voted=!was;q.votes+=was?-1:1;q.voters=q.voters||[];
