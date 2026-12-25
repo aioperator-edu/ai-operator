@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Давай познакомимся</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0c0e;--ink-2:#15100c;--gold:#fdd506;--gold-rgb:253,213,6;
+  --mid:#5f5a52;--line:rgba(21,16,12,.12);
+  --display:"Inter Tight",Inter,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+html{-webkit-text-size-adjust:100%}
+body{color:var(--ink-2);font:500 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+html[lang="uk"] .ru,html[lang="ru"] .uk{display:none!important}
+
+.zn{padding:0 2px 2px}
+h1{font:700 clamp(26px,3.4vw,40px)/1.08 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.lead{max-width:640px;margin-top:12px;font-size:16px;color:var(--mid);text-wrap:pretty}
+
+.card{max-width:820px;margin-top:24px;padding:24px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 10px 30px rgba(21,16,12,.07)}
+.mk{display:inline-flex;align-items:center;gap:8px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.mk:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.3)}
+.say{margin-top:12px;font:700 clamp(17px,1.8vw,20px)/1.3 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:440px;margin-top:20px;list-style:none;counter-reset:s}
+.steps li{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:#f7f4ee;font-size:15px;line-height:1.4;counter-increment:s}
+.steps li:before{content:counter(s);flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink-2);color:var(--gold);font:700 18px/1 var(--display)}
+.steps li:last-child{background:rgba(var(--gold-rgb),.9)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:24px;align-items:center}
+.pic{display:block;width:100%;height:auto;max-width:320px;aspect-ratio:1;justify-self:center;object-fit:contain;mix-blend-mode:multiply}
+
+.zn>*{animation:in .5s var(--ease) backwards}
+.zn>:nth-child(2){animation-delay:.04s}.zn>:nth-child(3){animation-delay:.08s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+@media (max-width:600px){
+  .card{padding:18px;border-radius:20px}
+  .steps li{padding:14px 16px}
+  .card{grid-template-columns:minmax(0,1fr);gap:8px}.pic{order:-1;max-width:180px}
+}
+</style>
+</head>
+<body>
+<main class="zn">
+  <h1><span class="uk">Перш ніж почати – давай познайомимося.</span><span class="ru">Прежде чем начать – давай познакомимся.</span></h1>
+  <p class="lead"><span class="uk">Розкажи про себе, так ми зможемо краще зрозуміти саме твій запит і зробити програму максимально корисною для тебе.</span><span class="ru">Расскажи о себе, так мы сможем лучше понять именно твой запрос и сделать программу максимально полезной для тебя.</span></p>
+  <section class="card">
+    <div class="tx">
+    <p class="mk"><span class="uk">Зверни увагу</span><span class="ru">Обрати внимание</span></p>
+    <p class="say"><span class="uk">Для того щоб отримати доступ до наступних розділів, необхідно:</span><span class="ru">Для того чтоб получить доступ к следующим разделам необходимо:</span></p>
+    <ol class="steps">
+      <li><span class="uk">заповнити анкету</span><span class="ru">заполнить анкету</span></li>
+      <li><span class="uk">натиснути на кнопку відправити</span><span class="ru">нажать на кнопку отправить</span></li>
+      <li><span class="uk">натиснути на кнопку «Відправити» внизу сторінки</span><span class="ru">нажать на кнопку «Отправить» внизу страницы</span></li>
+    </ol>
+    </div>
+    <img class="pic" src="../../img/znakomstvo-zamok.webp" width="640" height="640" alt="">
+  </section>
+</main>
+<script>
+(function(){
+  var l=new URLSearchParams(location.search).get('lang')==='uk'?'uk':'ru';
+  document.documentElement.lang=l;
+  document.title=l==='uk'?'Давай познайомимося':'Давай познакомимся';
+  /* короткие слова не висят в конце строки */
+  var w=document.createTreeWalker(document.querySelector('.zn'),NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/(^|[\s(«])([а-яіїєґА-ЯІЇЄҐ]{1,3}) /g,'$1$2\u00a0');
+})();
+</script>
+<script>
+/* Сообщает платформе высоту содержимого, чтобы фрейм был без пустого места и обрезки */
+(function(){
+  if(window.parent===window)return;
+  var box=document.querySelector('.zn'),last=0;
+  function send(){
+    var h=Math.ceil(box.getBoundingClientRect().height)+2;
+    if(h&&h!==last){last=h;window.parent.postMessage({kovchegHeight:h},'*');}
+  }
+  send();
+  addEventListener('load',send);
+  addEventListener('resize',send);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(send);
+  if(window.ResizeObserver)new ResizeObserver(send).observe(box);
+})();
+</script>
+</body>
+</html>
