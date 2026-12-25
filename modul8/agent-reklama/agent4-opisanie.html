@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Агент · AI-реклама</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4;--cream:#f4efe7;--card:rgba(255,255,255,.72);--card-solid:#fbfaf7;
+  --line:rgba(21,16,12,.09);--line-2:rgba(21,16,12,.16);--ink:#15100c;--ink-2:#0b0c0e;
+  --text-mid:rgba(21,16,12,.68);--text-dim:rgba(21,16,12,.46);--gold:#fdd506;--gold-rgb:253,213,6;--cool-rgb:194,204,210;
+  --shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px rgba(21,16,12,.06);
+  --display:"Inter Tight","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{position:relative;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(760px 520px at 82% -6%,rgba(var(--gold-rgb),.16),transparent 70%),
+  radial-gradient(820px 620px at 100% 100%,rgba(var(--cool-rgb),.55),transparent 70%),
+  radial-gradient(640px 520px at 18% 70%,rgba(255,255,255,.7),transparent 70%)}
+html[lang="uk"] .ru,html[lang="ru"] .uk{display:none!important}
+html.embed,html.embed body{height:auto}
+html.embed .page{min-height:0;justify-content:flex-start}
+
+.page{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:20px;max-width:980px;min-height:100%;margin:0 auto;padding:24px}
+
+.lead-col{min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.eyebrow:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+.eyebrow b{font-weight:500;color:var(--ink)}
+.switch{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.switch button{min-width:40px;min-height:30px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--text-mid);font:600 12px/1 var(--sans);cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink-2);color:var(--cream)}
+.switch button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{margin:12px 0 0;font:700 clamp(30px,3.6vw,44px)/1.05 var(--display);letter-spacing:-.03em}
+
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"a l" "s l" "r r";gap:12px;min-width:0}
+.cards>:nth-child(1){grid-area:a}.cards>:nth-child(2){grid-area:l}.cards>:nth-child(3){grid-area:s}.cards>:nth-child(4){grid-area:r}
+.cards>:nth-child(1),.cards>:nth-child(3){display:flex;flex-direction:column;justify-content:center}
+.glass{position:relative;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
+.glass p{font-size:15px;line-height:1.5;color:var(--text-mid)}
+.levels{display:flex;flex-direction:column}
+.levels h2{margin-bottom:12px}
+.do{flex:1;list-style:none;display:grid;grid-auto-rows:minmax(42px,1fr);gap:6px;counter-reset:d}
+.do li{counter-increment:d;position:relative;display:flex;align-items:center;padding:0 16px 0 54px;border-radius:14px;background:var(--card-solid);border:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.2}
+.do li:before{content:counter(d,decimal-leading-zero);position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;display:grid;place-items:center;font:600 10.5px var(--mono);background:var(--gold);color:var(--ink)}
+.say{padding:20px 24px;border-radius:22px;background:var(--ink-2);box-shadow:0 14px 34px rgba(21,16,12,.18)}
+.say .who{display:block;margin-bottom:8px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,239,231,.5)}
+.say p{font:600 clamp(17px,1.8vw,21px)/1.3 var(--display);letter-spacing:-.015em;color:var(--cream);text-wrap:balance}
+.hl{padding:0 .14em;border-radius:6px;background:var(--gold);color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.what{padding:20px 24px 24px;border-radius:22px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);animation:in .5s cubic-bezier(.22,.61,.36,1) backwards}
+.what-h{margin:0}
+.what-h h2{display:inline;margin:0;font:700 clamp(26px,3vw,36px)/1.05 var(--display);letter-spacing:-.03em}
+.what-logo{display:inline-block;width:44px;height:44px;margin-right:12px;vertical-align:-11px;border-radius:11px;box-shadow:0 2px 8px rgba(21,16,12,.14)}
+.what-h p{display:inline;font-size:15px;line-height:1.5;color:var(--text-mid)}
+.what-l{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.what-l li{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.82);border:1px solid var(--line)}
+.what-l svg{flex:none;width:36px;height:36px;padding:9px;border-radius:10px;background:var(--ink-2);fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.what-l b{display:block;margin-bottom:2px;font:700 15px/1.25 var(--display);letter-spacing:-.01em}
+.what-l p{font-size:13px;line-height:1.4;color:var(--text-mid)}
+.page>h1,.lead-col>*,.cards>*{animation:in .5s cubic-bezier(.22,.61,.36,1) backwards}
+.cards>:nth-child(2){animation-delay:.06s}.cards>:nth-child(3){animation-delay:.12s}.cards>:nth-child(4){animation-delay:.18s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+
+@media (max-width:820px){
+  .page{padding:16px;gap:16px}
+  .glass,.say{padding:16px 18px}
+  .cards{gap:10px}
+  .do li{padding-left:50px;font-size:14px}
+  .do li:before{left:10px}
+}
+@media (max-width:820px){.what{padding:16px 18px 18px}}
+@media (max-width:700px){.what-l{grid-template-columns:minmax(0,1fr);gap:8px}.what-l li{align-items:center;padding:10px 12px}}
+@media (max-width:560px){
+  .page{justify-content:flex-start;gap:10px;padding:12px 16px}
+  .eyebrow{letter-spacing:.12em;font-size:10.5px}
+  h1{margin:6px 0 0;font-size:28px}
+  .what-h h2{font-size:24px}
+  .what-logo{width:34px;height:34px;margin-right:8px;vertical-align:-9px;border-radius:9px}
+  .cards{grid-template-columns:1fr;grid-template-areas:"a" "l" "s" "r";gap:8px}
+  .glass,.say{padding:12px 14px;border-radius:16px}
+  h2{font-size:16px;margin-bottom:3px}
+  .glass p{font-size:13.5px;line-height:1.4}
+  .levels{flex:none}
+  .levels h2{margin-bottom:8px}
+  .do{flex:none;grid-auto-rows:minmax(34px,auto);gap:4px}
+  .do li{padding:6px 12px 6px 44px;font-size:14px;border-radius:10px}
+  .do li:before{left:9px;width:24px;height:24px;margin-top:-12px;font-size:9.5px}
+  .say .who{margin-bottom:4px;font-size:10px}
+  .say p{font-size:15.5px}
+}
+
+.what-t{font:700 clamp(24px,2.8vw,34px)/1.1 var(--display);letter-spacing:-.03em;margin-bottom:12px;text-wrap:balance}
+.what p{font-size:15px;line-height:1.5;color:var(--text-mid)}
+.what p+p{margin-top:8px}
+.what p b{color:var(--ink);font-weight:600}
+.do{grid-auto-rows:auto;gap:8px}
+.do li{display:block;padding:12px 16px 12px 54px;font-weight:400;line-height:1.4}
+.do li:before{top:12px;margin-top:0}
+.do li b{display:block;font:700 15px/1.25 var(--display);letter-spacing:-.01em}
+.do li p{margin-top:3px;font-size:14px;line-height:1.4;color:var(--text-mid)}
+.say .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.say .res b{display:block;margin-bottom:6px;font:700 16px/1.25 var(--display);color:var(--gold)}
+.say .res p{font:400 15px/1.5 var(--sans);letter-spacing:0;color:rgba(244,239,231,.82);text-wrap:pretty}
+.say .next{margin-top:16px;padding-top:14px;border-top:1px solid rgba(244,239,231,.14)}
+.say .next b{display:block;margin-bottom:6px;font:700 16px/1.25 var(--display);color:var(--cream)}
+.say .next p{font:400 15px/1.5 var(--sans);letter-spacing:0;color:rgba(244,239,231,.82);text-wrap:pretty}
+.st+.st{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.st b{display:block;margin-bottom:3px;font:700 15px/1.25 var(--display);letter-spacing:-.01em}
+.levels+.glass h2,.glass>h2{margin-bottom:10px}
+@media (max-width:820px){.what-t{font-size:26px}}
+@media (max-width:560px){
+  .what-t{font-size:21px;margin-bottom:8px}
+  .what p{font-size:13.5px;line-height:1.45}
+  .do li{padding:9px 12px 9px 44px}
+  .do li:before{top:9px}
+  .do li b{font-size:14px}
+  .do li p{font-size:13px}
+  .say .res{grid-template-columns:1fr;gap:12px}
+  .say .res b{font-size:15px;margin-bottom:4px}
+  .say .res p{font-size:13.5px;line-height:1.45}
+  .say .next{margin-top:12px;padding-top:10px}
+  .say .next b{font-size:15px;margin-bottom:4px}
+  .say .next p{font-size:13.5px;line-height:1.45}
+  .st b{font-size:14px}
+  .st+.st{margin-top:10px;padding-top:10px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="lead-col">
+    <div class="top">
+      <p class="eyebrow"><b><span class="uk">Агент · AI-реклама</span><span class="ru">Агент · AI-реклама</span></b></p>
+      <div class="switch" role="group" aria-label="Мова / Язык">
+        <button type="button" data-set="uk" aria-pressed="false">UA</button>
+        <button type="button" data-set="ru" aria-pressed="true">RU</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="what">
+    <h2 class="what-t"><span class="uk">AI-таргетолог у твоєму рекламному кабінеті</span><span class="ru">AI-таргетолог в твоем рекламном кабинете</span></h2>
+    <p><span class="uk">Встановиш готового агента й запустиш ним рекламу в Instagram і Facebook для свого бізнесу або замовника. Через цього агента вже пройшло понад 400,000&nbsp;$ рекламного бюджету.</span><span class="ru">Установишь готового агента и запустишь им рекламу в Instagram и Facebook для своего бизнеса или заказчика. Через этого агента уже прошло больше 400,000&nbsp;$ рекламного бюджета.</span></p>
+    <p><span class="uk">Пишеш завдання словами – агент вивчає бізнес, збирає медіаплан, пише тексти, робить картинки й створює кампанії, а щоранку оновлює дашборд із розбором. Нові кампанії створює на паузі й нічого не змінює без твого «так».</span><span class="ru">Пишешь задачу словами – агент изучает бизнес, собирает медиаплан, пишет тексты, делает картинки и создает кампании, а каждое утро обновляет дашборд с разбором. Новые кампании создает на паузе и ничего не меняет без твоего «да».</span></p>
+  </section>
+
+  <div class="cards">
+    <section class="glass">
+      <h2><span class="uk">Як почати роботу</span><span class="ru">Как начать работу</span></h2>
+      <div class="st"><b><span class="uk">Токен Facebook</span><span class="ru">Токен Facebook</span></b><p><span class="uk">Ключ до рекламного кабінету. Claude отримає його сам у твоєму Chrome за інструкцією, від тебе – пароль і коди. Близько 30–40 хвилин, один раз.</span><span class="ru">Ключ к рекламному кабинету. Claude получит его сам в твоем Chrome по инструкции, от тебя – пароль и коды. Около 30–40 минут, один раз.</span></p></div>
+      <div class="st"><b><span class="uk">Встановлення агента</span><span class="ru">Установка агента</span></b><p><span class="uk">Агент лежить у закритому репозиторії на GitHub. Приймеш запрошення, надішлеш одну фразу в Claude Code – і агент завантажиться й встановить усе сам, близько 20 хвилин.</span><span class="ru">Агент лежит в закрытом репозитории на GitHub. Примешь приглашение, отправишь одну фразу в Claude Code – и агент скачается и поставит все сам, около 20 минут.</span></p></div>
+    </section>
+    <section class="glass levels">
+      <h2><span class="uk">Що зможеш зробити з агентом</span><span class="ru">Что сможешь сделать с агентом</span></h2>
+      <ol class="do"><li><b><span class="uk">Бриф проєкту</span><span class="ru">Бриф проекта</span></b><p><span class="uk">Даєш посилання на сайт і соцмережі – агент знаходить послуги, болі й групи клієнтів і збирає бриф.</span><span class="ru">Даешь ссылку на сайт и соцсети – агент находит услуги, боли и группы клиентов и собирает бриф.</span></p></li><li><b><span class="uk">Медіаплан і креативи</span><span class="ru">Медиаплан и креативы</span></b><p><span class="uk">Майданчики, аудиторії, ціль кампанії, бюджет і три сценарії за грошима. Тексти A і B, картинки через Higgsfield або ТЗ для дизайнера.</span><span class="ru">Площадки, аудитории, цель кампании, бюджет и три сценария по деньгам. Тексты A и B, картинки через Higgsfield или ТЗ для дизайнера.</span></p></li><li><b><span class="uk">Щоденне ведення</span><span class="ru">Ежедневное ведение</span></b><p><span class="uk">Щодня оцінює кожну групу оголошень і пропонує, що посилити, що знизити, а що вимкнути. Усі дії записує в журнал.</span><span class="ru">Каждый день оценивает каждую группу объявлений и предлагает, что усилить, что снизить, а что выключить. Все действия записывает в журнал.</span></p></li><li><b><span class="uk">Дашборд і звіти</span><span class="ru">Дашборд и отчеты</span></b><p><span class="uk">Дашборд на Vercel із витратами, заявками й креативами оновлюється щоранку. Звіт клієнтові за тиждень – простими словами.</span><span class="ru">Дашборд на Vercel с расходами, заявками и креативами обновляется каждое утро. Отчет клиенту за неделю – простыми словами.</span></p></li></ol>
+    </section>
+    <section class="glass">
+      <h2><span class="uk">Де працює агент</span><span class="ru">Где работает агент</span></h2>
+      <p><span class="uk">У програмі Claude на комп'ютері, у розділі Code. Для проби вистачить підписки Pro, для щоденної роботи краще Max. Higgsfield для картинок – за бажанням, Vercel для дашборду – безкоштовно.</span><span class="ru">В программе Claude на компьютере, в разделе Code. Для пробы хватит подписки Pro, для ежедневной работы лучше Max. Higgsfield для картинок – по желанию, Vercel для дашборда – бесплатно.</span></p>
+    </section>
+    <section class="say">
+      <span class="who"><span class="uk">Приклад роботи</span><span class="ru">Пример работы</span></span>
+      <div class="res">
+        <div><b><span class="uk">Завдання</span><span class="ru">Задача</span></b><p><span class="uk">Запустити рекламу триденного марафону AI-агентів, 16–18 грудня.</span><span class="ru">Запустить рекламу трехдневного марафона AI-агентов, 16–18 декабря.</span></p></div>
+        <div><b><span class="uk">Результат</span><span class="ru">Результат</span></b><p><span class="uk">333&nbsp;$ на рекламу, 179 реєстрацій по 1.86&nbsp;$. Дашборд із розбором оновлювався щоранку.</span><span class="ru">333&nbsp;$ на рекламу, 179 регистраций по 1.86&nbsp;$. Дашборд с разбором обновлялся каждое утро.</span></p></div>
+      </div>
+      <div class="next"><b><span class="uk">Що отримаєш</span><span class="ru">Что получишь</span></b><p><span class="uk">Агента, який веде рекламу у твоєму кабінеті, і першу кампанію на паузі, готову до запуску. Таргетологи беруть за ведення реклами 600–3,000&nbsp;$ на місяць: можна вести рекламу собі або брати замовників.</span><span class="ru">Агента, который ведет рекламу в твоем кабинете, и первую кампанию на паузе, готовую к запуску. Таргетологи берут за ведение рекламы 600–3,000&nbsp;$ в месяц: можно вести рекламу себе или брать заказчиков.</span></p></div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{if(window.self!==window.top)root.classList.add('embed');}catch(e){root.classList.add('embed');}
+  var buttons=document.querySelectorAll('[data-set]');
+  var titles={uk:'Агент · AI-реклама',ru:'Агент · AI-реклама'};
+  function setLang(l){
+    root.lang=l;
+    document.title=titles[l];
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
+  setLang(new URLSearchParams(location.search).get('lang')==='uk'?'uk':'ru');
+})();
+</script>
+<script>
+/* Сообщает платформе высоту содержимого, чтобы фрейм был без пустого места и обрезки */
+(function(){
+  if(window.parent===window)return;
+  var box=document.querySelector('.page'),last=0;
+  function send(){
+    var h=Math.ceil(box.getBoundingClientRect().height)+2;
+    if(h&&h!==last){last=h;window.parent.postMessage({kovchegHeight:h},'*');}
+  }
+  send();
+  addEventListener('load',send);
+  addEventListener('resize',send);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(send);
+  if(window.ResizeObserver)new ResizeObserver(send).observe(box);
+})();
+</script>
+<script>
+/* Короткие слова не висят в конце строки: неразрывный пробел после них */
+(function(){
+  var re=/(^|[\s\u00a0(«])(в|во|с|со|и|к|ко|у|а|о|об|на|по|за|до|от|из|не|ни|для|без|при|про|та|і|й|з|із|що|чи|як|ти|це)\s+/gi;
+  var w=document.createTreeWalker(document.querySelector('.page'),NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){var t=n.nodeValue,v=t.replace(re,function(m,a,b){return a+b+'\u00a0';}).replace(re,function(m,a,b){return a+b+'\u00a0';}).replace(/(\d) (?=[\d$%])/g,'$1\u00a0');if(v!==t)n.nodeValue=v;}
+})();
+</script>
+</body>
+</html>
