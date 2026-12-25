@@ -727,7 +727,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   var langs=[].slice.call(document.querySelectorAll('[data-lang]'));
   function setLang(l,keep){
     root.lang=l;
-    document.title=l==='uk'?'Воркшоп №4 · Від опису до сайту в інтернеті':'Воркшоп №4 · От описания до сайта в интернете';
+    document.title=l==='uk'?'Гайд – 16 форматів контенту':'Гайд – 16 форматов контента';
     dots.forEach(function(b,i){b.setAttribute('aria-label',(i+1)+'. '+steps[i].querySelector('.'+l+' .section-title').textContent);});
     next.setAttribute('aria-label',l==='uk'?'Далі':'Дальше');
     langs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l));});
