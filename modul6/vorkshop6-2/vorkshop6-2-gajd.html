@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гайд – Воркшоп №6.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--cream:#f4efe7;--card:rgba(255,255,255,.72);--card-solid:#fbfaf7;--line:rgba(21,16,12,.09);--line-2:rgba(21,16,12,.16);--ink:#15100c;--ink-2:#0b0c0e;--text:#15100c;--text-mid:rgba(21,16,12,.68);--text-dim:rgba(21,16,12,.46);--gold:#fdd506;--gold-deep:#e6be00;--gold-rgb:253,213,6;--cool:#c2ccd2;--cool-rgb:194,204,210;--shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px rgba(21,16,12,.06);--sidebar-w:280px;--display:"Inter Tight","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(760px 520px at 82% -6%,rgba(var(--gold-rgb),.16),transparent 70%),radial-gradient(820px 620px at 100% 100%,rgba(var(--cool-rgb),.55),transparent 70%),radial-gradient(640px 520px at 18% 70%,rgba(255,255,255,.7),transparent 70%)}
+html[lang="uk"] .ru,html[lang="ru"] .uk{display:none!important}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}
+.hl{padding:0 .16em;border-radius:6px;background:var(--gold);color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.layout{position:relative;z-index:1;min-height:100vh}
+.main{margin-left:var(--sidebar-w);padding:48px 56px 64px}
+.wrap{max-width:860px;margin:0 auto}
+
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);z-index:200;background:rgba(246,247,249,.78);border-right:1px solid var(--line);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);display:flex;flex-direction:column;padding:20px 12px;overflow-y:auto}
+.sidebar-brand{padding:0 8px 20px;border-bottom:1px solid var(--line)}
+.topnav{display:inline-flex;align-items:center;padding:3px;border-radius:12px;background:var(--ink-2);box-shadow:0 8px 20px rgba(21,16,12,.18);font-size:12px;font-weight:700;white-space:nowrap;color:var(--cream)}
+.topnav-on{padding:6px 11px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.topnav-beam{width:2px;height:18px;margin:0 8px;border-radius:2px;background:var(--gold)}
+.topnav-off{padding:6px 11px 6px 0;color:rgba(244,239,231,.5)}
+.sidebar-sub{margin-top:16px;font-size:12.5px;color:var(--text-mid)}
+.sidebar-progress{margin-top:12px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.sidebar-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cool),var(--gold-deep));transition:width .3s ease}
+.sidebar-nav{padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-group{margin:14px 12px 4px;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px;border-radius:12px;font-size:13.5px;font-weight:500;line-height:1.3;color:var(--text-mid);background:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.nav-item:hover{background:rgba(255,255,255,.7);color:var(--text)}
+.nav-item.active{background:var(--ink-2);color:var(--cream);box-shadow:0 8px 20px rgba(21,16,12,.16)}
+.nav-num{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font:500 10px var(--mono);color:var(--text-dim);background:rgba(255,255,255,.8);border:1px solid var(--line-2)}
+.nav-item.seen .nav-num{color:var(--ink);border-color:var(--gold-deep)}
+.nav-item.active .nav-num{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.sidebar-foot{margin-top:auto;padding:20px 8px 0;font:500 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.menu-btn{display:none;position:fixed;top:14px;left:16px;z-index:210;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:var(--ink-2);color:var(--cream);border:0;box-shadow:0 8px 20px rgba(21,16,12,.2);font:600 13px var(--sans);cursor:pointer}
+.menu-btn>span:first-child{display:block;width:14px;height:1.5px;background:currentColor;box-shadow:0 -4px 0 currentColor,0 4px 0 currentColor}
+.menu-btn b{font:500 11px var(--mono);color:var(--gold);letter-spacing:.08em}
+.overlay{display:none;position:fixed;inset:0;background:rgba(21,16,12,.35);z-index:190;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+#lang{position:fixed;top:14px;right:16px;z-index:210;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#lang button{min-width:40px;min-height:30px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--text-mid);font:600 12px/1 var(--sans);cursor:pointer}
+#lang button[aria-pressed="true"]{background:var(--ink-2);color:var(--cream)}
+
+.glass{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hero{padding:12px 0 32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.eyebrow:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+.hero-title{font:700 clamp(40px,6.6vw,72px)/1.02 var(--display);letter-spacing:-.03em;margin:16px 0 0;color:var(--ink)}
+.hero-sub{display:block;margin-top:12px;font-size:clamp(20px,2.6vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--text-mid)}
+.hero-lead{margin-top:20px;max-width:620px;font-size:16px;color:var(--text-mid)}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.fact{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.fact-k{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.fact-v{margin-top:8px;font-size:14px;font-weight:600;line-height:1.45}
+
+.bar{display:flex;align-items:center;gap:12px;padding:8px;border-radius:999px;margin-bottom:20px}
+.arrow{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--ink-2);color:var(--cream);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.arrow:hover{transform:translateY(-1px)}
+.arrow:disabled{opacity:.2;cursor:default;transform:none}
+.track{flex:1;display:flex;gap:4px;min-width:0}
+.track button{flex:1;height:22px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.track button:before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);border-radius:3px;background:var(--line-2);transition:background .3s}
+.track button.seen:before{background:rgba(21,16,12,.45)}
+.track button.on:before{background:var(--gold);height:6px;box-shadow:0 0 0 1px var(--gold-deep)}
+.count{flex:none;font:500 12px var(--mono);letter-spacing:.08em;color:var(--text-mid);padding-right:10px}
+.count b{color:var(--ink);font-weight:600}
+
+.step{padding:32px;display:grid;gap:20px;animation:in .45s cubic-bezier(.22,.61,.36,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.step h2{font:700 clamp(28px,3.8vw,40px)/1.08 var(--display);letter-spacing:-.03em;margin-top:-8px;color:var(--ink)}
+.step h4{margin-top:4px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.card h3{font:700 17px/1.3 var(--display);letter-spacing:-.02em}
+.card p{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.ic{width:44px;height:44px;padding:11px;margin-bottom:4px;border-radius:12px;background:var(--ink-2);fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tip,.why{padding:16px 18px;border-radius:16px;font-size:14.5px;line-height:1.65;color:var(--text-mid)}
+.tip b,.res b{display:block;margin-bottom:6px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.tip{background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9)}
+.why{background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);color:var(--ink);font-weight:500}
+
+.do{list-style:none;display:grid;gap:10px;counter-reset:d}
+.do li{counter-increment:d;position:relative;padding:16px 18px 16px 62px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.5}
+.do li:before{content:counter(d,decimal-leading-zero);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 10.5px var(--mono);background:var(--gold);color:var(--ink)}
+.do li small{display:block;margin-top:4px;font-weight:400;font-size:14px;line-height:1.6;color:var(--text-mid)}
+
+.logic{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.logic article{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.logic .hot{background:var(--ink-2);border-color:var(--ink-2);color:var(--cream)}
+.logic .k{display:block;margin-bottom:10px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.logic .hot .k{color:var(--gold)}
+.logic h3{margin-bottom:12px;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.logic ul{list-style:none;display:grid;gap:6px;font-size:14px}
+.arr{align-self:center;font-size:22px}
+
+.level{display:grid;gap:12px}
+.level+.level{margin-top:12px;padding-top:24px;border-top:1px solid var(--line)}
+.path{display:flex;gap:16px;align-items:flex-start}
+.big{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 22px var(--display);color:var(--cream);background:var(--ink-2)}
+.path strong{display:block;font:700 18px/1.3 var(--display);letter-spacing:-.02em}
+.path p{margin-top:2px;font-size:14px;color:var(--text-mid)}
+.faq{display:grid;gap:8px}
+.faq details{border-radius:16px;background:var(--card-solid);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 10px 30px rgba(var(--gold-rgb),.12)}
+.faq summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:12px;font:700 15px/1.35 var(--display);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{flex:1}
+.faq summary i{flex:none;min-width:30px;font:600 10.5px var(--mono);font-style:normal;color:var(--text-dim)}
+.faq summary:after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);font:400 17px/1 var(--sans);transition:transform .2s,background .2s}
+.faq details[open] summary:after{transform:rotate(45deg);background:var(--gold);border-color:var(--gold)}
+.faq details p{padding:0 16px 12px;font-size:14px;line-height:1.55;color:var(--text-mid)}
+.faq .res{color:var(--ink);font-weight:500}
+
+.setbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:12px;padding:3px;border-radius:999px;background:var(--card-solid);border:1px solid var(--line)}
+.seg{min-height:36px;border:0;border-radius:999px;background:none;font-weight:600;font-size:13px;color:var(--text-mid);cursor:pointer;transition:background .2s,color .2s}
+.seg.on{background:var(--ink-2);color:var(--cream)}
+.stats{list-style:none}
+.stats li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text-mid)}
+.stats b{flex:none;font:700 20px var(--display);letter-spacing:-.02em;color:var(--ink)}
+.right{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.right h3{margin-bottom:12px;font:700 17px/1.3 var(--display);letter-spacing:-.02em}
+.right>p{margin-top:14px;font-size:13px;line-height:1.5;color:var(--text-mid)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 11px;border-radius:999px;background:var(--gold);font-size:13px;font-weight:600;transition:background .2s,color .2s}
+[data-active="bronze"] .l2,[data-active="bronze"] .l3,[data-active="silver"] .l3{background:rgba(21,16,12,.06);color:var(--text-dim)}
+
+.pack{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:stretch}
+.list{display:grid;gap:10px}
+.chk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.box{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--line-2);background:#fff;transition:background .15s,border-color .15s}
+.box:after{content:"";width:11px;height:6px;margin-top:-2px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) scale(0);transition:transform .15s}
+.chk input:checked+.box{background:var(--gold);border-color:var(--gold)}
+.chk input:checked+.box:after{transform:rotate(-45deg) scale(1)}
+.chk:has(input:checked){border-color:rgba(var(--gold-rgb),.7);background:rgba(var(--gold-rgb),.08)}
+.txt b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.txt small{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--text-mid)}
+.meter{display:flex;flex-direction:column;justify-content:center;padding:20px;border-radius:18px;background:var(--ink-2);color:var(--cream);box-shadow:0 14px 34px rgba(21,16,12,.18)}
+.meter b{font:700 40px/1 var(--display);letter-spacing:-.03em}
+.meter p{margin:8px 0 16px;font-size:13px;color:rgba(244,239,231,.6)}
+.meter .bar{display:block;height:6px;padding:0;margin:0;border-radius:3px;background:rgba(244,239,231,.14);overflow:hidden}
+.meter .bar i{display:block;width:0;height:100%;background:var(--gold);transition:width .3s}
+
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.nav>:only-child{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;border:0;background:var(--ink-2);color:var(--cream);font:700 14px var(--sans);text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s;margin-top:16px;box-shadow:0 10px 24px rgba(21,16,12,.16)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(21,16,12,.22)}
+.btn i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:15px}
+.btn-ghost{background:rgba(255,255,255,.6);color:var(--ink);border:1px solid var(--line-2);padding:12px 20px;box-shadow:none}
+.btn-ghost:hover{background:#fff;box-shadow:none}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-dim)}
+
+@media (max-width:1100px){.main{padding:40px 32px 56px}}
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s ease;box-shadow:22px 0 56px rgba(21,16,12,.18);background:rgba(246,247,249,.97)}
+  .sidebar.open{transform:none}
+  .overlay.open{display:block}
+  .menu-btn{display:inline-flex}
+  .main{margin-left:0;padding:72px 16px 48px}
+}
+@media (max-width:680px){
+  .hero-facts,.grid3,.setbox,.logic,.pack{grid-template-columns:minmax(0,1fr)}
+  .arr{transform:rotate(90deg);justify-self:center}
+}
+@media (max-width:560px){
+  .step{padding:22px 18px}
+  .bar{gap:8px}
+  .arrow{width:34px;height:34px}
+  .nav{flex-direction:column-reverse;align-items:stretch}
+  .nav .btn{justify-content:space-between}
+  .btn-ghost{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+#lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero-title br{display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.35}
+.section-header{margin-top:-8px}
+.step h2{margin:0}
+.sub{margin-top:8px;font-size:16px;line-height:1.5;color:var(--text-mid)}
+.step>p:not(.eyebrow){font-size:15px;line-height:1.65;color:var(--text-mid)}
+.step>p strong{color:var(--ink);font-weight:600}
+.step h3{margin-top:12px;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.callout{padding:16px 18px;border-radius:16px;font-size:14.5px;line-height:1.6;background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9)}
+.callout.green,.callout.orange{background:rgba(var(--gold-rgb),.16);border-color:rgba(var(--gold-rgb),.55)}
+.callout.yellow{background:rgba(240,67,46,.07);border-color:rgba(240,67,46,.28)}
+.callout-body strong{display:block;margin-bottom:6px;font:700 15.5px/1.3 var(--display);letter-spacing:-.01em}
+.callout-body em{font-style:normal;font-weight:600}
+.card-grid,.platform-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card-grid-3{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-title{font:700 16px/1.3 var(--display);letter-spacing:-.01em}
+.card-body{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.card .lnk{justify-self:start}
+.checklist{list-style:none;display:grid;gap:8px;font-size:14px;line-height:1.45;color:var(--text-mid)}
+.checklist li{position:relative;padding-left:16px}
+.checklist li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-deep)}
+.card ol{padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:var(--text-mid)}
+.lnk{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 16px;border-radius:999px;background:var(--ink-2);color:var(--cream);font:600 13.5px/1.3 var(--sans);text-decoration:none;transition:transform .2s}
+.lnk:hover{transform:translateY(-1px)}
+.tl{color:var(--ink);font-weight:600;text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.metaphor-card{display:grid;gap:12px;padding:18px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.metaphor-title{font:700 16px/1.3 var(--display);letter-spacing:-.01em;text-align:center}
+.metaphor-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.metaphor-item{padding:10px 6px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 14px/1.25 var(--display);text-align:center;overflow-wrap:anywhere}
+.metaphor-item small{display:block;margin-top:3px;font:500 11.5px var(--sans);color:var(--text-mid)}
+.metaphor-vs-label{font:500 10.5px var(--mono);color:var(--text-dim)}
+.table-wrap{border-radius:16px;background:var(--card-solid);border:1px solid var(--line);overflow:hidden}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;color:var(--text-mid)}
+.tbl th{padding:12px 16px;text-align:left;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 16px;vertical-align:middle;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font:700 14.5px/1.3 var(--display);color:var(--ink)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font-size:12px;font-weight:600;line-height:1.4;color:var(--ink)}
+.tag-green{background:rgba(var(--gold-rgb),.45)}
+.prompt-block{padding:16px 18px;border-radius:14px;background:var(--ink-2);color:rgba(244,239,231,.86);font:500 13px/1.7 var(--mono);overflow-wrap:anywhere}
+.prompt-block .pc{color:rgba(244,239,231,.5)}
+.prompt-block .pl{color:var(--gold)}
+.kbd{padding:2px 7px;border-radius:7px;background:#fff;border:1px solid var(--line-2);font:500 12.5px var(--mono);color:var(--ink);white-space:nowrap}
+.sts{display:grid;gap:10px;counter-reset:s}
+.st{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.st-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:600 12px var(--mono)}
+.st-n:before{content:counter(s)}
+.st-b{min-width:0;padding-top:3px}
+.st-t{font-size:15px;font-weight:600;line-height:1.45}
+.st-d{margin-top:3px;font-size:14px;line-height:1.55;color:var(--text-mid)}
+.skill-card{display:grid;gap:10px;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.skill-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.skill-name{font:700 17px/1.3 var(--display);letter-spacing:-.01em}
+.skill-role{margin-top:2px;font-size:13px;color:var(--text-mid)}
+.badge{flex:none;padding:3px 10px;border-radius:999px;background:var(--ink-2);color:var(--cream);font:500 11px var(--mono)}
+.skill-desc{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.skill-footer,.platform-tags{display:flex;flex-wrap:wrap;gap:6px}
+.assignment{display:grid;gap:16px}
+.assignment-header h3{margin:0 0 4px}
+.assignment-header p{font-size:15px;color:var(--text-mid)}
+.assignment-body{display:grid;gap:12px}
+.level-card{display:grid;gap:6px;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.level-card:nth-child(2){background:rgba(var(--gold-rgb),.14);border-color:rgba(var(--gold-rgb),.6)}
+.level-card:nth-child(3){background:var(--ink-2);border-color:var(--ink-2);color:var(--cream)}
+.level-time{justify-self:start;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font:500 11px var(--mono)}
+.level-card:nth-child(3) .level-time{background:rgba(244,239,231,.14)}
+.level-title{font:700 17px/1.3 var(--display);letter-spacing:-.01em}
+.level-items{font-size:14px;line-height:1.65;color:var(--text-mid)}
+.level-card:nth-child(3) .level-items{color:rgba(244,239,231,.82)}
+.platform-card{display:grid;gap:8px;align-content:start;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.platform-name{font:700 16px/1.3 var(--display);letter-spacing:-.01em}
+.platform-desc{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.platform-link{display:inline-flex;margin-top:4px;color:var(--ink);font-size:14px;font-weight:600;text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.term{white-space:nowrap}
+.ti{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;padding:0;vertical-align:.08em;border:1px solid rgba(21,16,12,.28);border-radius:50%;background:transparent;color:rgba(21,16,12,.6);font:600 10px/1 Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:0;text-transform:none;cursor:help;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.ti:hover,.ti.on{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:scale(1.15)}
+.ti:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tag-accent .ti{border-color:rgba(21,16,12,.45);color:var(--ink)}
+.baf-card.next .ti,.moto-block .ti{border-color:rgba(244,239,231,.45);color:rgba(244,239,231,.85)}
+#tt{--ax:50%;position:fixed;left:0;top:0;z-index:300;width:min(320px,calc(100vw - 24px));padding:16px 18px 17px;border-radius:16px;background:var(--ink-2);color:var(--cream);box-shadow:0 2px 6px rgba(11,12,14,.2),0 20px 48px rgba(11,12,14,.34);font:400 14px/1.5 var(--sans);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px) scale(.96);transform-origin:var(--ax) 100%;transition:opacity .22s cubic-bezier(.22,.61,.36,1),transform .22s cubic-bezier(.22,.61,.36,1),visibility .22s}
+#tt:after{content:"";position:absolute;left:var(--ax);bottom:-5px;width:12px;height:12px;margin-left:-6px;background:var(--ink-2);border-radius:2px;transform:rotate(45deg)}
+#tt.up{transform:translateY(-8px) scale(.96);transform-origin:var(--ax) 0}
+#tt.up:after{bottom:auto;top:-5px}
+#tt.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#tt b{display:block;margin-bottom:6px;color:var(--gold);font:700 15.5px/1.25 var(--display);letter-spacing:-.01em}
+#tt p{position:relative;z-index:1;color:rgba(244,239,231,.86)}
+@media (prefers-reduced-motion:reduce){.ti,#tt{transition:none}}
+.level-card:nth-child(3) .ti{border-color:rgba(244,239,231,.45);color:rgba(244,239,231,.85)}
+@media (max-width:760px){.card-grid,.card-grid-3,.platform-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:4px 0;border:0;text-align:right}
+  .tbl td:before{content:attr(data-k);flex:none;max-width:45%;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--text-dim)}
+  #lang{top:12px}
+}
+
+:root{--bg2:var(--card-solid);--bg3:rgba(21,16,12,.05);--border:var(--line);--border-bright:var(--line-2);--heading:var(--ink);
+--accent:var(--ink);--accent-rgb:21,16,12;--accent-dim:rgba(253,213,6,.2);--accent-border:rgba(230,190,0,.6);--on-accent:#f4efe7;
+--green:#7a5c00;--green-rgb:253,213,6;--green-dim:rgba(253,213,6,.2);--green-border:rgba(230,190,0,.55);
+--red:#c8321d;--red-rgb:240,67,46;--red-dim:rgba(240,67,46,.07);--red-border:rgba(240,67,46,.3);--orange:#c8321d;
+--blue:#4b5a65;--blue-dim:rgba(194,204,210,.35);--blue-border:rgba(194,204,210,.95);
+--purple:#5d5866;--purple-dim:rgba(194,204,210,.3);--purple-border:rgba(194,204,210,.9);--teal:var(--ink);
+--gray-dim:rgba(21,16,12,.05);--gray-border:rgba(21,16,12,.16)}
+.step>.ru,.step>.uk{min-width:0}
+.step a{color:var(--ink);text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px}
+.step img{max-width:100%;height:auto}
+.step pre,.step code{font-family:var(--mono)}
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.section-eyebrow:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+.section-title{font:700 clamp(28px,3.8vw,40px)/1.08 var(--display);letter-spacing:-.03em;color:var(--ink);margin:0 0 20px}
+.section-title br{display:none}
+.section-title em{font-style:normal;margin-left:.25em;padding:0 .14em;border-radius:6px;background:var(--gold);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.section-desc{max-width:640px;margin:0 0 28px;font-size:16px;line-height:1.55;color:var(--text-mid)}
+.h2{position:relative;margin:36px 0 16px;padding-left:14px;font:700 21px/1.25 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:3px;border-radius:3px;background:var(--gold)}
+.h3{margin:28px 0 12px;font:700 17px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.p-body{margin-bottom:14px;font-size:15px;line-height:1.65;color:var(--text-mid)}
+.p-body strong,.step-text strong,.card-body strong,.note strong,.output-box-text strong{color:var(--ink);font-weight:600}
+.card{padding:20px;margin-bottom:16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);display:block;transition:border-color .2s}
+.card:hover{border-color:var(--line-2)}
+.card[onclick]{cursor:pointer}
+.card-title{margin-bottom:8px;font:700 16px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.card-body{font-size:14px;line-height:1.6;color:var(--text-mid)}
+.card-body p{margin-bottom:8px}
+.note{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9);font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.note-icon{flex:none;font-size:17px;line-height:1.4}
+.note-warning{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(240,67,46,.07);border:1px solid rgba(240,67,46,.28);font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.note-warning-icon{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(240,67,46,.28);font-size:16px}
+.note-warning strong{display:block;margin-bottom:4px;font:700 15.5px/1.3 var(--display);color:var(--ink)}
+.formula-big{margin:24px 0;padding:28px 24px;border-radius:18px;background:var(--ink-2);color:var(--cream);text-align:center;box-shadow:0 14px 34px rgba(21,16,12,.18)}
+.formula-big-label{margin-bottom:14px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.formula-big-main{margin-bottom:12px;font:700 clamp(17px,2.4vw,22px)/1.35 var(--display);letter-spacing:-.01em;color:var(--cream)}
+.formula-big-main span{margin:0 6px;color:var(--gold)}
+.formula-big-sub{font-size:14px;line-height:1.6;color:rgba(244,239,231,.7)}
+.formula{margin:14px 0;padding:16px 18px;border-radius:14px;background:var(--ink-2);color:rgba(244,239,231,.86);font:500 13px/1.7 var(--mono);white-space:pre-wrap}
+.steps-list{display:grid;gap:10px}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-dot{flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:600 11px var(--mono)}
+.step-text{padding-top:2px;font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);border:0;font:600 12px/1.4 var(--sans);color:var(--ink)}
+.tag-accent,.tag-green{background:rgba(var(--gold-rgb),.45)}
+.tag-blue,.tag-purple{background:rgba(var(--cool-rgb),.6)}
+.result-box{padding:16px 18px;border-radius:16px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);font-size:14.5px;line-height:1.6;color:var(--ink)}
+.result-label{margin-bottom:6px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.compare-grid,.vs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.pullquote{display:flex;gap:16px;align-items:flex-start;margin:16px 0;padding:20px 22px;border-radius:18px;background:var(--ink-2);color:var(--cream)}
+.pullquote-mark{flex:none;font:800 48px/.8 var(--display);color:var(--gold)}
+.pullquote-body{flex:1;display:grid;gap:10px}
+.pullquote-text{font-size:16px;font-weight:500;line-height:1.6;color:var(--cream)}
+.pullquote-author{display:flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pullquote-author:before{content:"";width:18px;height:1px;background:var(--gold)}
+.step-header{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.step-header-num{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ink-2);color:var(--gold);font:700 22px var(--display)}
+.step-header-content{flex:1;min-width:0}
+.step-header-title{margin-bottom:6px;font:700 clamp(24px,3.4vw,34px)/1.1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.step-header-time{display:inline-flex;margin-bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font:500 11px var(--mono);color:var(--ink)}
+.step-header-desc{margin-bottom:12px;font-size:15px;line-height:1.6;color:var(--text-mid)}
+.step-header-quote{margin-bottom:16px;padding:14px 18px;border-radius:16px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);font-size:15px;font-weight:500;line-height:1.6;color:var(--ink)}
+.step-header-tools{display:flex;flex-wrap:wrap;gap:8px}
+.step-tool-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fff!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;font-size:13px;font-weight:600;text-decoration:none;transition:transform .2s}
+.step-tool-badge:hover{transform:translateY(-1px)}
+.output-box{margin:24px 0;padding:20px 22px;border-radius:18px;background:var(--gold);color:var(--ink)}
+.output-box-label{display:flex;align-items:center;gap:12px;margin-bottom:8px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.output-box-label:after{content:"";flex:1;height:1px;background:rgba(21,16,12,.25)}
+.output-box-text{font-size:15px;line-height:1.6;color:var(--ink)}
+.action-block{margin:20px 0;padding:24px;border-radius:18px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55)}
+.prompt-box{margin:12px 0;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.prompt-box.open{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 10px 30px rgba(var(--gold-rgb),.12)}
+.prompt-box-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;user-select:none}
+.prompt-box-title,.prompt-box-title strong{font:700 15px/1.35 var(--display)!important;letter-spacing:-.01em;color:var(--ink)!important}
+.prompt-copy-btn{flex:none;padding:7px 14px;border-radius:999px;border:0;background:var(--ink-2);color:var(--cream);font:600 12.5px var(--sans);cursor:pointer;transition:transform .2s}
+.prompt-copy-btn:hover{transform:translateY(-1px)}
+.prompt-copy-btn.copied{background:var(--gold);color:var(--ink)}
+.prompt-box-header [id$="Icon"]{width:26px!important;height:26px!important;border-radius:50%!important;background:none!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;font:400 17px/1 var(--sans)!important}
+.prompt-box.open [id$="Icon"]{background:var(--gold)!important;border-color:var(--gold)!important}
+.prompt-box-body{display:none}
+.prompt-box.open .prompt-box-body{display:block;max-height:560px!important;overflow:auto!important}
+.prompt-box-body pre{margin:0;padding:16px 18px;border-top:1px solid var(--line);background:var(--ink-2);color:rgba(244,239,231,.88);font:500 13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.dr-ex,.faq-a{color:var(--text-mid)!important}
+.rmp{display:grid;grid-template-columns:3fr 4fr 3fr 4fr;gap:14px}
+.rmp-c{min-width:0;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.rmp-c:hover{transform:translateY(-3px)}
+.rmp-bar{height:10px;border-radius:10px;background:rgba(21,16,12,.12);overflow:hidden}
+.rmp-bar i{display:block;height:100%;border-radius:10px;background:var(--gold);transform-origin:left;animation:rmpGrow 1.1s cubic-bezier(.22,.61,.36,1) .2s both}
+@keyframes rmpGrow{from{transform:scaleX(0)}}
+.rmp-n{display:flex;justify-content:space-around;margin:6px 0 16px;font:500 10.5px var(--mono);color:var(--text-dim)}
+.rmp-n .on{padding:0 5px;border-radius:4px;background:var(--gold);color:var(--ink)}
+.rmp-k{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.rmp-c b{display:block;margin:4px 0 6px;font:700 15px/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.rmp-c p{font-size:13px;line-height:1.45;font-weight:500;color:var(--ink)}
+.rmp-dots{display:inline-flex;gap:3px;margin-left:8px;vertical-align:1px}
+.rmp-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.rmp-dot.br{background:#c9a27a}.rmp-dot.sv{background:#aab4bb}.rmp-dot.gd{background:#e6be00}
+.rmp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font:500 10.5px var(--mono);letter-spacing:.04em;color:var(--text-dim)}
+.rmp-leg>span{display:inline-flex;align-items:center;gap:6px}
+.rmp-here{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--ink-2);color:var(--gold);font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:600px){.rmp{grid-template-columns:minmax(0,1fr);gap:20px}}
+.btn i{transition:transform .2s}.btn:hover i{transform:translateX(2px)}
+.step [onmouseover]{transition:background .2s,border-color .2s,transform .2s}
+@media (max-width:760px){
+  .compare-grid,.vs-grid{grid-template-columns:minmax(0,1fr)}
+  .step [style*="grid-template-columns:repeat(3"],.step [style*="grid-template-columns:1fr 1fr"],.step [style*="grid-template-columns: 1fr 1fr"],.step [style*="repeat(2"]{grid-template-columns:minmax(0,1fr)!important}
+  .step [style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
+  .step [style*="margin-right:36px"]{margin-right:16px!important}
+  .step [style*="padding:24px 28px"],.step [style*="padding:28px"]{padding:16px!important}
+  .step [style*="gap:20px;align-items:flex-start"]{gap:12px!important}
+}
+@media (max-width:560px){
+  .step-header{gap:12px}.step-header-num{width:40px;height:40px;font-size:18px}
+  .prompt-box-header{flex-wrap:wrap}
+  .formula-big{padding:22px 16px}
+}
+
+/* компоненты гайда Воркшопа №4 */
+.warn{ display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: rgba(239,68,68,0.04); border: 1px solid rgba(239,68,68,0.2); border-left: 3px solid var(--red); border-radius: 8px; font-size: 13.5px; color: var(--text-mid); line-height: 1.65; }
+.tag-gray{ background: var(--gray-dim); border: 1px solid var(--gray-border); color: var(--text-mid); }
+.vs-card{ background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.vs-card-icon{ font-size: 32px; margin-bottom: 10px; line-height: 1; }
+.vs-card-title{ font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--heading); margin-bottom: 10px; }
+.vs-card-body{ font-size: 13.5px; color: var(--text-mid); line-height: 1.65; }
+.cta-btn{ display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--accent); color: var(--on-accent); border-radius: 10px; font-family: var(--display); font-weight: 800; font-size: 14px; text-decoration: none; letter-spacing: 0.02em; transition: transform 0.15s, box-shadow 0.15s; border: none; cursor: pointer; }
+.cta-btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 24px rgba(245,158,11,0.25); }
+.prompt-header{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+.prompt-title{ font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--heading); flex: 1; }
+.prompt-label{ font-size: 11px; color: var(--blue); padding: 4px 10px; background: rgba(59,130,246,0.1); border: 1px solid var(--blue-border); border-radius: 20px; white-space: nowrap; }
+.prompt-code-wrapper{ position: relative; }
+.prompt-code{ font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--text); white-space: pre-wrap; word-break: break-word; margin-bottom: 14px; }
+.prompt-footer{ font-size: 12.5px; color: var(--text-dim); line-height: 1.6; padding-top: 14px; border-top: 1px solid var(--border); }
+.copy-btn{ position: absolute; top: 0; right: 0; padding: 6px 12px; background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 6px; color: var(--accent); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.copy-btn:hover{ background: var(--accent); color: var(--on-accent); }
+@media (max-width:900px){}
+.prompt-block{margin:20px 0;padding:20px}.prompt-block .prompt-code{color:rgba(244,239,231,.9)}.prompt-block .prompt-title{color:var(--cream)}.prompt-block .prompt-label{color:var(--gold);background:transparent;border-color:rgba(253,213,6,.45)}.prompt-block .prompt-footer{color:rgba(244,239,231,.6);border-color:rgba(244,239,231,.14)}.prompt-block .copy-btn{background:var(--gold);color:var(--ink);border-color:var(--gold)}.prompt-block .note{background:rgba(244,239,231,.07);border-color:rgba(244,239,231,.14);color:rgba(244,239,231,.82)}.prompt-block .note strong{color:var(--cream)}.prompt-block a{color:var(--gold)}a.cta-btn,.step a.cta-btn{background:var(--gold);color:var(--ink)!important;text-decoration:none}a.cta-btn:hover{box-shadow:0 8px 24px rgba(253,213,6,.35)}@media (max-width:640px){.bwa{flex-direction:column}.bwa>div{border-right:0!important;border-bottom:1px solid var(--border)}.await{grid-template-columns:minmax(0,1fr)!important}}
+
+@media (max-width:700px){.vs-grid{grid-template-columns:1fr!important}}
+
+/* Пошаговые пояснения и запросы для копирования. */
+.guide-block{margin:20px 0}
+.why>strong{display:block;margin-bottom:8px;font:700 17px/1.3 var(--display)}
+.why>p{margin:0}
+.guide-list{padding-left:22px;margin:12px 0 20px;color:var(--text-mid)}
+.guide-list li+li{margin-top:10px}
+.guide-list li,.do li,.p-body,.card-body,.result-box{overflow-wrap:anywhere}
+.guide-prompt{margin:20px 0;border:1px solid var(--line-2);border-radius:16px;background:var(--card-solid);overflow:hidden}
+.guide-prompt>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;list-style:none;cursor:pointer;font:700 16px/1.4 var(--display)}
+.guide-prompt>summary::-webkit-details-marker{display:none}
+.guide-prompt>summary:after{content:'+';flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--ink)}
+.guide-prompt[open]>summary:after{content:'−'}
+.guide-prompt .prompt-block{margin:0;border-radius:0}
+.guide-prompt .prompt-header{flex-wrap:wrap;align-items:flex-start}
+.guide-prompt .prompt-label{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.5;border-radius:12px}
+.guide-prompt .copy-btn{position:static;flex:none;cursor:pointer;min-height:40px;padding:8px 14px;border:0;border-radius:10px;font-weight:600}
+.guide-prompt .prompt-code{overflow-wrap:anywhere}
+.guide-prompt .prompt-footer{margin:16px 0 0;padding-top:14px;font:400 13px/1.6 var(--sans)}
+.guide-prompt .copy-status{font:400 13px/1.5 var(--sans);color:var(--gold)}
+@media(max-width:560px){.hero-title{font-size:38px}.hero-sub{font-size:22px}.guide-prompt .prompt-block{padding:16px}}
+@media(max-width:900px){.sidebar-brand{padding-top:44px}.sidebar-brand .topnav{display:none}}
+
+.why-box{margin:20px 0 24px;border-radius:16px;background:rgba(var(--gold-rgb),.1);border:1px solid rgba(var(--gold-rgb),.55)}
+.why-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 20px}
+.why-row+.why-row{border-top:1px solid rgba(var(--gold-rgb),.45)}
+.why-k{padding-top:3px;font:600 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.why-v{font-size:14.5px;line-height:1.6;color:var(--ink)}
+@media (max-width:600px){.why-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 16px}}
+/* шаги и запросы в оформлении гайда 2 */
+.step h2.h2{margin:36px 0 16px;font:700 21px/1.25 var(--display);letter-spacing:-.02em}
+.do li{padding:0 0 0 38px;background:none;border:0;border-radius:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.do li:before{left:0;top:1px;width:26px;height:26px;font:600 11px var(--mono)}
+.do li small{font-size:14.5px}
+.guide-prompt{margin:12px 0;border-color:var(--line);transition:border-color .2s,box-shadow .2s}
+.guide-prompt[open]{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 10px 30px rgba(var(--gold-rgb),.12)}
+.guide-prompt>summary{padding:12px 16px;font:700 15px/1.35 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.guide-prompt>summary:after{width:26px;height:26px;background:none;border:1px solid var(--line-2);font:400 17px/1 var(--sans)}
+.guide-prompt[open]>summary:after{background:var(--gold);border-color:var(--gold)}
+.shot{margin:16px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}.shot img{display:block;width:100%;height:auto}.shot figcaption{padding:10px 16px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;color:rgba(244,239,231,.62)}@media (max-width:640px){.chg{grid-template-columns:1fr!important}}</style>
+</head>
+<body>
+<button type="button" class="menu-btn" id="menu"><span></span><span class="ru">Меню</span><span class="uk">Меню</span><b id="menuNum"></b></button>
+<div id="lang" role="group" aria-label="Мова / Язык"><button type="button" data-lang="uk" aria-pressed="false">UA</button><button type="button" data-lang="ru" aria-pressed="true">RU</button></div>
+<div class="layout">
+<div class="overlay" id="ov"></div>
+  <aside class="sidebar" id="side">
+    <div class="sidebar-brand">
+      <span class="topnav"><span class="topnav-on">AI · Оператор</span><span class="topnav-beam"></span><span class="topnav-off">Воркшоп №6.2</span></span>
+      <p class="sidebar-sub"><span class="ru">Модуль 6 · Видео, фото, голос, аватар</span><span class="uk">Модуль 6 · Відео, фото, голос, аватар</span></p>
+      <div class="sidebar-progress"><i id="sideFill"></i></div>
+    </div>
+    <nav class="sidebar-nav">
+<p class="nav-group"><span class="ru">Начало</span><span class="uk">Початок</span></p>
+<button type="button" class="nav-item" data-go="0"><span class="nav-num">01</span><span><span class="ru">Обзор</span><span class="uk">Огляд</span></span></button>
+<p class="nav-group"><span class="ru">Урок 1. Скилл каруселей – от идеи до дизайна</span><span class="uk">Урок 1. Скіл каруселей – від ідеї до дизайну</span></p>
+<button type="button" class="nav-item" data-go="1"><span class="nav-num">02</span><span><span class="ru">Скилл каруселей</span><span class="uk">Скіл каруселей</span></span></button>
+<button type="button" class="nav-item" data-go="2"><span class="nav-num">03</span><span><span class="ru">Тема карусели</span><span class="uk">Тема каруселі</span></span></button>
+<button type="button" class="nav-item" data-go="3"><span class="nav-num">04</span><span><span class="ru">Текст слайдов</span><span class="uk">Текст слайдів</span></span></button>
+<button type="button" class="nav-item" data-go="4"><span class="nav-num">05</span><span><span class="ru">Дизайн карусели</span><span class="uk">Дизайн каруселі</span></span></button>
+<p class="nav-group"><span class="ru">Урок 2. Визуал на слайдах</span><span class="uk">Урок 2. Візуал на слайдах</span></p>
+<button type="button" class="nav-item" data-go="5"><span class="nav-num">06</span><span><span class="ru">Фото и видео на слайдах</span><span class="uk">Фото й відео на слайдах</span></span></button>
+<button type="button" class="nav-item" data-go="6"><span class="nav-num">07</span><span><span class="ru">Картинки с собой в ChatGPT</span><span class="uk">Картинки з собою в ChatGPT</span></span></button>
+<p class="nav-group"><span class="ru">Урок 3. Анимация и карусель-завод на автопилоте</span><span class="uk">Урок 3. Анімація й карусель-завод на автопілоті</span></p>
+<button type="button" class="nav-item" data-go="7"><span class="nav-num">08</span><span><span class="ru">Живой первый слайд</span><span class="uk">Живий перший слайд</span></span></button>
+<button type="button" class="nav-item" data-go="8"><span class="nav-num">09</span><span><span class="ru">Свой скилл каруселей</span><span class="uk">Свій скіл каруселей</span></span></button>
+<button type="button" class="nav-item" data-go="9"><span class="nav-num">10</span><span><span class="ru">Карусели каждый день</span><span class="uk">Каруселі щодня</span></span></button>
+<button type="button" class="nav-item" data-go="10"><span class="nav-num">11</span><span><span class="ru">Память проекта</span><span class="uk">Пам'ять проєкту</span></span></button>
+<p class="nav-group"><span class="ru">Практика и материалы</span><span class="uk">Практика та матеріали</span></p>
+<button type="button" class="nav-item" data-go="11"><span class="nav-num">12</span><span><span class="ru">Материалы и ссылки</span><span class="uk">Матеріали та посилання</span></span></button>
+<button type="button" class="nav-item" data-go="12"><span class="nav-num">13</span><span><span class="ru">Что дальше</span><span class="uk">Що далі</span></span></button>
+</nav>
+  </aside>
+  <main class="main"><div class="wrap">
+    <header class="hero" id="hero">
+<p class="eyebrow"><span class="ru">Модуль 6 · Видео, фото, голос, аватар</span><span class="uk">Модуль 6 · Відео, фото, голос, аватар</span></p>
+<h1 class="hero-title"><span class="ru">Воркшоп №6.2</span><span class="uk">Воркшоп №6.2</span></h1>
+<span class="hero-sub"><span class="ru">Скилл каруселей – от идеи до дизайна · Визуал на слайдах · Анимация и карусель-завод на автопилоте</span><span class="uk">Скіл каруселей – від ідеї до дизайну · Візуал на слайдах · Анімація й карусель-завод на автопілоті</span></span>
+<p class="hero-lead"><span class="ru">Света сделала скилл, который собирает карусель для Instagram: от темы и текста слайдов до готовых картинок. В этом воркшопе она и Влад показывают, как сделать карусель из своего созвона, поставить на слайды фото с собой и оживить первый слайд.</span><span class="uk">Світа зробила скіл, який збирає карусель для Instagram: від теми й тексту слайдів до готових картинок. У цьому воркшопі вона й Влад показують, як зробити карусель зі свого дзвінка, поставити на слайди фото з собою й оживити перший слайд.</span></p>
+<div class="hero-facts">
+<div class="fact"><p class="fact-k"><span class="ru">3 урока</span><span class="uk">3 уроки</span></p><p class="fact-v"><span class="ru">От темы карусели до готовых слайдов с анимацией</span><span class="uk">Від теми каруселі до готових слайдів з анімацією</span></p></div><div class="fact"><p class="fact-k"><span class="ru">9 тем</span><span class="uk">9 тем</span></p><p class="fact-v"><span class="ru">Готовых оформлений в конфигураторе скилла</span><span class="uk">Готових оформлень у конфігураторі скіла</span></p></div><div class="fact"><p class="fact-k"><span class="ru">3 способа</span><span class="uk">3 способи</span></p><p class="fact-v"><span class="ru">Выбрать дизайн: доверить Claude, выбрать в конфигураторе или взять с чужой карусели</span><span class="uk">Вибрати дизайн: довірити Claude, вибрати в конфігураторі або взяти з чужої каруселі</span></p></div>
+</div></header>
+    <div class="glass bar"><button type="button" class="arrow" id="prev" aria-label="Назад">←</button><div class="track" id="track"></div><span class="count" id="count"></span><button type="button" class="arrow" id="next" aria-label="Дальше">→</button></div>
+<article class="glass step" data-step="0" data-id="home" hidden>
+<div class="ru">
+<div><div style="font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Какие сайты и программы понадобятся</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;"><a href="https://claude.com/download" target="_blank" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex:none"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg> Claude</a><a href="https://higgsfield.ai" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Higgsfield</a><a href="https://chatgpt.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=chatgpt.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> ChatGPT</a><a href="https://www.pinterest.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=pinterest.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Pinterest</a><a href="https://klingai.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=klingai.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Kling</a><a href="https://deepmind.google/models/veo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=deepmind.google&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Veo</a></div></div><div class="section-eyebrow">Начало</div><h1 class="section-title">Что будет в воркшопе</h1><p class="section-desc">Карусель – пост в Instagram из нескольких картинок, которые листают одну за другой. Ее собирает скилл: ты даешь тему или запись созвона, Claude пишет текст слайдов и делает картинки.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Чтобы карусель занимала несколько минут и все карусели выходили в одном стиле.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Готовая карусель картинками PNG, при желании с твоим фото на слайдах и ожившим первым слайдом.</div></div></div><h2 class="h2">Что подготовить</h2><ul class="guide-list"><li>Программу Claude на компьютере.</li><li>Тему для карусели: готовый пост, план публикаций или запись созвона, эфира, консультации текстом.</li><li>Для фото с собой: подписку ChatGPT или аккаунт Higgsfield. Без них карусель тоже получится, только из текста и твоих фото.</li></ul><h2 class="h2">Что сделаешь по шагам</h2><ol class="do guide-block"><li>Поставишь скилл каруселей Editorial Carousel.</li><li>Попросишь Claude найти темы для карусели в своей записи.</li><li>Согласуешь текст каждого слайда.</li><li>Выберешь дизайн и получишь готовые слайды.</li><li>Поставишь на слайды фото и видео.<small>Свои или сделанные нейросетью по образцу чужой карусели.</small></li><li>Оживишь первый слайд.<small>По желанию.</small></li><li>Сделаешь свой скилл каруселей.<small>Тогда следующие карусели Claude будет делать сразу в твоем стиле.</small></li></ol><h2 class="h2">Слова, которые встретятся в уроке</h2><div class="card"><h3 class="card-title">Скилл</h3><div class="card-body">Инструкция для Claude, которую ставят один раз. Потом Claude сам делает задачу по ней, например собирает карусель по шагам.</div></div><div class="card"><h3 class="card-title">Конфигуратор</h3><div class="card-body">Страница, которую скилл открывает в браузере. На ней ты мышкой выбираешь тему оформления, шрифт, нумерацию и фото для слайдов.</div></div><div class="card"><h3 class="card-title">Стилистический ключ</h3><div class="card-body">Описание стиля: цвета, шрифты, фон, где стоит текст. Claude составляет его по чужой карусели, которая тебе понравилась, и делает твою так же.</div></div><div class="card"><h3 class="card-title">Метапромпт</h3><div class="card-body">Подробное задание для нейросети, которое пишет Claude. Ты говоришь, что нужно, своими словами, а Claude описывает это так, чтобы нейросеть поняла точно.</div></div><div class="card"><h3 class="card-title">Loop-анимация</h3><div class="card-body">Короткое видео, которое повторяется по кругу без заметного начала и конца. Им делают живой первый слайд.</div></div>
+</div>
+<div class="uk">
+<div><div style="font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Які сайти й програми знадобляться</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;"><a href="https://claude.com/download" target="_blank" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex:none"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg> Claude</a><a href="https://higgsfield.ai" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Higgsfield</a><a href="https://chatgpt.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=chatgpt.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> ChatGPT</a><a href="https://www.pinterest.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=pinterest.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Pinterest</a><a href="https://klingai.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=klingai.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Kling</a><a href="https://deepmind.google/models/veo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=deepmind.google&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Veo</a></div></div><div class="section-eyebrow">Початок</div><h1 class="section-title">Що буде у воркшопі</h1><p class="section-desc">Карусель – пост в Instagram із кількох картинок, які гортають одну за одною. Її збирає скіл: ти даєш тему або запис дзвінка, Claude пише текст слайдів і робить картинки.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Щоб карусель забирала кілька хвилин і всі каруселі виходили в одному стилі.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Готова карусель картинками PNG, за бажанням із твоїм фото на слайдах і ожилим першим слайдом.</div></div></div><h2 class="h2">Що підготувати</h2><ul class="guide-list"><li>Програму Claude на комп'ютері.</li><li>Тему для каруселі: готовий пост, план публікацій або запис дзвінка, ефіру, консультації текстом.</li><li>Для фото з собою: підписку ChatGPT або акаунт Higgsfield. Без них карусель теж вийде, тільки з тексту й твоїх фото.</li></ul><h2 class="h2">Що зробиш по кроках</h2><ol class="do guide-block"><li>Поставиш скіл каруселей Editorial Carousel.</li><li>Попросиш Claude знайти теми для каруселі у своєму записі.</li><li>Погодиш текст кожного слайда.</li><li>Вибереш дизайн і отримаєш готові слайди.</li><li>Поставиш на слайди фото й відео.<small>Свої або зроблені нейромережею за зразком чужої каруселі.</small></li><li>Оживиш перший слайд.<small>За бажанням.</small></li><li>Зробиш свій скіл каруселей.<small>Тоді наступні каруселі Claude робитиме одразу у твоєму стилі.</small></li></ol><h2 class="h2">Слова, які трапляться в уроці</h2><div class="card"><h3 class="card-title">Скіл</h3><div class="card-body">Інструкція для Claude, яку ставлять один раз. Потім Claude сам робить задачу за нею, наприклад збирає карусель по кроках.</div></div><div class="card"><h3 class="card-title">Конфігуратор</h3><div class="card-body">Сторінка, яку скіл відкриває в браузері. На ній ти мишкою вибираєш тему оформлення, шрифт, нумерацію й фото для слайдів.</div></div><div class="card"><h3 class="card-title">Стилістичний ключ</h3><div class="card-body">Опис стилю: кольори, шрифти, фон, де стоїть текст. Claude складає його за чужою каруселлю, яка тобі сподобалася, і робить твою так само.</div></div><div class="card"><h3 class="card-title">Метапромпт</h3><div class="card-body">Докладне завдання для нейромережі, яке пише Claude. Ти кажеш, що потрібно, своїми словами, а Claude описує це так, щоб нейромережа зрозуміла точно.</div></div><div class="card"><h3 class="card-title">Loop-анімація</h3><div class="card-body">Коротке відео, яке повторюється по колу без помітного початку й кінця. Ним роблять живий перший слайд.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="1"><span class="ru">Скилл каруселей</span><span class="uk">Скіл каруселей</span> →</button></nav>
+</article>
+<article class="glass step" data-step="1" data-id="ustanovka" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 1. Скилл каруселей – от идеи до дизайна</div><h1 class="section-title">Поставь скилл каруселей. Claude установит его из архива сам</h1><p class="section-desc">Скилл Editorial Carousel сделала Света. В нем собраны шаги, по которым Claude делает карусель: тема, текст, дизайн и готовые картинки.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Без скилла Claude каждый раз придумывает карусель заново. Со скиллом он идет по одним и тем же шагам и спрашивает тебя в нужных местах.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Скилл стоит в Claude и вызывается словами «сделай карусель».</div></div></div><ol class="do guide-block"><li>Скачай архив скилла: <a href="https://github.com/yasikvlad/editorial-carousel/archive/refs/heads/main.zip">Editorial Carousel, ZIP</a>.</li><li>Открой программу Claude, раздел Code, и перетащи архив в чат.</li><li>Отправь запрос ниже.</li><li>Закрой Claude и открой снова, потом начни новый чат.<small>Новый скилл заработает только после перезапуска.</small></li></ol><details class="guide-prompt"><summary>Установить скилл</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Изучи архив и установи скилл.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details><div class="card"><h3 class="card-title">Если Claude просит подключить Higgsfield</h3><div class="card-body">Это по желанию. Higgsfield нужен, чтобы Claude сам делал картинки для слайдов, он платный. Можно ответить «давай без Higgsfield»: карусель получится из текста и твоих фото, а картинки с собой сделаешь в ChatGPT, шаг 7.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 1. Скіл каруселей – від ідеї до дизайну</div><h1 class="section-title">Постав скіл каруселей. Claude встановить його з архіву сам</h1><p class="section-desc">Скіл Editorial Carousel зробила Світа. У ньому зібрані кроки, за якими Claude робить карусель: тема, текст, дизайн і готові картинки.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Без скіла Claude щоразу вигадує карусель заново. Зі скілом він іде тими самими кроками й питає тебе в потрібних місцях.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Скіл стоїть у Claude і викликається словами «зроби карусель».</div></div></div><ol class="do guide-block"><li>Завантаж архів скіла: <a href="https://github.com/yasikvlad/editorial-carousel/archive/refs/heads/main.zip">Editorial Carousel, ZIP</a>.</li><li>Відкрий програму Claude, розділ Code, і перетягни архів у чат.</li><li>Надішли запит нижче.</li><li>Закрий Claude і відкрий знову, потім почни новий чат.<small>Новий скіл запрацює тільки після перезапуску.</small></li></ol><details class="guide-prompt"><summary>Встановити скіл</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Вивчи архів і встанови скіл.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details><div class="card"><h3 class="card-title">Якщо Claude просить підключити Higgsfield</h3><div class="card-body">Це за бажанням. Higgsfield потрібен, щоб Claude сам робив картинки для слайдів, він платний. Можна відповісти «давай без Higgsfield»: карусель вийде з тексту й твоїх фото, а картинки з собою зробиш у ChatGPT, крок 7.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="0">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="2"><span class="ru">Тема карусели</span><span class="uk">Тема каруселі</span> →</button></nav>
+</article>
+<article class="glass step" data-step="2" data-id="tema" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 1. Скилл каруселей – от идеи до дизайна</div><h1 class="section-title">Выбери тему карусели. Claude найдет идеи в твоей записи</h1><p class="section-desc">Тему не нужно придумывать отдельно. Дай Claude запись созвона, эфира или консультации, и он предложит три идеи для карусели.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Влад не пишет контент с нуля: все идеи уже прозвучали на его созвонах с командой, консультациях и уроках. Claude их только находит.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Три идеи для карусели, из которых ты выбираешь одну.</div></div></div><p class="p-body">Подойдет текст записи, готовый пост или тема из плана публикаций, который ты делал в модуле 5. Запись созвона в текст переводят так же, как на прошлых уроках: транскрибация Zoom или Telegram.</p><ol class="do guide-block"><li>Открой новый чат Claude и перетащи в него файл с текстом записи.</li><li>Отправь запрос ниже.</li><li>Выбери одну из трех идей.<small>Если какая-то нравится, но не до конца, скажи Claude, что поменять.</small></li></ol><details class="guide-prompt"><summary>Найти идеи для карусели</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Изучи эту транскрибацию: [файл].
+Предложи 3 идеи, из которых получится полезная или вирусная карусель для Instagram.
+Карусель сделай скиллом Editorial Carousel.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details><div class="card"><h3 class="card-title">Если тема уже есть</h3><div class="card-body">Хватит слов «сделай карусель» и самой темы. Скилл подхватится сам и поведет по шагам.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 1. Скіл каруселей – від ідеї до дизайну</div><h1 class="section-title">Вибери тему каруселі. Claude знайде ідеї у твоєму записі</h1><p class="section-desc">Тему не потрібно вигадувати окремо. Дай Claude запис дзвінка, ефіру чи консультації, і він запропонує три ідеї для каруселі.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Влад не пише контент із нуля: усі ідеї вже прозвучали на його дзвінках із командою, консультаціях і уроках. Claude їх тільки знаходить.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Три ідеї для каруселі, з яких ти вибираєш одну.</div></div></div><p class="p-body">Підійде текст запису, готовий пост або тема з плану публікацій, який ти робив у модулі 5. Запис дзвінка в текст переводять так само, як на минулих уроках: транскрибація Zoom або Telegram.</p><ol class="do guide-block"><li>Відкрий новий чат Claude і перетягни в нього файл із текстом запису.</li><li>Надішли запит нижче.</li><li>Вибери одну з трьох ідей.<small>Якщо якась подобається, але не до кінця, скажи Claude, що змінити.</small></li></ol><details class="guide-prompt"><summary>Знайти ідеї для каруселі</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Вивчи цю транскрибацію: [файл].
+Запропонуй 3 ідеї, з яких вийде корисна або вірусна карусель для Instagram.
+Карусель зроби скілом Editorial Carousel.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details><div class="card"><h3 class="card-title">Якщо тема вже є</h3><div class="card-body">Вистачить слів «зроби карусель» і самої теми. Скіл підхопиться сам і поведе по кроках.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="1">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="3"><span class="ru">Текст слайдов</span><span class="uk">Текст слайдів</span> →</button></nav>
+</article>
+<article class="glass step" data-step="3" data-id="tekst" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 1. Скилл каруселей – от идеи до дизайна</div><h1 class="section-title">Согласуй текст слайдов. Claude предложит два варианта</h1><p class="section-desc">Сначала скилл делает только текст, без картинок. Он предлагает два варианта карусели и расписывает, что написано на каждом слайде.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Текст проще поправить до дизайна. Когда слайды уже нарисованы, любая правка – это новые картинки.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Утвержденный текст каждого слайда, от обложки до призыва в конце.</div></div></div><p class="p-body">Скилл строит карусель по готовой схеме: обложка, которая цепляет, слайды с содержанием и призыв в конце, например написать слово в комментариях. На воркшопе Claude предложил манифест «Я никогда не довожу контент до идеала и зарабатываю больше тех, кто доводит» и список «5 признаков нищего перфекционизма».</p><ol class="do guide-block"><li>Прочитай оба варианта.</li><li>Напиши, какой берешь.<small>Можно попросить соединить лучшее из двух.</small></li><li>Если текст обложки не нравится, попроси переписать только ее.</li></ol><details class="guide-prompt"><summary>Переписать обложку твоими словами</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Перепиши текст обложки в моем Tone of Voice и убери длинные тире скиллом Humanizer.
+Остальные слайды не меняй.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details><div class="card"><h3 class="card-title">Тексты звучат как твои, если есть скиллы из модуля 5</h3><div class="card-body">Tone of Voice переписывает текст твоими словами, Humanizer убирает обороты, по которым видно нейросеть. Если их нет, скилл каруселей тоже работает, только текст выйдет нейтральнее.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 1. Скіл каруселей – від ідеї до дизайну</div><h1 class="section-title">Погодь текст слайдів. Claude запропонує два варіанти</h1><p class="section-desc">Спочатку скіл робить тільки текст, без картинок. Він пропонує два варіанти каруселі й розписує, що написано на кожному слайді.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Текст простіше виправити до дизайну. Коли слайди вже намальовані, будь-яка правка – це нові картинки.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Затверджений текст кожного слайда, від обкладинки до заклику в кінці.</div></div></div><p class="p-body">Скіл будує карусель за готовою схемою: обкладинка, яка чіпляє, слайди зі змістом і заклик у кінці, наприклад написати слово в коментарях. На воркшопі Claude запропонував маніфест «Я ніколи не доводжу контент до ідеалу й заробляю більше за тих, хто доводить» і список «5 ознак жебрацького перфекціонізму».</p><ol class="do guide-block"><li>Прочитай обидва варіанти.</li><li>Напиши, який береш.<small>Можна попросити поєднати найкраще з двох.</small></li><li>Якщо текст обкладинки не подобається, попроси переписати тільки її.</li></ol><details class="guide-prompt"><summary>Переписати обкладинку твоїми словами</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Перепиши текст обкладинки в моєму Tone of Voice і прибери довгі тире скілом Humanizer.
+Інші слайди не змінюй.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details><div class="card"><h3 class="card-title">Тексти звучать як твої, якщо є скіли з модуля 5</h3><div class="card-body">Tone of Voice переписує текст твоїми словами, Humanizer прибирає звороти, за якими видно нейромережу. Якщо їх немає, скіл каруселей теж працює, тільки текст вийде нейтральнішим.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="2">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="4"><span class="ru">Дизайн карусели</span><span class="uk">Дизайн каруселі</span> →</button></nav>
+</article>
+<article class="glass step" data-step="4" data-id="dizajn" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 1. Скилл каруселей – от идеи до дизайна</div><h1 class="section-title">Выбери дизайн карусели. Это можно сделать тремя способами</h1><p class="section-desc">Когда текст готов, скилл делает слайды. Дизайн Claude рисует сам, бесплатно и быстро, и сохраняет каждый слайд картинкой PNG.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Когда все карусели в одном дизайне, твою страницу узнают в ленте.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Готовые слайды карусели картинками PNG.</div></div></div><h2 class="h2">Способ 1. Claude выбирает сам</h2><p class="p-body">Ничего не делай: скилл сам подберет оформление под тему и сразу сделает слайды. Так быстрее всего, но стиль может не совпасть с твоим.</p><h2 class="h2">Способ 2. Ты выбираешь в конфигураторе</h2><ol class="do guide-block"><li>Напиши Claude: «Давай выберу дизайн в конфигураторе».</li><li>В браузере откроется страница скилла.<small>Выбери одну из 9 тем, шрифт заголовков, нумерацию слайдов и нужно ли на слайдах фото или видео.</small></li><li>Скопируй выбранные настройки кнопкой копирования на этой странице.</li><li>Вставь скопированное в чат Claude и нажми Enter. Объяснять ничего не нужно.</li></ol><div class="card"><h3 class="card-title">Свои шрифты</h3><div class="card-body">В конфигураторе стоят три шрифта. Если у тебя есть свои фирменные шрифты, отдай их Claude, и он добавит их в скилл.</div></div><h2 class="h2">Способ 3. Ты берешь стиль с чужой карусели</h2><ol class="do guide-block"><li>Найди карусель, дизайн которой тебе нравится, и сделай скриншоты ее слайдов.</li><li>Перетащи скриншоты в чат Claude и отправь запрос ниже.</li></ol><details class="guide-prompt"><summary>Сделать карусель в стиле образца</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Вот скриншоты карусели, дизайн которой мне нравится.
+Сделай метапромпт, чтобы определить ее стилистический ключ: цвета, шрифты, фон, где стоит текст.
+Потом сделай мою карусель в этом стилистическом ключе. Текст слайдов не меняй.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 1. Скіл каруселей – від ідеї до дизайну</div><h1 class="section-title">Вибери дизайн каруселі. Це можна зробити трьома способами</h1><p class="section-desc">Коли текст готовий, скіл робить слайди. Дизайн Claude малює сам, безкоштовно й швидко, і зберігає кожен слайд картинкою PNG.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Коли всі каруселі в одному дизайні, твою сторінку впізнають у стрічці.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Готові слайди каруселі картинками PNG.</div></div></div><h2 class="h2">Спосіб 1. Claude вибирає сам</h2><p class="p-body">Нічого не роби: скіл сам підбере оформлення під тему й одразу зробить слайди. Так найшвидше, але стиль може не збігтися з твоїм.</p><h2 class="h2">Спосіб 2. Ти вибираєш у конфігураторі</h2><ol class="do guide-block"><li>Напиши Claude: «Давай виберу дизайн у конфігураторі».</li><li>У браузері відкриється сторінка скіла.<small>Вибери одну з 9 тем, шрифт заголовків, нумерацію слайдів і чи потрібні на слайдах фото або відео.</small></li><li>Скопіюй вибрані налаштування кнопкою копіювання на цій сторінці.</li><li>Встав скопійоване в чат Claude і натисни Enter. Пояснювати нічого не потрібно.</li></ol><div class="card"><h3 class="card-title">Свої шрифти</h3><div class="card-body">У конфігураторі стоять три шрифти. Якщо в тебе є свої фірмові шрифти, віддай їх Claude, і він додасть їх у скіл.</div></div><h2 class="h2">Спосіб 3. Ти береш стиль із чужої каруселі</h2><ol class="do guide-block"><li>Знайди карусель, дизайн якої тобі подобається, і зроби скриншоти її слайдів.</li><li>Перетягни скриншоти в чат Claude і надішли запит нижче.</li></ol><details class="guide-prompt"><summary>Зробити карусель у стилі зразка</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Ось скриншоти каруселі, дизайн якої мені подобається.
+Зроби метапромпт, щоб визначити її стилістичний ключ: кольори, шрифти, фон, де стоїть текст.
+Потім зроби мою карусель у цьому стилістичному ключі. Текст слайдів не змінюй.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="3">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="5"><span class="ru">Фото и видео на слайдах</span><span class="uk">Фото й відео на слайдах</span> →</button></nav>
+</article>
+<article class="glass step" data-step="5" data-id="media" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 2. Визуал на слайдах</div><h1 class="section-title">Поставь на слайды фото и видео. Свои или сделанные нейросетью</h1><p class="section-desc">Карусель из одного текста тоже работает, так сейчас делают многие. Фото или видео на слайдах делают ее заметнее в ленте.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Картинка останавливает взгляд быстрее текста. Фото с тобой еще и показывает, кто автор.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Слайды, на которых стоят твои фото и видео или картинки нейросети.</div></div></div><p class="p-body">Все делается в том же конфигураторе из шага 5. Для каждого слайда выбери, что на нем будет.</p><ul class="guide-list"><li><b>Только текст</b> – слайд без картинки.</li><li><b>Свое фото или видео</b> – загрузи файл, скилл сам подрежет его под формат слайда.</li><li><b>Картинка нейросети, сам</b> – нейросеть придумает картинку по тексту слайда.</li><li><b>Картинка нейросети, по образцу</b> – прикрепи картинку, которая нравится, например из <a href="https://www.pinterest.com">Pinterest</a>, и нейросеть сделает в том же стиле.</li></ul><p class="p-body">Чтобы все слайды вышли в одном стиле, прикрепи один и тот же образец к каждому. Потом скопируй настройки на странице конфигуратора и вставь их в чат Claude.</p><div class="card"><h3 class="card-title">Для картинок нейросети нужен Higgsfield</h3><div class="card-body">Claude сам картинки не рисует. Он пишет задание и отправляет его в Higgsfield через подключение MCP, а там картинку делает Nano Banana Pro или GPT Image. Higgsfield платный, Влад начинал с пакета за 15 $. Если Higgsfield нет, сделай картинки в ChatGPT, следующий шаг.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 2. Візуал на слайдах</div><h1 class="section-title">Постав на слайди фото й відео. Свої або зроблені нейромережею</h1><p class="section-desc">Карусель з одного тексту теж працює, так зараз роблять багато хто. Фото чи відео на слайдах роблять її помітнішою в стрічці.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Картинка зупиняє погляд швидше за текст. Фото з тобою ще й показує, хто автор.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Слайди, на яких стоять твої фото й відео або картинки нейромережі.</div></div></div><p class="p-body">Усе робиться в тому самому конфігураторі з кроку 5. Для кожного слайда вибери, що на ньому буде.</p><ul class="guide-list"><li><b>Тільки текст</b> – слайд без картинки.</li><li><b>Своє фото чи відео</b> – завантаж файл, скіл сам підріже його під формат слайда.</li><li><b>Картинка нейромережі, сама</b> – нейромережа придумає картинку за текстом слайда.</li><li><b>Картинка нейромережі, за зразком</b> – прикріпи картинку, яка подобається, наприклад із <a href="https://www.pinterest.com">Pinterest</a>, і нейромережа зробить у тому самому стилі.</li></ul><p class="p-body">Щоб усі слайди вийшли в одному стилі, прикріпи той самий зразок до кожного. Потім скопіюй налаштування на сторінці конфігуратора й встав їх у чат Claude.</p><div class="card"><h3 class="card-title">Для картинок нейромережі потрібен Higgsfield</h3><div class="card-body">Claude сам картинок не малює. Він пише завдання й надсилає його в Higgsfield через підключення MCP, а там картинку робить Nano Banana Pro або GPT Image. Higgsfield платний, Влад починав із пакета за 15 $. Якщо Higgsfield немає, зроби картинки в ChatGPT, наступний крок.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="4">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="6"><span class="ru">Картинки с собой в ChatGPT</span><span class="uk">Картинки з собою в ChatGPT</span> →</button></nav>
+</article>
+<article class="glass step" data-step="6" data-id="chatgpt" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 2. Визуал на слайдах</div><h1 class="section-title">Сделай слайды с собой в ChatGPT. Стиль возьми с чужой карусели</h1><p class="section-desc">Это ручной способ, если нет Higgsfield. Нужна подписка ChatGPT: картинки там делает GPT Image 2.0.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">ChatGPT держит стиль и твое лицо от картинки к картинке. Раньше на каждой новой картинке человек выходил немного другим, в ChatGPT этого уже нет.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Слайды карусели с тобой в кадре в стиле, который тебе понравился.</div></div></div><ol class="do guide-block"><li>Найди в <a href="https://www.pinterest.com">Pinterest</a> или в чужой карусели картинки, стиль которых нравится.<small>Сохранять не обязательно: нажми на картинку правой кнопкой и выбери «Копировать изображение».</small></li><li>Скопируй из Claude готовый текст своей карусели.</li><li>Открой ChatGPT, вставь текст и прикрепи картинки-образцы, а последней – свое фото.<small>За один раз можно прикрепить до 5 картинок. Подойдет AI-фото из модуля 6.</small></li><li>Отправь запрос ниже и прочитай, что ChatGPT предлагает нарисовать на каждом слайде.</li><li>Попроси делать слайды по одному: «Сделай слайд 1», потом «Сделай слайд 2».<small>Все сразу ChatGPT нарисует хуже, и ждать каждую картинку все равно придется.</small></li></ol><details class="guide-prompt"><summary>Задание для ChatGPT</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">ChatGPT</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Я делаю карусель для Instagram. Ниже текст [8] слайдов.
+Первые картинки – образец стиля. Последняя – мое фото, так я выгляжу.
+Текст сохраняй как есть, не меняй его смысл. Формат 3:4.
+Сначала опиши концепцию и что будет нарисовано на каждом слайде. Картинки не делай, пока я не подтвержу.
+
+[текст слайдов]</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details><div class="card"><h3 class="card-title">Если не похож на себя</h3><div class="card-body">Прикрепи свое фото еще раз и напиши: «Сохраняй мою внешность и черты лица максимально похожими».</div></div><div class="card"><h3 class="card-title">Soul в Higgsfield – лицо, которое нейросеть помнит</h3><div class="card-body">В Higgsfield можно один раз загрузить много своих фото и создать персонажа, он называется Soul. После этого все картинки с тобой нейросеть делает по нему, и ты похож на себя точнее, чем по одному фото в ChatGPT.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 2. Візуал на слайдах</div><h1 class="section-title">Зроби слайди з собою в ChatGPT. Стиль візьми з чужої каруселі</h1><p class="section-desc">Це ручний спосіб, якщо немає Higgsfield. Потрібна підписка ChatGPT: картинки там робить GPT Image 2.0.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">ChatGPT тримає стиль і твоє обличчя від картинки до картинки. Раніше на кожній новій картинці людина виходила трохи іншою, у ChatGPT цього вже немає.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Слайди каруселі з тобою в кадрі в стилі, який тобі сподобався.</div></div></div><ol class="do guide-block"><li>Знайди в <a href="https://www.pinterest.com">Pinterest</a> або в чужій каруселі картинки, стиль яких подобається.<small>Зберігати не обов'язково: натисни на картинку правою кнопкою й вибери «Копіювати зображення».</small></li><li>Скопіюй із Claude готовий текст своєї каруселі.</li><li>Відкрий ChatGPT, встав текст і прикріпи картинки-зразки, а останньою – своє фото.<small>За один раз можна прикріпити до 5 картинок. Підійде AI-фото з модуля 6.</small></li><li>Надішли запит нижче й прочитай, що ChatGPT пропонує намалювати на кожному слайді.</li><li>Попроси робити слайди по одному: «Зроби слайд 1», потім «Зроби слайд 2».<small>Усе одразу ChatGPT намалює гірше, і чекати кожну картинку однаково доведеться.</small></li></ol><details class="guide-prompt"><summary>Завдання для ChatGPT</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">ChatGPT</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Я роблю карусель для Instagram. Нижче текст [8] слайдів.
+Перші картинки – зразок стилю. Остання – моє фото, так я виглядаю.
+Текст зберігай як є, не змінюй його зміст. Формат 3:4.
+Спочатку опиши концепцію й що буде намальовано на кожному слайді. Картинок не роби, поки я не підтверджу.
+
+[текст слайдів]</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details><div class="card"><h3 class="card-title">Якщо не схожий на себе</h3><div class="card-body">Прикріпи своє фото ще раз і напиши: «Зберігай мою зовнішність і риси обличчя максимально схожими».</div></div><div class="card"><h3 class="card-title">Soul у Higgsfield – обличчя, яке нейромережа пам'ятає</h3><div class="card-body">У Higgsfield можна один раз завантажити багато своїх фото й створити персонажа, він називається Soul. Після цього всі картинки з тобою нейромережа робить за ним, і ти схожий на себе точніше, ніж за одним фото в ChatGPT.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="5">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="7"><span class="ru">Живой первый слайд</span><span class="uk">Живий перший слайд</span> →</button></nav>
+</article>
+<article class="glass step" data-step="7" data-id="animaciya" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 3. Анимация и карусель-завод на автопилоте</div><h1 class="section-title">Оживи первый слайд. Нейросеть сделает короткое видео по кругу</h1><p class="section-desc">Первый слайд можно сделать видео на несколько секунд, которое повторяется по кругу. Текст на нем стоит на месте, двигается только картинка.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Движение в ленте замечают раньше, чем статичную картинку. Карусель Светы и Влада для клиента с анимированной обложкой набрала почти 150 тысяч просмотров и много сохранений.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Видео первого слайда на 4 секунды, которое идет по кругу.</div></div></div><ol class="do guide-block"><li>Открой чат Claude или ChatGPT, где делал слайды, и отправь запрос ниже вместе с картинкой первого слайда.</li><li>Скопируй метапромпт, который он напишет.</li><li>Открой сервис для видео, загрузи картинку слайда и вставь метапромпт.<small>Подойдет Higgsfield или любой другой сервис, который делает видео из картинки.</small></li><li>Выбери длину 4 секунды: для обложки дольше не нужно.</li></ol><details class="guide-prompt"><summary>Метапромпт на анимацию слайда</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Сделай метапромпт на цикличную loop-анимацию этого слайда на 4 секунды.
+Это первый слайд карусели. Текст должен оставаться неподвижным и не прыгать.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details><div class="card"><h3 class="card-title">Какую нейросеть выбрать</h3><div class="card-body"><a href="https://klingai.com">Kling</a> – самый дешевый вариант. <a href="https://deepmind.google/models/veo/">Veo</a> лучше справляется с графикой и движущимися элементами: на воркшопе у него анимация вышла лучше, чем у Kling. Seedance дороже и подходит для киношных сцен.</div></div><div class="card"><h3 class="card-title">Бесплатные сервисы для видео</h3><div class="card-body">Новые нейросети для видео часто первое время дают делать видео бесплатно. Например, Grok какое-то время был бесплатным, потом это закрыли. Такие предложения стоит отслеживать, но рассчитывать на них долго нельзя.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 3. Анімація й карусель-завод на автопілоті</div><h1 class="section-title">Ожив перший слайд. Нейромережа зробить коротке відео по колу</h1><p class="section-desc">Перший слайд можна зробити відео на кілька секунд, яке повторюється по колу. Текст на ньому стоїть на місці, рухається тільки картинка.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Рух у стрічці помічають раніше, ніж статичну картинку. Карусель Світи й Влада для клієнта з анімованою обкладинкою набрала майже 150 тисяч переглядів і багато збережень.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Відео першого слайда на 4 секунди, яке йде по колу.</div></div></div><ol class="do guide-block"><li>Відкрий чат Claude або ChatGPT, де робив слайди, і надішли запит нижче разом із картинкою першого слайда.</li><li>Скопіюй метапромпт, який він напише.</li><li>Відкрий сервіс для відео, завантаж картинку слайда й встав метапромпт.<small>Підійде Higgsfield або будь-який інший сервіс, який робить відео з картинки.</small></li><li>Вибери довжину 4 секунди: для обкладинки довше не потрібно.</li></ol><details class="guide-prompt"><summary>Метапромпт на анімацію слайда</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Зроби метапромпт на циклічну loop-анімацію цього слайда на 4 секунди.
+Це перший слайд каруселі. Текст має залишатися нерухомим і не стрибати.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details><div class="card"><h3 class="card-title">Яку нейромережу вибрати</h3><div class="card-body"><a href="https://klingai.com">Kling</a> – найдешевший варіант. <a href="https://deepmind.google/models/veo/">Veo</a> краще справляється з графікою й рухомими елементами: на воркшопі в нього анімація вийшла краще, ніж у Kling. Seedance дорожчий і підходить для кіношних сцен.</div></div><div class="card"><h3 class="card-title">Безкоштовні сервіси для відео</h3><div class="card-body">Нові нейромережі для відео часто спочатку дають робити відео безкоштовно. Наприклад, Grok якийсь час був безкоштовним, потім це закрили. Такі пропозиції варто відстежувати, але розраховувати на них довго не можна.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="6">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="8"><span class="ru">Свой скилл каруселей</span><span class="uk">Свій скіл каруселей</span> →</button></nav>
+</article>
+<article class="glass step" data-step="8" data-id="svoj-skill" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 3. Анимация и карусель-завод на автопилоте</div><h1 class="section-title">Сделай свой скилл каруселей. Дальше Claude будет делать их в твоем стиле</h1><p class="section-desc">Когда одна карусель получилась так, как тебе нравится, попроси Claude запомнить весь путь и сделать из него свой скилл.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Влад один раз потратил время на дизайн и больше к нему не возвращается: каждая следующая карусель выходит в том же стиле, а ему остается утвердить текст.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Свой скилл, который по слову «карусель» делает ее в твоем стиле.</div></div></div><p class="p-body">Делай это в том же чате, где собрал удачную карусель: там у Claude есть твой стиль, твое фото и готовый результат. Покажи ему слайды, которые нравятся больше всего.</p><details class="guide-prompt"><summary>Сделать свой скилл каруселей</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Запомни, как я хочу делать карусели:
+1. Сначала согласуй со мной текст слайдов по скиллу Editorial Carousel.
+2. Потом делай картинки в стилистическом ключе, который мы выбрали в этом чате. На картинках мое лицо: [Higgsfield и мой Soul / мое фото].
+3. Для первого слайда пиши метапромпт на цикличную loop-анимацию в Kling, текст не двигается.
+Вот слайды, которые мне понравились: [картинки]. Делай дальше в этом стиле.
+С помощью скилла Skill Conductor сделай из этого новый скилл «Карусель [имя]».
+Скажи, как понял, и задай вопросы, если что-то непонятно.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details><div class="card"><h3 class="card-title">Нужен только свой фон</h3><div class="card-body">Если на всех каруселях одна картинка фоном, а меняется только текст, отдай Claude эту картинку и попроси: «Сделай скилл: каждый раз, когда я прошу карусель, ставь эту картинку фоном и мой текст поверх». Claude нарисует слайды сам и сохранит их картинками PNG.</div></div><p class="p-body">Скилл <a href="https://github.com/yasikvlad/skill-conductor">Skill Conductor</a> помогает Claude собрать и проверить новый скилл. Его можно поставить из <a href="https://skills-navigator-five.vercel.app/">навигаторе скиллов Влада</a> так же, как скилл каруселей.</p>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 3. Анімація й карусель-завод на автопілоті</div><h1 class="section-title">Зроби свій скіл каруселей. Далі Claude робитиме їх у твоєму стилі</h1><p class="section-desc">Коли одна карусель вийшла так, як тобі подобається, попроси Claude запам'ятати весь шлях і зробити з нього свій скіл.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Влад один раз витратив час на дизайн і більше до нього не повертається: кожна наступна карусель виходить у тому самому стилі, а йому залишається затвердити текст.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Свій скіл, який на слово «карусель» робить її у твоєму стилі.</div></div></div><p class="p-body">Роби це в тому самому чаті, де зібрав вдалу карусель: там у Claude є твій стиль, твоє фото й готовий результат. Покажи йому слайди, які подобаються найбільше.</p><details class="guide-prompt"><summary>Зробити свій скіл каруселей</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Запам'ятай, як я хочу робити каруселі:
+1. Спочатку погодь зі мною текст слайдів за скілом Editorial Carousel.
+2. Потім роби картинки в стилістичному ключі, який ми вибрали в цьому чаті. На картинках моє обличчя: [Higgsfield і мій Soul / моє фото].
+3. Для першого слайда пиши метапромпт на циклічну loop-анімацію в Kling, текст не рухається.
+Ось слайди, які мені сподобалися: [картинки]. Роби далі в цьому стилі.
+За допомогою скіла Skill Conductor зроби з цього новий скіл «Карусель [ім'я]».
+Скажи, як зрозумів, і постав питання, якщо щось незрозуміло.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details><div class="card"><h3 class="card-title">Потрібен тільки свій фон</h3><div class="card-body">Якщо на всіх каруселях одна картинка фоном, а змінюється тільки текст, віддай Claude цю картинку й попроси: «Зроби скіл: щоразу, коли я прошу карусель, став цю картинку фоном і мій текст поверх». Claude намалює слайди сам і збереже їх картинками PNG.</div></div><p class="p-body">Скіл <a href="https://github.com/yasikvlad/skill-conductor">Skill Conductor</a> допомагає Claude зібрати й перевірити новий скіл. Його можна поставити з <a href="https://skills-navigator-five.vercel.app/">навігаторі скілів Влада</a> так само, як скіл каруселей.</p>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="7">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="9"><span class="ru">Карусели каждый день</span><span class="uk">Каруселі щодня</span> →</button></nav>
+</article>
+<article class="glass step" data-step="9" data-id="avtopilot" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 3. Анимация и карусель-завод на автопилоте</div><h1 class="section-title">Получай карусели каждый день. Claude сделает их по твоим созвонам</h1><p class="section-desc">Шаг по желанию. Claude может сам каждый день брать записи твоих созвонов и делать по ним карусели.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Тогда ты утром открываешь Telegram и видишь готовые карусели по вчерашним созвонам, без единого запроса.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Регулярная задача в Claude, которая каждый день делает карусели.</div></div></div><p class="p-body">На воркшопе Влад показал, как сформулировать такую задачу, но целиком ее не собирали. В Claude регулярные задачи настраиваются в разделе Routines.</p><details class="guide-prompt"><summary>Карусели по созвонам каждый день</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Каждый день в 12:00 бери транскрибации моих созвонов в Zoom за прошлый день.
+Находи в них 3 идеи для каруселей и делай карусели моим скиллом каруселей.
+Сохраняй их в папку [папка на компьютере] и присылай мне в Telegram сообщение, что карусели готовы.
+Настрой это как регулярную задачу в Routines.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 3. Анімація й карусель-завод на автопілоті</div><h1 class="section-title">Отримуй каруселі щодня. Claude зробить їх за твоїми дзвінками</h1><p class="section-desc">Крок за бажанням. Claude може сам щодня брати записи твоїх дзвінків і робити за ними каруселі.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Тоді ти зранку відкриваєш Telegram і бачиш готові каруселі за вчорашніми дзвінками, без жодного запиту.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Регулярна задача в Claude, яка щодня робить каруселі.</div></div></div><p class="p-body">На воркшопі Влад показав, як сформулювати таку задачу, але повністю її не збирали. У Claude регулярні задачі налаштовуються в розділі Routines.</p><details class="guide-prompt"><summary>Каруселі за дзвінками щодня</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Щодня о 12:00 бери транскрибації моїх дзвінків у Zoom за минулий день.
+Знаходь у них 3 ідеї для каруселей і роби каруселі моїм скілом каруселей.
+Зберігай їх у папку [папка на комп'ютері] й надсилай мені в Telegram повідомлення, що каруселі готові.
+Налаштуй це як регулярну задачу в Routines.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="8">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="10"><span class="ru">Память проекта</span><span class="uk">Пам'ять проєкту</span> →</button></nav>
+</article>
+<article class="glass step" data-step="10" data-id="kontekst" hidden>
+<div class="ru">
+<div class="section-eyebrow">Урок 3. Анимация и карусель-завод на автопилоте</div><h1 class="section-title">Сохрани проект в базе знаний. Тогда Claude не забудет его в новом чате</h1><p class="section-desc">Когда переписка в одном чате становится длинной, Claude сжимает ее до короткого пересказа и забывает детали. В новом чате он не помнит прошлый совсем.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Чтобы не пересказывать Claude проект каждый раз заново и не терять детали, которые уже обсудили.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">База знаний по проекту, к которой Claude обращается из любого чата.</div></div></div><h2 class="h2">Что помогает</h2><ul class="guide-list"><li><b>Модель с большой памятью.</b> При выборе модели в Claude бери вариант с окном на 1 млн токенов, токен – кусочек слова. Такой чат заполняется медленнее, но тоже не бесконечный.</li><li><b>Скилл «Университет».</b> Влад пользуется скиллом по шаблону <a href="https://github.com/kkarpushin/university-template">University Template</a>: он раскладывает все, что обсудили по проекту, в базу знаний на компьютере. Потом из любого чата можно попросить Claude открыть эту базу и продолжить работу.</li></ul><details class="guide-prompt"><summary>Создать базу знаний по проекту</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Мне важно, чтобы ты помнил все, что мы обсуждаем по проекту [название].
+Создай университет по этому проекту и разложи в него все из этого чата.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details><details class="guide-prompt"><summary>Продолжить работу в новом чате</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">У нас есть университет по проекту [название]. Открой его, ознакомься и давай продолжим работу.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details><div class="card"><h3 class="card-title">Что туда класть</h3><div class="card-body">Все, к чему захочешь вернуться: готовые карусели, выбранный стиль, тексты. Например: «Запиши карусель, которую мы сделали, в университет AI-маркетолог».</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Урок 3. Анімація й карусель-завод на автопілоті</div><h1 class="section-title">Збережи проєкт у базі знань. Тоді Claude не забуде його в новому чаті</h1><p class="section-desc">Коли листування в одному чаті стає довгим, Claude стискає його до короткого переказу й забуває деталі. У новому чаті він не пам'ятає минулого зовсім.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Щоб не переказувати Claude проєкт щоразу заново й не втрачати деталі, які вже обговорили.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">База знань із проєкту, до якої Claude звертається з будь-якого чату.</div></div></div><h2 class="h2">Що допомагає</h2><ul class="guide-list"><li><b>Модель із великою пам'яттю.</b> Під час вибору моделі в Claude бери варіант із вікном на 1 млн токенів, токен – шматочок слова. Такий чат заповнюється повільніше, але теж не нескінченний.</li><li><b>Скіл «Університет».</b> Влад користується скілом за шаблоном <a href="https://github.com/kkarpushin/university-template">University Template</a>: він розкладає все, що обговорили з проєкту, у базу знань на комп'ютері. Потім із будь-якого чату можна попросити Claude відкрити цю базу й продовжити роботу.</li></ul><details class="guide-prompt"><summary>Створити базу знань із проєкту</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Мені важливо, щоб ти пам'ятав усе, що ми обговорюємо з проєкту [назва].
+Створи університет із цього проєкту й розклади в нього все з цього чату.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details><details class="guide-prompt"><summary>Продовжити роботу в новому чаті</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">У нас є університет із проєкту [назва]. Відкрий його, ознайомся, і давай продовжимо роботу.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details><div class="card"><h3 class="card-title">Що туди класти</h3><div class="card-body">Усе, до чого захочеш повернутися: готові каруселі, вибраний стиль, тексти. Наприклад: «Запиши карусель, яку ми зробили, в університет AI-маркетолог».</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="9">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="11"><span class="ru">Материалы и ссылки</span><span class="uk">Матеріали та посилання</span> →</button></nav>
+</article>
+<article class="glass step" data-step="11" data-id="materialy" hidden>
+<div class="ru">
+<div class="section-eyebrow">Практика и материалы</div><h1 class="section-title">Материалы и ссылки</h1><p class="section-desc">Все сервисы и скиллы из урока в одном месте.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Чтобы не искать ссылки по шагам гайда.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Под рукой все, что нужно для следующих каруселей.</div></div></div><h2 class="h2">Скиллы</h2><ul class="guide-list"><li><a href="https://github.com/yasikvlad/editorial-carousel">Editorial Carousel</a> – скилл Светы: собирает карусель от темы до готовых слайдов. <a href="https://github.com/yasikvlad/editorial-carousel/archive/refs/heads/main.zip">Скачать архив</a>.</li><li><a href="https://github.com/yasikvlad/skill-conductor">Skill Conductor</a> – помогает Claude сделать свой скилл, например свой скилл каруселей.</li><li><a href="https://github.com/kkarpushin/university-template">University Template</a> – шаблон базы знаний по проекту, по нему работает скилл «Университет».</li><li><a href="https://skills-navigator-five.vercel.app/">Навигатор скиллов Влада</a> – все скиллы Влада с описаниями, в разделе «Контент и SMM» есть и другие скиллы каруселей.</li></ul><h2 class="h2">Сервисы</h2><ul class="guide-list"><li><a href="https://higgsfield.ai">Higgsfield</a> – нейросети для картинок и видео в одном месте, подключается к Claude. Платный, за кредиты.</li><li><a href="https://chatgpt.com">ChatGPT</a> – картинки в GPT Image 2.0 по подписке.</li><li><a href="https://www.pinterest.com">Pinterest</a> – картинки, стиль которых можно показать нейросети как образец.</li><li><a href="https://klingai.com">Kling</a> – видео из картинки, самый дешевый вариант.</li><li><a href="https://deepmind.google/models/veo/">Veo</a> – видео из картинки от Google, хорошо оживляет графику.</li><li><a href="https://claude.com/download">Claude</a> – программа для компьютера.</li></ul>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Практика та матеріали</div><h1 class="section-title">Матеріали та посилання</h1><p class="section-desc">Усі сервіси й скіли з уроку в одному місці.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Щоб не шукати посилання по кроках гайду.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Під рукою все, що потрібно для наступних каруселей.</div></div></div><h2 class="h2">Скіли</h2><ul class="guide-list"><li><a href="https://github.com/yasikvlad/editorial-carousel">Editorial Carousel</a> – скіл Світи: збирає карусель від теми до готових слайдів. <a href="https://github.com/yasikvlad/editorial-carousel/archive/refs/heads/main.zip">Завантажити архів</a>.</li><li><a href="https://github.com/yasikvlad/skill-conductor">Skill Conductor</a> – допомагає Claude зробити свій скіл, наприклад свій скіл каруселей.</li><li><a href="https://github.com/kkarpushin/university-template">University Template</a> – шаблон бази знань із проєкту, за ним працює скіл «Університет».</li><li><a href="https://skills-navigator-five.vercel.app/">Навігатор скілів Влада</a> – усі скіли Влада з описами, у розділі «Контент и SMM» є й інші скіли каруселей.</li></ul><h2 class="h2">Сервіси</h2><ul class="guide-list"><li><a href="https://higgsfield.ai">Higgsfield</a> – нейромережі для картинок і відео в одному місці, підключається до Claude. Платний, за кредити.</li><li><a href="https://chatgpt.com">ChatGPT</a> – картинки в GPT Image 2.0 за підпискою.</li><li><a href="https://www.pinterest.com">Pinterest</a> – картинки, стиль яких можна показати нейромережі як зразок.</li><li><a href="https://klingai.com">Kling</a> – відео з картинки, найдешевший варіант.</li><li><a href="https://deepmind.google/models/veo/">Veo</a> – відео з картинки від Google, добре оживляє графіку.</li><li><a href="https://claude.com/download">Claude</a> – програма для комп'ютера.</li></ul>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="10">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="12"><span class="ru">Что дальше</span><span class="uk">Що далі</span> →</button></nav>
+</article>
+<article class="glass step" data-step="12" data-id="dalshe" hidden>
+<div class="ru">
+<div class="section-eyebrow">Практика и материалы</div><h1 class="section-title">Что дальше</h1><p class="section-desc">Ты умеешь собирать карусель скиллом, ставить на слайды фото с собой и оживлять первый слайд. Задание для внедрения – в следующем уроке.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Чтобы знать, где задание этого модуля.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Ты знаешь, где задание для внедрения.</div></div></div><p class="p-body">Задание для внедрения – в следующем уроке модуля 6, где работает агент. Там же шаги задания и что сдать.</p>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Практика та матеріали</div><h1 class="section-title">Що далі</h1><p class="section-desc">Ти вмієш збирати карусель скілом, ставити на слайди фото з собою й оживляти перший слайд. Завдання для впровадження – у наступному уроці.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Щоб знати, де завдання цього модуля.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Ти знаєш, де завдання для впровадження.</div></div></div><p class="p-body">Завдання для впровадження – у наступному уроці модуля 6, де працює агент. Там же кроки завдання й що здати.</p>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="11">← <span class="ru">Назад</span><span class="uk">Назад</span></button></nav>
+</article>
+
+
+
+
+
+
+
+
+
+
+
+
+  </div></main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,steps=[].slice.call(document.querySelectorAll('.step')),N=steps.length,cur=0;
+  var IDS=steps.map(function(s){return s.dataset.id;});
+  var hero=document.getElementById('hero'),track=document.getElementById('track'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next'),fill=document.getElementById('sideFill');
+  var side=document.getElementById('side'),ov=document.getElementById('ov'),menuNum=document.getElementById('menuNum');
+  var items=[].slice.call(document.querySelectorAll('.nav-item'));
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  var seen=(store('op-w7-seen')||'').split(',').filter(Boolean).map(Number);
+  steps.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'. '+s.querySelector('.ru .section-title').textContent);b.addEventListener('click',function(){show(i);});track.appendChild(b);});
+  var dots=[].slice.call(track.children);
+  function pad(n){return (n<10?'0':'')+n;}
+  function show(n,keep){
+    cur=Math.max(0,Math.min(N-1,n));
+    if(seen.indexOf(cur)<0){seen.push(cur);store('op-w7-seen',seen.join(','));}
+    steps.forEach(function(s,i){s.hidden=i!==cur;});
+    hero.hidden=cur!==0;
+    dots.forEach(function(b,i){b.classList.toggle('on',i===cur);b.classList.toggle('seen',seen.indexOf(i)>-1&&i!==cur);});
+    items.forEach(function(b,i){b.classList.toggle('active',i===cur);b.classList.toggle('seen',seen.indexOf(i)>-1&&i!==cur);if(i===cur){b.setAttribute('aria-current','step');}else b.removeAttribute('aria-current');});
+    count.innerHTML='<b>'+pad(cur+1)+'</b> / '+pad(N);
+    menuNum.textContent=pad(cur+1)+'/'+pad(N);
+    fill.style.width=((cur+1)/N*100)+'%';
+    prev.disabled=cur===0;next.disabled=cur===N-1;
+    side.classList.remove('open');ov.classList.remove('open');
+    try{history.replaceState(null,'',location.search+'#'+(cur+1));}catch(e){}
+    if(!keep)window.scrollTo(0,0);
+  }
+  window.showSection=function(id){var i=IDS.indexOf(id);if(i>-1)show(i);};
+  window.goToNext=function(id){var i=IDS.indexOf(id);show(i+1);};
+  window.togglePromptBox=function(id){
+    var b=document.getElementById(id+'Body');if(!b)return;
+    var box=b.closest('.prompt-box'),o=box.classList.toggle('open');
+    var ic=document.getElementById(id+'Icon');if(ic)ic.style.transform=o?'rotate(45deg)':'rotate(0deg)';
+  };
+  var COPY={ru:{idle:'Скопировать',done:'✓ Скопировано'},uk:{idle:'Скопіювати',done:'✓ Скопійовано'}};
+  window.copyPromptBox=function(id){
+    var tx=document.getElementById(id+'Text'),btn=document.getElementById(id+'CopyBtn');if(!tx||!btn)return;
+    var L=COPY[root.lang==='uk'?'uk':'ru'];
+    function ok(){btn.textContent=L.done;btn.classList.add('copied');setTimeout(function(){btn.textContent=L.idle;btn.classList.remove('copied');},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx.textContent).then(ok,function(){});}
+    else{var r=document.createRange();r.selectNodeContents(tx);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok();}catch(e){}s.removeAllRanges();}
+  };
+  prev.addEventListener('click',function(){show(cur-1);});
+  next.addEventListener('click',function(){show(cur+1);});
+  document.addEventListener('click',function(e){
+    var go=e.target.closest('[data-go]');
+    if(go){show(+go.dataset.go);return;}
+  });
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape'){side.classList.remove('open');ov.classList.remove('open');return;}
+    if(e.target.closest&&e.target.closest('input,textarea,select,button,a,summary,[contenteditable]'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+    if(e.key==='Escape'){side.classList.remove('open');ov.classList.remove('open');}
+  });
+  document.getElementById('menu').addEventListener('click',function(){side.classList.add('open');ov.classList.add('open');});
+  ov.addEventListener('click',function(){side.classList.remove('open');ov.classList.remove('open');});
+  document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
+  /* короткие слова не висят в конце строки */
+  var SHORT=/(^|[\s(«"])(в|во|с|со|и|к|ко|у|а|о|об|на|по|за|до|от|из|не|ни|для|без|про|при|та|й|з|із|зі|що|як|чи|це|то)\s+/gi;
+  (function nb(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement.closest('pre,code,script,style,textarea,.prompt-code')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}}),n;
+    while((n=w.nextNode())){var v=n.nodeValue.replace(SHORT,function(m,a,b){return a+b+' ';}).replace(/(\d)\s(\$|%)/g,'$1 $2');if(v!==n.nodeValue)n.nodeValue=v;}
+  })(document.body);
+  var langs=[].slice.call(document.querySelectorAll('[data-lang]'));
+  function setLang(l,keep){
+    root.lang=l;
+    document.title=l==='uk'?'Гайд – Воркшоп №6.2':'Гайд – Воркшоп №6.2';
+    dots.forEach(function(b,i){b.setAttribute('aria-label',(i+1)+'. '+steps[i].querySelector('.'+l+' .section-title').textContent);});
+    next.setAttribute('aria-label',l==='uk'?'Далі':'Дальше');
+    langs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l));});
+    document.querySelectorAll('.prompt-copy-btn,.copy-btn').forEach(function(b){b.textContent=COPY[l].idle;});
+    if(keep)store('op-w3-lang',l);
+  }
+  langs.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);});});
+  var q=new URLSearchParams(location.search).get('lang');
+  setLang(q==='ru'||q==='uk'?q:(store('op-w3-lang')==='uk'?'uk':'ru'));
+  show((parseInt(location.hash.slice(1),10)||1)-1,true);
+})();
+</script>
+<script>
+function copyPrompt(btn){
+  var block=btn.closest('.prompt-block'),code=block&&block.querySelector('.prompt-code');
+  if(!code)return;
+  var text=code.textContent,uk=document.documentElement.lang==='uk';
+  function showSuccess(){
+    var status=block.querySelector('.copy-status');if(status)status.remove();
+    btn.textContent=uk?'✓ Скопійовано':'✓ Скопировано';
+    setTimeout(function(){btn.textContent=document.documentElement.lang==='uk'?'Скопіювати':'Скопировать';},2000);
+  }
+  function fallback(){
+    var field=document.createElement('textarea');
+    field.value=text;field.setAttribute('readonly','');
+    field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+    var copied=false;
+    try{copied=document.execCommand('copy');}catch(error){}
+    field.remove();btn.focus();
+    if(copied){showSuccess();return;}
+    var status=block.querySelector('.copy-status');
+    if(!status){status=document.createElement('p');status.className='copy-status';status.setAttribute('role','status');block.appendChild(status);}
+    status.textContent=uk?'Виділи текст запиту й скопіюй його через меню браузера.':'Выдели текст запроса и скопируй его через меню браузера.';
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(showSuccess,fallback);}
+  else{fallback();}
+}
+</script>
+<script>
+(function(){
+  var NB=/(^|[\s(« ])(в|с|и|к|у|а|о|я|на|по|за|до|от|из|не|для|без|що|та|й|з|із|від|при)\s+/gi;
+  var w=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement.closest('pre,code,script,style,.prompt-code,.guide-prompt')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}}),n;
+  while((n=w.nextNode())){var v=n.nodeValue,t=v.replace(NB,'$1$2 ').replace(NB,'$1$2 ').replace(/(\d)\s(?=\d{3}\b|\$|%)/g,'$1 ');if(t!==v)n.nodeValue=t;}
+})();
+</script>
+</body>
+</html>
