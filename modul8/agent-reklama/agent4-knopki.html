@@ -15,8 +15,8 @@ html[lang="uk"] .ru,html[lang="ru"] .uk{display:none}
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0}
 .links .ink{grid-column:1/-1}
 h1{grid-column:1/-1;margin-bottom:8px;color:var(--ink-2);font:700 clamp(28px,3.6vw,44px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.03em}
-.btn{display:flex;align-items:center;gap:14px;min-height:92px;padding:14px 16px;border-radius:18px;font-family:Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 16px rgba(21,16,12,.18);transition:transform .2s,box-shadow .2s}
-a.btn[href]:hover{transform:translateY(-1px);box-shadow:0 10px 16px rgba(21,16,12,.24)}
+.btn{display:flex;align-items:center;gap:14px;min-height:92px;padding:14px 16px;border-radius:18px;font-family:Inter,system-ui,sans-serif;text-decoration:none;transition:transform .2s}
+a.btn[href]:hover{transform:translateY(-1px)}
 .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .btn svg{flex:none;width:44px;height:44px;padding:11px;border-radius:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .btn b{display:block;font-weight:700;font-size:15px;line-height:1.25}
@@ -30,7 +30,7 @@ a.btn[href]:hover{transform:translateY(-1px);box-shadow:0 10px 16px rgba(21,16,1
 .cream{background:var(--cream);color:var(--ink-2)}
 .cream svg{background:var(--ink-2);color:var(--gold)}
 .cream small{color:#5f5a52}
-.white{background:#fff;color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(21,16,12,.16),0 8px 16px rgba(21,16,12,.1)}
+.white{background:#fff;color:var(--ink-2);box-shadow:inset 0 0 0 1px rgba(21,16,12,.16)}
 .white svg{background:var(--ink-2);color:var(--gold)}
 .white small{color:#5f5a52}
 @media (max-width:560px){
