@@ -55,6 +55,21 @@ h2{margin:48px 0 20px;font:700 34px/1.1 var(--display);letter-spacing:-.03em}
 .tl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;list-style:none}
 .tl-list li{padding:14px 16px;border-radius:12px;background:#f4f3ee;color:var(--cream);font-size:14px;line-height:1.35}
 .tl-time{margin-top:14px;font:500 13px/1.4 var(--mono);color:var(--ink)}
+.tl-list.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qa-note{margin:20px 0 0 88px;padding:28px 32px;border-radius:22px;background:rgba(var(--gold-rgb),.16);box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.55)}
+.qa-warn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center}
+.qa-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--gold);font-size:21px;line-height:1}
+.qa-warn p{font:600 18px/1.4 var(--display);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.qa-warn b{font-weight:700;background:linear-gradient(transparent 60%,rgba(var(--gold-rgb),.75) 60%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.qa-path{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:20px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(21,16,12,.12)}
+.qa-st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.qa-st p{padding-top:2px}
+.qa-d{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#0b0c0e;color:var(--gold);font:600 13px/1 var(--mono)}
+.qa-st p{font-size:15px;line-height:1.5;color:var(--mid)}
+.qa-st b{font-weight:600;color:var(--ink)}
+.qa-arr{display:grid;place-items:center;height:44px;color:rgba(21,16,12,.4)}
+.qa-arr svg{width:24px;height:24px}
+.qa-note b+p{margin-top:12px;font-weight:600;color:var(--ink)}
 
 .say{margin-top:32px;padding:32px 36px;border-radius:24px;background:var(--gold);color:var(--ink);font:700 clamp(26px,3.4vw,38px)/1.12 var(--display);letter-spacing:-.03em;text-wrap:balance}
 .say strong{padding:0 .16em;border-radius:8px;background:#0b0c0e;color:var(--gold);font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -152,7 +167,13 @@ h2{margin:36px 0 16px;font-size:30px}
 .dot{width:44px;height:44px;border-radius:13px;font-size:10.5px}
 .box{padding:20px;border-radius:16px}
 .tl-title{font-size:20px}
-.tl-list{grid-template-columns:minmax(0,1fr)}
+.tl-list,.tl-list.two{grid-template-columns:minmax(0,1fr)}
+.qa-note{margin:16px 0 0;padding:24px 20px;border-radius:16px}
+.qa-warn{align-items:start}
+.qa-warn p{font-size:17px}
+.qa-path{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px;padding-top:20px}
+.qa-arr{justify-content:start;width:44px;height:24px}
+.qa-arr svg{transform:rotate(90deg)}
 .say{margin-top:24px;padding:24px 20px;border-radius:20px;font-size:28px}
 .foot{grid-template-columns:minmax(0,1fr);gap:10px}
 .foot>div{padding:16px 18px}
@@ -194,16 +215,35 @@ h2{margin:36px 0 16px;font-size:30px}
       </div>
       </li>
       <li class="step rv">
+        <span class="dot">Пт</span>
+        <div class="box">
+        <div class="tl-title"><span class="uk">П'ятниця – Q&amp;A із куратором Олександрою</span><span class="ru">Пятница – Q&amp;A с куратором Александрой</span></div>
+        <div class="tl-body">
+          <div><span class="uk">Розбиратимемо все, що стосується перших кроків:</span><span class="ru">Будем разбирать все, что касается первых шагов:</span></div>
+          <ul class="tl-list two"><li><span class="uk">Встановлення та налаштування AI-інструментів</span><span class="ru">Установка и настройка AI-инструментов</span></li><li><span class="uk">Робота з інтерфейсами нейромереж</span><span class="ru">Работа с интерфейсами нейросетей</span></li><li><span class="uk">Створення та налаштування скілів</span><span class="ru">Создание и настройка скиллов</span></li><li><span class="uk">Технічні труднощі та всі запитання щодо використання нейромереж</span><span class="ru">Технические сложности и все вопросы по использованию нейросетей</span></li></ul>
+          <div class="tl-time"><span><span class="uk">Старт об 11:00 за Києвом</span><span class="ru">Старт в 11:00 по Киеву</span></span></div>
+        </div>
+      </div>
+      </li>
+      <li class="step rv">
         <span class="dot">Сб</span>
         <div class="box">
-        <div class="tl-title"><span class="uk">Субота: Q&amp;A</span><span class="ru">Суббота: Q&amp;A</span></div>
+        <div class="tl-title"><span class="uk">Субота – Q&amp;A із Владом та експертами програми</span><span class="ru">Суббота – Q&amp;A с Владом и экспертами программы</span></div>
         <div class="tl-body">
-          <div><span class="uk">Онлайн-розбір твоїх результатів і відповіді на запитання.</span><span class="ru">Онлайн-разбор твоих результатов и ответы на вопросы.</span></div>
-          <div class="tl-time"><span><span class="uk">Старт кожної сесії об 11:00 за Києвом</span><span class="ru">Старт каждой сессии в 11:00 по Киеву</span></span></div>
+          <div><span class="uk">Зосередимося на практичному застосуванні AI, роботі з агентами та завданнях за програмою навчання.</span><span class="ru">Сосредоточимся на практическом применении AI, работе с агентами и заданиях по программе обучения.</span></div>
+          <div class="tl-time"><span><span class="uk">Старт об 11:00 за Києвом</span><span class="ru">Старт в 11:00 по Киеву</span></span></div>
         </div>
       </div>
       </li>
   </ul>
+  <div class="qa-note rv">
+    <div class="qa-warn"><span class="qa-ic" aria-hidden="true">⚠️</span><p><span class="uk">Звертаємо увагу, що питання щодо налаштування та використання нейромереж розбиратимемо <b>лише у п'ятницю</b>, а суботні зустрічі присвячені <b>практичним завданням, роботі з AI-агентами та вашим кейсам</b>.</span><span class="ru">Обращаем внимание, что вопросы по настройке и использованию нейросетей будем разбирать <b>только в пятницу</b>, а субботние встречи посвящены <b>практическим заданиям, работе с AI-агентами и вашим кейсам</b>.</span></p></div>
+    <div class="qa-path">
+      <div class="qa-st"><span class="qa-d">Пт</span><p><span class="uk">Якщо ви тільки починаєте, рекомендуємо <b>спочатку відвідувати п'ятничні зустрічі</b>. Це допоможе впевненіше опанувати основи та підготуватися до подальших завдань.</span><span class="ru">Если вы только начинаете, рекомендуем <b>сначала посещать пятничные встречи</b>. Это поможет увереннее освоить основы и подготовиться к дальнейшим заданиям.</span></p></div>
+      <span class="qa-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <div class="qa-st"><span class="qa-d">Сб</span><p><span class="uk">А в суботу зможете <b>долучатися до сесій з Владом</b> й поступово переходити до поглибленої практики.</span><span class="ru">А в субботу сможете <b>присоединяться к сессиям с Владом</b> и постепенно переходить к углубленной практике.</span></p></div>
+    </div>
+  </div>
 
   
   <hr class="sep">
