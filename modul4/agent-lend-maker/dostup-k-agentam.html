@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доступ к агентам · AI-Оператор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:rgba(255,255,255,.74);--line:rgba(21,16,12,.09);--line-2:rgba(21,16,12,.16);--ink:#15100c;--ink-2:#0b0c0e;--cream:#f4efe7;--text-mid:rgba(21,16,12,.68);--text-dim:rgba(21,16,12,.46);--gold:#fdd506;--gold-deep:#e6be00;--gold-rgb:253,213,6;--cool-rgb:194,204,210;--shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px rgba(21,16,12,.06);--display:"Inter Tight","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:transparent;color:var(--ink);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html[lang="uk"] .ru,html[lang="ru"] .uk{display:none!important}
+a{color:inherit}
+.page{padding:0 0 2px 16px}
+
+.hero{padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+h1{font:700 clamp(34px,5.4vw,56px)/1.04 var(--display);letter-spacing:-.03em;margin-top:16px;text-wrap:balance}
+.lead{margin-top:16px;max-width:620px;font-size:clamp(17px,2vw,20px);line-height:1.45;color:var(--text-mid);text-wrap:pretty}
+.lead b{color:var(--ink);font-weight:600}
+
+h2{font:700 clamp(24px,3vw,30px)/1.15 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.block{margin-bottom:32px}
+.block+.block{padding-top:32px;border-top:1px solid var(--line)}
+
+.what{display:grid;grid-template-columns:168px minmax(0,1fr);gap:28px;align-items:center}
+.gh-tile{width:168px;height:168px;border-radius:28px;background:var(--ink-2);display:grid;place-items:center;box-shadow:0 18px 40px rgba(21,16,12,.18),inset 0 1px 0 rgba(255,255,255,.12)}
+.gh-tile img{width:84px;height:84px}
+.what p{margin-top:12px;font-size:16px;line-height:1.55;color:var(--text-mid);max-width:560px;text-wrap:pretty}
+.what p b{color:var(--ink);font-weight:600}
+
+.why{list-style:none;margin-top:20px;display:grid;gap:16px}
+.why li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;font-size:16px;line-height:1.5}
+.why li:before{content:"";width:12px;height:12px;margin:6px 0 0 8px;border-radius:4px;background:var(--gold);box-shadow:0 0 0 4px rgba(var(--gold-rgb),.22)}
+.why li span{text-wrap:pretty}
+
+.path{list-style:none;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
+.path:before{content:"";position:absolute;left:22px;right:calc((100% - 60px) / 4 - 22px);top:21px;height:2px;background:linear-gradient(90deg,var(--gold-deep),rgba(var(--gold-rgb),.35))}
+.path li{position:relative}
+.num{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink-2);color:var(--gold);font:600 15px var(--mono)}
+.path h3{margin-top:16px;font:700 17px/1.25 var(--display);letter-spacing:-.01em}
+.path p{margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--text-mid);text-wrap:pretty}
+.path code{font:500 13px var(--mono);color:var(--ink);background:rgba(21,16,12,.06);padding:1px 5px;border-radius:5px}
+
+
+.cta{margin-top:8px;padding:32px;border-radius:22px;background:var(--gold);box-shadow:0 18px 40px rgba(var(--gold-rgb),.35)}
+.cta h2{color:var(--ink)}
+.cta p{margin-top:12px;max-width:560px;font-size:16px;line-height:1.5;color:rgba(21,16,12,.78)}
+.cta-btn{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:16px 22px;border-radius:14px;background:var(--ink-2);color:var(--cream);font:700 14px/1.2 var(--sans);letter-spacing:.04em;text-decoration:none;box-shadow:0 10px 24px rgba(21,16,12,.25);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
+.cta-btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(21,16,12,.3)}
+.cta-btn:active{transform:translateY(1px) scale(.99)}
+.cta-btn i{font-style:normal;color:var(--gold);font-size:18px;line-height:1}
+
+@media (prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+}
+@media (max-width:640px){
+.what{grid-template-columns:minmax(0,1fr);gap:20px}
+.gh-tile{width:96px;height:96px;border-radius:20px}
+.gh-tile img{width:52px;height:52px}
+.path{grid-template-columns:minmax(0,1fr);gap:20px}
+.path:before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,var(--gold-deep),rgba(var(--gold-rgb),.35))}
+.path li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}
+.path li .num{grid-row:span 2}
+.path h3{margin-top:10px}
+.cta{padding:28px 20px}
+.cta-btn{display:flex;justify-content:space-between;width:100%;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<main class="page">
+
+<header class="hero rv">
+<div class="eyebrow"><span class="ru">AI-Оператор · агенты</span><span class="uk">AI-Оператор · агенти</span></div>
+<h1><span class="ru">Как получить доступ к агентам</span><span class="uk">Як отримати доступ до агентів</span></h1>
+<p class="lead"><span class="ru">Агенты программы лежат на GitHub. Доступ мы открываем приглашением на твою почту, и для этого <b>нужен твой аккаунт на GitHub</b>: личная страница с именем и паролем.</span><span class="uk">Агенти програми лежать на GitHub. Доступ ми відкриваємо запрошенням на твою пошту, і для цього <b>потрібен твій акаунт на GitHub</b>: особиста сторінка з ім'ям і паролем.</span></p>
+</header>
+
+<section class="block what rv">
+<div class="gh-tile"><img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub" width="84" height="84"></div>
+<div>
+<h2><span class="ru">Что такое GitHub</span><span class="uk">Що таке GitHub</span></h2>
+<p class="ru"><b>GitHub – бесплатный сайт, на котором хранят программы и их файлы.</b> Каждый агент программы – это набор файлов, и они лежат на GitHub.</p>
+<p class="uk"><b>GitHub – безкоштовний сайт, на якому зберігають програми та їхні файли.</b> Кожен агент програми – це набір файлів, і вони лежать на GitHub.</p>
+</div>
+</section>
+
+<section class="block rv">
+<h2><span class="ru">Зачем нужен аккаунт на GitHub</span><span class="uk">Навіщо потрібен акаунт на GitHub</span></h2>
+<ul class="why">
+<li><span class="ru">Агенты лежат в закрытой папке. Ее видят только участники программы.</span><span class="uk">Агенти лежать у закритій папці. Її бачать лише учасники програми.</span></li>
+<li><span class="ru">Открыть папку можно только по приглашению, так как агенты не находятся в открытом доступе. Приглашение можно отправить только если у тебя есть аккаунт на GitHub.</span><span class="uk">Відкрити папку можна лише за запрошенням, бо агенти не у відкритому доступі. Запрошення можна надіслати, лише якщо в тебе є акаунт на GitHub.</span></li>
+<li><span class="ru">При установке Claude входит в твой аккаунт на GitHub и сам скачивает агента.</span><span class="uk">Під час встановлення Claude входить у твій акаунт на GitHub і сам завантажує агента.</span></li>
+</ul>
+</section>
+
+<section class="block rv">
+<h2><span class="ru">Как получить доступ</span><span class="uk">Як отримати доступ</span></h2>
+<ol class="path">
+<li><span class="num">1</span><h3><span class="ru">Ты регистрируешь аккаунт</span><span class="uk">Ти реєструєш акаунт</span></h3><p><span class="ru">10 минут, бесплатно. Почту указывай ту же, что в кабинете программы.</span><span class="uk">10 хвилин, безкоштовно. Пошту вказуй ту саму, що в кабінеті програми.</span></p></li>
+<li><span class="num">2</span><h3><span class="ru">Мы присылаем приглашение</span><span class="uk">Ми надсилаємо запрошення</span></h3><p><span class="ru">Письмо от GitHub придет на почту из кабинета. В теме – <code>proagentsai</code> и слово <code>invited</code>.</span><span class="uk">Лист від GitHub прийде на пошту з кабінету. У темі – <code>proagentsai</code> і слово <code>invited</code>.</span></p></li>
+<li><span class="num">3</span><h3><span class="ru">Ты принимаешь приглашение</span><span class="uk">Ти приймаєш запрошення</span></h3><p><span class="ru">Нажми в письме зеленую кнопку «Join @proagentsai». Приглашение действует 7 дней.</span><span class="uk">Натисни в листі зелену кнопку «Join @proagentsai». Запрошення діє 7 днів.</span></p></li>
+<li><span class="num">4</span><h3><span class="ru">Ты ставишь агента</span><span class="uk">Ти ставиш агента</span></h3><p><span class="ru">В уроке с агентом есть гайд по установке: Claude сам скачает агента и поставит его.</span><span class="uk">В уроці з агентом є гайд зі встановлення: Claude сам завантажить агента й поставить його.</span></p></li>
+</ol>
+
+</section>
+
+<section class="cta rv">
+<h2><span class="ru">Зарегистрируй аккаунт на GitHub заранее</span><span class="uk">Зареєструй акаунт на GitHub заздалегідь</span></h2>
+<p><span class="ru">В инструкции все по шагам и со скриншотами: аккаунт, код из письма, вход, приглашение.</span><span class="uk">В інструкції все покроково і зі скриншотами: акаунт, код із листа, вхід, запрошення.</span></p>
+<a class="cta-btn" id="cta" href="https://aioperator-edu.github.io/ai-operator/modul4/agent-lend-maker/agent1-github.html#1" target="_blank" rel="noopener"><span class="ru">НАЖМИ ТУТ, ЧТОБЫ ОТКРЫТЬ ИНСТРУКЦИЮ</span><span class="uk">НАТИСНИ ТУТ, ЩОБ ВІДКРИТИ ІНСТРУКЦІЮ</span><i>→</i></a>
+</section>
+
+</main>
+
+<script>
+(function(){
+var BASE='https://aioperator-edu.github.io/ai-operator/modul4/agent-lend-maker/agent1-github.html';
+var cta=document.getElementById('cta');
+function setLang(l){
+document.documentElement.lang=l;
+cta.href=BASE+(l==='uk'?'?lang=uk':'')+'#1';
+document.title=l==='uk'?'Доступ до агентів · AI-Оператор':'Доступ к агентам · AI-Оператор';
+}
+var q=new URLSearchParams(location.search).get('lang');
+setLang(q==='uk'?'uk':'ru');
+
+/* неразрывные пробелы: короткие слова и числа не висят в конце строки */
+var re=/(?<=^|[\s\u00a0(«])([A-Za-zА-Яа-яІіЇїЄєҐґ']{1,3})\s+/g;
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);var n;
+while((n=w.nextNode())){if(n.parentNode.closest('script,style,code'))continue;var t=n.nodeValue;
+var t2=t.replace(re,function(m,b){return b+'\u00a0';}).replace(/(\d)\s+(?=[A-Za-zА-Яа-яІіЇїЄєҐґ$])/g,'$1\u00a0').replace(/\s+–/g,'\u00a0–');
+if(t2!==t)n.nodeValue=t2;}
+
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});}
+else els.forEach(function(e){e.classList.add('in');});
+})();
+
+/* Сообщает кабинету высоту содержимого, чтобы окно было без пустого места и обрезки */
+(function(){
+if(window.parent===window)return;
+var box=document.querySelector('.page'),last=0;
+function send(){var h=Math.ceil(box.getBoundingClientRect().height)+2;if(h&&h!==last){last=h;window.parent.postMessage({kovchegHeight:h},'*');}}
+send();addEventListener('load',send);addEventListener('resize',send);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(send);
+if(window.ResizeObserver)new ResizeObserver(send).observe(box);
+})();
+</script>
+</body>
+</html>
