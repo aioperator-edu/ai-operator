@@ -176,6 +176,7 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
 .tools li{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid var(--line);font:600 14px/1 var(--display);letter-spacing:-.01em}
 .tools img{width:22px;height:22px;border-radius:6px;object-fit:cover}
 @media (max-width:560px){.tools{gap:8px;margin-top:12px;padding-top:12px}.tools li{font-size:13px;padding:5px 10px 5px 5px}.tools img{width:20px;height:20px}}
+.cards{grid-template-areas:"a" "l"}
 </style>
 </head>
 <body>
@@ -200,9 +201,8 @@ h2{font:700 19px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:6px}
   <h1><span class="uk">Що буде</span><span class="ru">Что будет</span></h1>
 
   <div class="cards">
-    <section class="glass">
-      <div class="lc-t"><h2><span class="uk">Приклад – косметологиня в Стокгольмі, яка лікує суху шкіру</span><span class="ru">Пример – косметолог в Стокгольме, которая лечит сухую кожу</span></h2>
-      <p><span class="uk">Її сайт веде на безкоштовну діагностику. На воркшопі для неї зробили контент-план із 15 публікацій, сценарії за популярними роликами ніші й відео, де аватар косметологині шведською розповідає про метод.</span><span class="ru">Ее сайт ведет на бесплатную диагностику. На воркшопе для нее сделали контент-план из 15 публикаций, сценарии по популярным роликам ниши и видео, где аватар косметолога на шведском рассказывает о методе.</span></p></div>
+    <section class="glass levels">
+      <ol class="do"><li><b><span class="uk">Куди веде ролик</span><span class="ru">Куда ведет ролик</span></b><p><span class="uk">Вибереш, куди ролик веде людину: на безкоштовну діагностику, консультацію або недорогий міні-курс. Розкажеш про це Claude до того, як писати контент.</span><span class="ru">Выберешь, куда ролик ведет человека: на бесплатную диагностику, консультацию или недорогой мини-курс. Расскажешь об этом Claude до того, как писать контент.</span></p></li><li><b><span class="uk">Контент-план за сходинками</span><span class="ru">Контент-план по ступеням</span></b><p><span class="uk">Скіл Драбина Ханта розкладе аудиторію від «не знаю про проблему» до «готова записатися», а Content Pipeline складе план із 15 публікацій із кодовими словами: ролики, каруселі й пости.</span><span class="ru">Скилл Лестница Ханта разложит аудиторию от «не знаю о проблеме» до «готова записаться», а Content Pipeline составит план из 15 публикаций с кодовыми словами: ролики, карусели и посты.</span></p></li><li><b><span class="uk">Сценарії за популярними роликами ніші</span><span class="ru">Сценарии по популярным роликам ниши</span></b><p><span class="uk">Claude знайде в Instagram ролики, під якими багато коментарів і збережень, розбере їхні прийоми й напише тобі сценарії за тим самим зразком.</span><span class="ru">Claude найдет в Instagram ролики, под которыми много комментариев и сохранений, разберет их приемы и напишет тебе сценарии по тому же образцу.</span></p></li><li><b><span class="uk">Відео з аватаром для сайту</span><span class="ru">Видео с аватаром для сайта</span></b><p><span class="uk">Claude напише сценарій із голосових експерта, HeyGen зробить відео з аватаром потрібною мовою, а агент-монтажер додасть субтитри й схеми.</span><span class="ru">Claude напишет сценарий из голосовых эксперта, HeyGen сделает видео с аватаром на нужном языке, а агент-монтажер добавит субтитры и схемы.</span></p></li></ol>
     </section>
     <section class="say">
       <span class="who"><span class="uk">Результат</span><span class="ru">Результат</span></span>
