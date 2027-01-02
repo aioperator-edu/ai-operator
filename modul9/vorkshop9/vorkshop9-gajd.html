@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гайд – AI-SEO/GEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--cream:#f4efe7;--card:rgba(255,255,255,.72);--card-solid:#fbfaf7;--line:rgba(21,16,12,.09);--line-2:rgba(21,16,12,.16);--ink:#15100c;--ink-2:#0b0c0e;--text:#15100c;--text-mid:rgba(21,16,12,.68);--text-dim:rgba(21,16,12,.46);--gold:#fdd506;--gold-deep:#e6be00;--gold-rgb:253,213,6;--cool:#c2ccd2;--cool-rgb:194,204,210;--shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px rgba(21,16,12,.06);--sidebar-w:280px;--display:"Inter Tight","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(760px 520px at 82% -6%,rgba(var(--gold-rgb),.16),transparent 70%),radial-gradient(820px 620px at 100% 100%,rgba(var(--cool-rgb),.55),transparent 70%),radial-gradient(640px 520px at 18% 70%,rgba(255,255,255,.7),transparent 70%)}
+html[lang="uk"] .ru,html[lang="ru"] .uk{display:none!important}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}
+.hl{padding:0 .16em;border-radius:6px;background:var(--gold);color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.layout{position:relative;z-index:1;min-height:100vh}
+.main{margin-left:var(--sidebar-w);padding:48px 56px 64px}
+.wrap{max-width:860px;margin:0 auto}
+
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);z-index:200;background:rgba(246,247,249,.78);border-right:1px solid var(--line);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);display:flex;flex-direction:column;padding:20px 12px;overflow-y:auto}
+.sidebar-brand{padding:0 8px 20px;border-bottom:1px solid var(--line)}
+.topnav{display:inline-flex;align-items:center;padding:3px;border-radius:12px;background:var(--ink-2);box-shadow:0 8px 20px rgba(21,16,12,.18);font-size:12px;font-weight:700;white-space:nowrap;color:var(--cream)}
+.topnav-on{padding:6px 11px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.topnav-beam{width:2px;height:18px;margin:0 8px;border-radius:2px;background:var(--gold)}
+.topnav-off{padding:6px 11px 6px 0;color:rgba(244,239,231,.5)}
+.sidebar-sub{margin-top:16px;font-size:12.5px;color:var(--text-mid)}
+.sidebar-progress{margin-top:12px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.sidebar-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cool),var(--gold-deep));transition:width .3s ease}
+.sidebar-nav{padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-group{margin:14px 12px 4px;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px;border-radius:12px;font-size:13.5px;font-weight:500;line-height:1.3;color:var(--text-mid);background:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.nav-item:hover{background:rgba(255,255,255,.7);color:var(--text)}
+.nav-item.active{background:var(--ink-2);color:var(--cream);box-shadow:0 8px 20px rgba(21,16,12,.16)}
+.nav-num{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font:500 10px var(--mono);color:var(--text-dim);background:rgba(255,255,255,.8);border:1px solid var(--line-2)}
+.nav-item.seen .nav-num{color:var(--ink);border-color:var(--gold-deep)}
+.nav-item.active .nav-num{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.sidebar-foot{margin-top:auto;padding:20px 8px 0;font:500 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.menu-btn{display:none;position:fixed;top:14px;left:16px;z-index:210;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:var(--ink-2);color:var(--cream);border:0;box-shadow:0 8px 20px rgba(21,16,12,.2);font:600 13px var(--sans);cursor:pointer}
+.menu-btn>span:first-child{display:block;width:14px;height:1.5px;background:currentColor;box-shadow:0 -4px 0 currentColor,0 4px 0 currentColor}
+.menu-btn b{font:500 11px var(--mono);color:var(--gold);letter-spacing:.08em}
+.overlay{display:none;position:fixed;inset:0;background:rgba(21,16,12,.35);z-index:190;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+#lang{position:fixed;top:14px;right:16px;z-index:210;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#lang button{min-width:40px;min-height:30px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--text-mid);font:600 12px/1 var(--sans);cursor:pointer}
+#lang button[aria-pressed="true"]{background:var(--ink-2);color:var(--cream)}
+
+.glass{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.hero{padding:12px 0 32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.eyebrow:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+.hero-title{font:700 clamp(40px,6.6vw,72px)/1.02 var(--display);letter-spacing:-.03em;margin:16px 0 0;color:var(--ink)}
+.hero-sub{display:block;margin-top:12px;font-size:clamp(20px,2.6vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--text-mid)}
+.hero-lead{margin-top:20px;max-width:620px;font-size:16px;color:var(--text-mid)}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.fact{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.fact-k{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.fact-v{margin-top:8px;font-size:14px;font-weight:600;line-height:1.45}
+
+.bar{display:flex;align-items:center;gap:12px;padding:8px;border-radius:999px;margin-bottom:20px}
+.arrow{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--ink-2);color:var(--cream);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.arrow:hover{transform:translateY(-1px)}
+.arrow:disabled{opacity:.2;cursor:default;transform:none}
+.track{flex:1;display:flex;gap:4px;min-width:0}
+.track button{flex:1;height:22px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.track button:before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);border-radius:3px;background:var(--line-2);transition:background .3s}
+.track button.seen:before{background:rgba(21,16,12,.45)}
+.track button.on:before{background:var(--gold);height:6px;box-shadow:0 0 0 1px var(--gold-deep)}
+.count{flex:none;font:500 12px var(--mono);letter-spacing:.08em;color:var(--text-mid);padding-right:10px}
+.count b{color:var(--ink);font-weight:600}
+
+.step{padding:32px;display:grid;gap:20px;animation:in .45s cubic-bezier(.22,.61,.36,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.step h2{font:700 clamp(28px,3.8vw,40px)/1.08 var(--display);letter-spacing:-.03em;margin-top:-8px;color:var(--ink)}
+.step h4{margin-top:4px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.card h3{font:700 17px/1.3 var(--display);letter-spacing:-.02em}
+.card p{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.ic{width:44px;height:44px;padding:11px;margin-bottom:4px;border-radius:12px;background:var(--ink-2);fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tip,.why{padding:16px 18px;border-radius:16px;font-size:14.5px;line-height:1.65;color:var(--text-mid)}
+.tip b,.res b{display:block;margin-bottom:6px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.tip{background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9)}
+.why{background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);color:var(--ink);font-weight:500}
+
+.do{list-style:none;display:grid;gap:10px;counter-reset:d}
+.do li{counter-increment:d;position:relative;padding:16px 18px 16px 62px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);font-weight:600;font-size:15px;line-height:1.5}
+.do li:before{content:counter(d,decimal-leading-zero);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 10.5px var(--mono);background:var(--gold);color:var(--ink)}
+.do li small{display:block;margin-top:4px;font-weight:400;font-size:14px;line-height:1.6;color:var(--text-mid)}
+
+.logic{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.logic article{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.logic .hot{background:var(--ink-2);border-color:var(--ink-2);color:var(--cream)}
+.logic .k{display:block;margin-bottom:10px;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.logic .hot .k{color:var(--gold)}
+.logic h3{margin-bottom:12px;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.logic ul{list-style:none;display:grid;gap:6px;font-size:14px}
+.arr{align-self:center;font-size:22px}
+
+.level{display:grid;gap:12px}
+.level+.level{margin-top:12px;padding-top:24px;border-top:1px solid var(--line)}
+.path{display:flex;gap:16px;align-items:flex-start}
+.big{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 22px var(--display);color:var(--cream);background:var(--ink-2)}
+.path strong{display:block;font:700 18px/1.3 var(--display);letter-spacing:-.02em}
+.path p{margin-top:2px;font-size:14px;color:var(--text-mid)}
+.faq{display:grid;gap:8px}
+.faq details{border-radius:16px;background:var(--card-solid);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.faq details[open]{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 10px 30px rgba(var(--gold-rgb),.12)}
+.faq summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:12px;font:700 15px/1.35 var(--display);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{flex:1}
+.faq summary i{flex:none;min-width:30px;font:600 10.5px var(--mono);font-style:normal;color:var(--text-dim)}
+.faq summary:after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);font:400 17px/1 var(--sans);transition:transform .2s,background .2s}
+.faq details[open] summary:after{transform:rotate(45deg);background:var(--gold);border-color:var(--gold)}
+.faq details p{padding:0 16px 12px;font-size:14px;line-height:1.55;color:var(--text-mid)}
+.faq .res{color:var(--ink);font-weight:500}
+
+.setbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:12px;padding:3px;border-radius:999px;background:var(--card-solid);border:1px solid var(--line)}
+.seg{min-height:36px;border:0;border-radius:999px;background:none;font-weight:600;font-size:13px;color:var(--text-mid);cursor:pointer;transition:background .2s,color .2s}
+.seg.on{background:var(--ink-2);color:var(--cream)}
+.stats{list-style:none}
+.stats li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text-mid)}
+.stats b{flex:none;font:700 20px var(--display);letter-spacing:-.02em;color:var(--ink)}
+.right{padding:20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.right h3{margin-bottom:12px;font:700 17px/1.3 var(--display);letter-spacing:-.02em}
+.right>p{margin-top:14px;font-size:13px;line-height:1.5;color:var(--text-mid)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 11px;border-radius:999px;background:var(--gold);font-size:13px;font-weight:600;transition:background .2s,color .2s}
+[data-active="bronze"] .l2,[data-active="bronze"] .l3,[data-active="silver"] .l3{background:rgba(21,16,12,.06);color:var(--text-dim)}
+
+.pack{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:stretch}
+.list{display:grid;gap:10px}
+.chk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.box{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--line-2);background:#fff;transition:background .15s,border-color .15s}
+.box:after{content:"";width:11px;height:6px;margin-top:-2px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) scale(0);transition:transform .15s}
+.chk input:checked+.box{background:var(--gold);border-color:var(--gold)}
+.chk input:checked+.box:after{transform:rotate(-45deg) scale(1)}
+.chk:has(input:checked){border-color:rgba(var(--gold-rgb),.7);background:rgba(var(--gold-rgb),.08)}
+.txt b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.txt small{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--text-mid)}
+.meter{display:flex;flex-direction:column;justify-content:center;padding:20px;border-radius:18px;background:var(--ink-2);color:var(--cream);box-shadow:0 14px 34px rgba(21,16,12,.18)}
+.meter b{font:700 40px/1 var(--display);letter-spacing:-.03em}
+.meter p{margin:8px 0 16px;font-size:13px;color:rgba(244,239,231,.6)}
+.meter .bar{display:block;height:6px;padding:0;margin:0;border-radius:3px;background:rgba(244,239,231,.14);overflow:hidden}
+.meter .bar i{display:block;width:0;height:100%;background:var(--gold);transition:width .3s}
+
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.nav>:only-child{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px;border:0;background:var(--ink-2);color:var(--cream);font:700 14px var(--sans);text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s;margin-top:16px;box-shadow:0 10px 24px rgba(21,16,12,.16)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(21,16,12,.22)}
+.btn i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:15px}
+.btn-ghost{background:rgba(255,255,255,.6);color:var(--ink);border:1px solid var(--line-2);padding:12px 20px;box-shadow:none}
+.btn-ghost:hover{background:#fff;box-shadow:none}
+.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-dim)}
+
+@media (max-width:1100px){.main{padding:40px 32px 56px}}
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s ease;box-shadow:22px 0 56px rgba(21,16,12,.18);background:rgba(246,247,249,.97)}
+  .sidebar.open{transform:none}
+  .overlay.open{display:block}
+  .menu-btn{display:inline-flex}
+  .main{margin-left:0;padding:72px 16px 48px}
+}
+@media (max-width:680px){
+  .hero-facts,.grid3,.setbox,.logic,.pack{grid-template-columns:minmax(0,1fr)}
+  .arr{transform:rotate(90deg);justify-self:center}
+}
+@media (max-width:560px){
+  .step{padding:22px 18px}
+  .bar{gap:8px}
+  .arrow{width:34px;height:34px}
+  .nav{flex-direction:column-reverse;align-items:stretch}
+  .nav .btn{justify-content:space-between}
+  .btn-ghost{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+#lang button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero-title br{display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.35}
+.section-header{margin-top:-8px}
+.step h2{margin:0}
+.sub{margin-top:8px;font-size:16px;line-height:1.5;color:var(--text-mid)}
+.step>p:not(.eyebrow){font-size:15px;line-height:1.65;color:var(--text-mid)}
+.step>p strong{color:var(--ink);font-weight:600}
+.step h3{margin-top:12px;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.callout{padding:16px 18px;border-radius:16px;font-size:14.5px;line-height:1.6;background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9)}
+.callout.green,.callout.orange{background:rgba(var(--gold-rgb),.16);border-color:rgba(var(--gold-rgb),.55)}
+.callout.yellow{background:rgba(240,67,46,.07);border-color:rgba(240,67,46,.28)}
+.callout-body strong{display:block;margin-bottom:6px;font:700 15.5px/1.3 var(--display);letter-spacing:-.01em}
+.callout-body em{font-style:normal;font-weight:600}
+.card-grid,.platform-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card-grid-3{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-title{font:700 16px/1.3 var(--display);letter-spacing:-.01em}
+.card-body{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.card .lnk{justify-self:start}
+.checklist{list-style:none;display:grid;gap:8px;font-size:14px;line-height:1.45;color:var(--text-mid)}
+.checklist li{position:relative;padding-left:16px}
+.checklist li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--gold-deep)}
+.card ol{padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:var(--text-mid)}
+.lnk{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 16px;border-radius:999px;background:var(--ink-2);color:var(--cream);font:600 13.5px/1.3 var(--sans);text-decoration:none;transition:transform .2s}
+.lnk:hover{transform:translateY(-1px)}
+.tl{color:var(--ink);font-weight:600;text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.metaphor-card{display:grid;gap:12px;padding:18px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.metaphor-title{font:700 16px/1.3 var(--display);letter-spacing:-.01em;text-align:center}
+.metaphor-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.metaphor-item{padding:10px 6px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 14px/1.25 var(--display);text-align:center;overflow-wrap:anywhere}
+.metaphor-item small{display:block;margin-top:3px;font:500 11.5px var(--sans);color:var(--text-mid)}
+.metaphor-vs-label{font:500 10.5px var(--mono);color:var(--text-dim)}
+.table-wrap{border-radius:16px;background:var(--card-solid);border:1px solid var(--line);overflow:hidden}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;color:var(--text-mid)}
+.tbl th{padding:12px 16px;text-align:left;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 16px;vertical-align:middle;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font:700 14.5px/1.3 var(--display);color:var(--ink)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font-size:12px;font-weight:600;line-height:1.4;color:var(--ink)}
+.tag-green{background:rgba(var(--gold-rgb),.45)}
+.prompt-block{padding:16px 18px;border-radius:14px;background:var(--ink-2);color:rgba(244,239,231,.86);font:500 13px/1.7 var(--mono);overflow-wrap:anywhere}
+.prompt-block .pc{color:rgba(244,239,231,.5)}
+.prompt-block .pl{color:var(--gold)}
+.kbd{padding:2px 7px;border-radius:7px;background:#fff;border:1px solid var(--line-2);font:500 12.5px var(--mono);color:var(--ink);white-space:nowrap}
+.sts{display:grid;gap:10px;counter-reset:s}
+.st{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.st-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:600 12px var(--mono)}
+.st-n:before{content:counter(s)}
+.st-b{min-width:0;padding-top:3px}
+.st-t{font-size:15px;font-weight:600;line-height:1.45}
+.st-d{margin-top:3px;font-size:14px;line-height:1.55;color:var(--text-mid)}
+.skill-card{display:grid;gap:10px;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.skill-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.skill-name{font:700 17px/1.3 var(--display);letter-spacing:-.01em}
+.skill-role{margin-top:2px;font-size:13px;color:var(--text-mid)}
+.badge{flex:none;padding:3px 10px;border-radius:999px;background:var(--ink-2);color:var(--cream);font:500 11px var(--mono)}
+.skill-desc{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.skill-footer,.platform-tags{display:flex;flex-wrap:wrap;gap:6px}
+.assignment{display:grid;gap:16px}
+.assignment-header h3{margin:0 0 4px}
+.assignment-header p{font-size:15px;color:var(--text-mid)}
+.assignment-body{display:grid;gap:12px}
+.level-card{display:grid;gap:6px;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.level-card:nth-child(2){background:rgba(var(--gold-rgb),.14);border-color:rgba(var(--gold-rgb),.6)}
+.level-card:nth-child(3){background:var(--ink-2);border-color:var(--ink-2);color:var(--cream)}
+.level-time{justify-self:start;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font:500 11px var(--mono)}
+.level-card:nth-child(3) .level-time{background:rgba(244,239,231,.14)}
+.level-title{font:700 17px/1.3 var(--display);letter-spacing:-.01em}
+.level-items{font-size:14px;line-height:1.65;color:var(--text-mid)}
+.level-card:nth-child(3) .level-items{color:rgba(244,239,231,.82)}
+.platform-card{display:grid;gap:8px;align-content:start;padding:18px 20px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line)}
+.platform-name{font:700 16px/1.3 var(--display);letter-spacing:-.01em}
+.platform-desc{font-size:14px;line-height:1.55;color:var(--text-mid)}
+.platform-link{display:inline-flex;margin-top:4px;color:var(--ink);font-size:14px;font-weight:600;text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.term{white-space:nowrap}
+.ti{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;padding:0;vertical-align:.08em;border:1px solid rgba(21,16,12,.28);border-radius:50%;background:transparent;color:rgba(21,16,12,.6);font:600 10px/1 Georgia,"Times New Roman",serif;font-style:italic;letter-spacing:0;text-transform:none;cursor:help;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.ti:hover,.ti.on{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:scale(1.15)}
+.ti:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tag-accent .ti{border-color:rgba(21,16,12,.45);color:var(--ink)}
+.baf-card.next .ti,.moto-block .ti{border-color:rgba(244,239,231,.45);color:rgba(244,239,231,.85)}
+#tt{--ax:50%;position:fixed;left:0;top:0;z-index:300;width:min(320px,calc(100vw - 24px));padding:16px 18px 17px;border-radius:16px;background:var(--ink-2);color:var(--cream);box-shadow:0 2px 6px rgba(11,12,14,.2),0 20px 48px rgba(11,12,14,.34);font:400 14px/1.5 var(--sans);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px) scale(.96);transform-origin:var(--ax) 100%;transition:opacity .22s cubic-bezier(.22,.61,.36,1),transform .22s cubic-bezier(.22,.61,.36,1),visibility .22s}
+#tt:after{content:"";position:absolute;left:var(--ax);bottom:-5px;width:12px;height:12px;margin-left:-6px;background:var(--ink-2);border-radius:2px;transform:rotate(45deg)}
+#tt.up{transform:translateY(-8px) scale(.96);transform-origin:var(--ax) 0}
+#tt.up:after{bottom:auto;top:-5px}
+#tt.open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#tt b{display:block;margin-bottom:6px;color:var(--gold);font:700 15.5px/1.25 var(--display);letter-spacing:-.01em}
+#tt p{position:relative;z-index:1;color:rgba(244,239,231,.86)}
+@media (prefers-reduced-motion:reduce){.ti,#tt{transition:none}}
+.level-card:nth-child(3) .ti{border-color:rgba(244,239,231,.45);color:rgba(244,239,231,.85)}
+@media (max-width:760px){.card-grid,.card-grid-3,.platform-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:4px 0;border:0;text-align:right}
+  .tbl td:before{content:attr(data-k);flex:none;max-width:45%;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--text-dim)}
+  #lang{top:12px}
+}
+
+:root{--bg2:var(--card-solid);--bg3:rgba(21,16,12,.05);--border:var(--line);--border-bright:var(--line-2);--heading:var(--ink);
+--accent:var(--ink);--accent-rgb:21,16,12;--accent-dim:rgba(253,213,6,.2);--accent-border:rgba(230,190,0,.6);--on-accent:#f4efe7;
+--green:#7a5c00;--green-rgb:253,213,6;--green-dim:rgba(253,213,6,.2);--green-border:rgba(230,190,0,.55);
+--red:#c8321d;--red-rgb:240,67,46;--red-dim:rgba(240,67,46,.07);--red-border:rgba(240,67,46,.3);--orange:#c8321d;
+--blue:#4b5a65;--blue-dim:rgba(194,204,210,.35);--blue-border:rgba(194,204,210,.95);
+--purple:#5d5866;--purple-dim:rgba(194,204,210,.3);--purple-border:rgba(194,204,210,.9);--teal:var(--ink);
+--gray-dim:rgba(21,16,12,.05);--gray-border:rgba(21,16,12,.16)}
+.step>.ru,.step>.uk{min-width:0}
+.step a{color:var(--ink);text-decoration-color:var(--gold-deep);text-decoration-thickness:2px;text-underline-offset:3px}
+.step img{max-width:100%;height:auto}
+.step pre,.step code{font-family:var(--mono)}
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim)}
+.section-eyebrow:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.25)}
+.section-title{font:700 clamp(28px,3.8vw,40px)/1.08 var(--display);letter-spacing:-.03em;color:var(--ink);margin:0 0 20px}
+.section-title br{display:none}
+.section-title em{font-style:normal;margin-left:.25em;padding:0 .14em;border-radius:6px;background:var(--gold);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.section-desc{max-width:640px;margin:0 0 28px;font-size:16px;line-height:1.55;color:var(--text-mid)}
+.h2{position:relative;margin:36px 0 16px;padding-left:14px;font:700 21px/1.25 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:3px;border-radius:3px;background:var(--gold)}
+.h3{margin:28px 0 12px;font:700 17px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.p-body{margin-bottom:14px;font-size:15px;line-height:1.65;color:var(--text-mid)}
+.p-body strong,.step-text strong,.card-body strong,.note strong,.output-box-text strong{color:var(--ink);font-weight:600}
+.card{padding:20px;margin-bottom:16px;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);display:block;transition:border-color .2s}
+.card:hover{border-color:var(--line-2)}
+.card[onclick]{cursor:pointer}
+.card-title{margin-bottom:8px;font:700 16px/1.3 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.card-body{font-size:14px;line-height:1.6;color:var(--text-mid)}
+.card-body p{margin-bottom:8px}
+.note{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(var(--cool-rgb),.35);border:1px solid rgba(var(--cool-rgb),.9);font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.note-icon{flex:none;font-size:17px;line-height:1.4}
+.note-warning{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(240,67,46,.07);border:1px solid rgba(240,67,46,.28);font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.note-warning-icon{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(240,67,46,.28);font-size:16px}
+.note-warning strong{display:block;margin-bottom:4px;font:700 15.5px/1.3 var(--display);color:var(--ink)}
+.formula-big{margin:24px 0;padding:28px 24px;border-radius:18px;background:var(--ink-2);color:var(--cream);text-align:center;box-shadow:0 14px 34px rgba(21,16,12,.18)}
+.formula-big-label{margin-bottom:14px;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.formula-big-main{margin-bottom:12px;font:700 clamp(17px,2.4vw,22px)/1.35 var(--display);letter-spacing:-.01em;color:var(--cream)}
+.formula-big-main span{margin:0 6px;color:var(--gold)}
+.formula-big-sub{font-size:14px;line-height:1.6;color:rgba(244,239,231,.7)}
+.formula{margin:14px 0;padding:16px 18px;border-radius:14px;background:var(--ink-2);color:rgba(244,239,231,.86);font:500 13px/1.7 var(--mono);white-space:pre-wrap}
+.steps-list{display:grid;gap:10px}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-dot{flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font:600 11px var(--mono)}
+.step-text{padding-top:2px;font-size:14.5px;line-height:1.6;color:var(--text-mid)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);border:0;font:600 12px/1.4 var(--sans);color:var(--ink)}
+.tag-accent,.tag-green{background:rgba(var(--gold-rgb),.45)}
+.tag-blue,.tag-purple{background:rgba(var(--cool-rgb),.6)}
+.result-box{padding:16px 18px;border-radius:16px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);font-size:14.5px;line-height:1.6;color:var(--ink)}
+.result-label{margin-bottom:6px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.compare-grid,.vs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.pullquote{display:flex;gap:16px;align-items:flex-start;margin:16px 0;padding:20px 22px;border-radius:18px;background:var(--ink-2);color:var(--cream)}
+.pullquote-mark{flex:none;font:800 48px/.8 var(--display);color:var(--gold)}
+.pullquote-body{flex:1;display:grid;gap:10px}
+.pullquote-text{font-size:16px;font-weight:500;line-height:1.6;color:var(--cream)}
+.pullquote-author{display:flex;align-items:center;gap:8px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pullquote-author:before{content:"";width:18px;height:1px;background:var(--gold)}
+.step-header{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.step-header-num{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ink-2);color:var(--gold);font:700 22px var(--display)}
+.step-header-content{flex:1;min-width:0}
+.step-header-title{margin-bottom:6px;font:700 clamp(24px,3.4vw,34px)/1.1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.step-header-time{display:inline-flex;margin-bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(21,16,12,.07);font:500 11px var(--mono);color:var(--ink)}
+.step-header-desc{margin-bottom:12px;font-size:15px;line-height:1.6;color:var(--text-mid)}
+.step-header-quote{margin-bottom:16px;padding:14px 18px;border-radius:16px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);font-size:15px;font-weight:500;line-height:1.6;color:var(--ink)}
+.step-header-tools{display:flex;flex-wrap:wrap;gap:8px}
+.step-tool-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fff!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;font-size:13px;font-weight:600;text-decoration:none;transition:transform .2s}
+.step-tool-badge:hover{transform:translateY(-1px)}
+.output-box{margin:24px 0;padding:20px 22px;border-radius:18px;background:var(--gold);color:var(--ink)}
+.output-box-label{display:flex;align-items:center;gap:12px;margin-bottom:8px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.output-box-label:after{content:"";flex:1;height:1px;background:rgba(21,16,12,.25)}
+.output-box-text{font-size:15px;line-height:1.6;color:var(--ink)}
+.action-block{margin:20px 0;padding:24px;border-radius:18px;background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55)}
+.prompt-box{margin:12px 0;border-radius:16px;background:var(--card-solid);border:1px solid var(--line);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.prompt-box.open{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 10px 30px rgba(var(--gold-rgb),.12)}
+.prompt-box-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;user-select:none}
+.prompt-box-title,.prompt-box-title strong{font:700 15px/1.35 var(--display)!important;letter-spacing:-.01em;color:var(--ink)!important}
+.prompt-copy-btn{flex:none;padding:7px 14px;border-radius:999px;border:0;background:var(--ink-2);color:var(--cream);font:600 12.5px var(--sans);cursor:pointer;transition:transform .2s}
+.prompt-copy-btn:hover{transform:translateY(-1px)}
+.prompt-copy-btn.copied{background:var(--gold);color:var(--ink)}
+.prompt-box-header [id$="Icon"]{width:26px!important;height:26px!important;border-radius:50%!important;background:none!important;border:1px solid var(--line-2)!important;color:var(--ink)!important;font:400 17px/1 var(--sans)!important}
+.prompt-box.open [id$="Icon"]{background:var(--gold)!important;border-color:var(--gold)!important}
+.prompt-box-body{display:none}
+.prompt-box.open .prompt-box-body{display:block;max-height:560px!important;overflow:auto!important}
+.prompt-box-body pre{margin:0;padding:16px 18px;border-top:1px solid var(--line);background:var(--ink-2);color:rgba(244,239,231,.88);font:500 13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.dr-ex,.faq-a{color:var(--text-mid)!important}
+.rmp{display:grid;grid-template-columns:3fr 4fr 3fr 4fr;gap:14px}
+.rmp-c{min-width:0;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.rmp-c:hover{transform:translateY(-3px)}
+.rmp-bar{height:10px;border-radius:10px;background:rgba(21,16,12,.12);overflow:hidden}
+.rmp-bar i{display:block;height:100%;border-radius:10px;background:var(--gold);transform-origin:left;animation:rmpGrow 1.1s cubic-bezier(.22,.61,.36,1) .2s both}
+@keyframes rmpGrow{from{transform:scaleX(0)}}
+.rmp-n{display:flex;justify-content:space-around;margin:6px 0 16px;font:500 10.5px var(--mono);color:var(--text-dim)}
+.rmp-n .on{padding:0 5px;border-radius:4px;background:var(--gold);color:var(--ink)}
+.rmp-k{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.rmp-c b{display:block;margin:4px 0 6px;font:700 15px/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.rmp-c p{font-size:13px;line-height:1.45;font-weight:500;color:var(--ink)}
+.rmp-dots{display:inline-flex;gap:3px;margin-left:8px;vertical-align:1px}
+.rmp-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.rmp-dot.br{background:#c9a27a}.rmp-dot.sv{background:#aab4bb}.rmp-dot.gd{background:#e6be00}
+.rmp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font:500 10.5px var(--mono);letter-spacing:.04em;color:var(--text-dim)}
+.rmp-leg>span{display:inline-flex;align-items:center;gap:6px}
+.rmp-here{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--ink-2);color:var(--gold);font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:600px){.rmp{grid-template-columns:minmax(0,1fr);gap:20px}}
+.btn i{transition:transform .2s}.btn:hover i{transform:translateX(2px)}
+.step [onmouseover]{transition:background .2s,border-color .2s,transform .2s}
+@media (max-width:760px){
+  .compare-grid,.vs-grid{grid-template-columns:minmax(0,1fr)}
+  .step [style*="grid-template-columns:repeat(3"],.step [style*="grid-template-columns:1fr 1fr"],.step [style*="grid-template-columns: 1fr 1fr"],.step [style*="repeat(2"]{grid-template-columns:minmax(0,1fr)!important}
+  .step [style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
+  .step [style*="margin-right:36px"]{margin-right:16px!important}
+  .step [style*="padding:24px 28px"],.step [style*="padding:28px"]{padding:16px!important}
+  .step [style*="gap:20px;align-items:flex-start"]{gap:12px!important}
+}
+@media (max-width:560px){
+  .step-header{gap:12px}.step-header-num{width:40px;height:40px;font-size:18px}
+  .prompt-box-header{flex-wrap:wrap}
+  .formula-big{padding:22px 16px}
+}
+
+/* компоненты гайда Воркшопа №4 */
+.warn{ display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: rgba(239,68,68,0.04); border: 1px solid rgba(239,68,68,0.2); border-left: 3px solid var(--red); border-radius: 8px; font-size: 13.5px; color: var(--text-mid); line-height: 1.65; }
+.tag-gray{ background: var(--gray-dim); border: 1px solid var(--gray-border); color: var(--text-mid); }
+.vs-card{ background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.vs-card-icon{ font-size: 32px; margin-bottom: 10px; line-height: 1; }
+.vs-card-title{ font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--heading); margin-bottom: 10px; }
+.vs-card-body{ font-size: 13.5px; color: var(--text-mid); line-height: 1.65; }
+.cta-btn{ display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--accent); color: var(--on-accent); border-radius: 10px; font-family: var(--display); font-weight: 800; font-size: 14px; text-decoration: none; letter-spacing: 0.02em; transition: transform 0.15s, box-shadow 0.15s; border: none; cursor: pointer; }
+.cta-btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 24px rgba(245,158,11,0.25); }
+.prompt-header{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+.prompt-title{ font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--heading); flex: 1; }
+.prompt-label{ font-size: 11px; color: var(--blue); padding: 4px 10px; background: rgba(59,130,246,0.1); border: 1px solid var(--blue-border); border-radius: 20px; white-space: nowrap; }
+.prompt-code-wrapper{ position: relative; }
+.prompt-code{ font-family: var(--mono); font-size: 13px; line-height: 1.7; color: var(--text); white-space: pre-wrap; word-break: break-word; margin-bottom: 14px; }
+.prompt-footer{ font-size: 12.5px; color: var(--text-dim); line-height: 1.6; padding-top: 14px; border-top: 1px solid var(--border); }
+.copy-btn{ position: absolute; top: 0; right: 0; padding: 6px 12px; background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 6px; color: var(--accent); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.copy-btn:hover{ background: var(--accent); color: var(--on-accent); }
+@media (max-width:900px){}
+.prompt-block{margin:20px 0;padding:20px}.prompt-block .prompt-code{color:rgba(244,239,231,.9)}.prompt-block .prompt-title{color:var(--cream)}.prompt-block .prompt-label{color:var(--gold);background:transparent;border-color:rgba(253,213,6,.45)}.prompt-block .prompt-footer{color:rgba(244,239,231,.6);border-color:rgba(244,239,231,.14)}.prompt-block .copy-btn{background:var(--gold);color:var(--ink);border-color:var(--gold)}.prompt-block .note{background:rgba(244,239,231,.07);border-color:rgba(244,239,231,.14);color:rgba(244,239,231,.82)}.prompt-block .note strong{color:var(--cream)}.prompt-block a{color:var(--gold)}a.cta-btn,.step a.cta-btn{background:var(--gold);color:var(--ink)!important;text-decoration:none}a.cta-btn:hover{box-shadow:0 8px 24px rgba(253,213,6,.35)}@media (max-width:640px){.bwa{flex-direction:column}.bwa>div{border-right:0!important;border-bottom:1px solid var(--border)}.await{grid-template-columns:minmax(0,1fr)!important}}
+
+@media (max-width:700px){.vs-grid{grid-template-columns:1fr!important}}
+
+/* Пошаговые пояснения и запросы для копирования. */
+.guide-block{margin:20px 0}
+.why>strong{display:block;margin-bottom:8px;font:700 17px/1.3 var(--display)}
+.why>p{margin:0}
+.guide-list{padding-left:22px;margin:12px 0 20px;color:var(--text-mid)}
+.guide-list li+li{margin-top:10px}
+.guide-list li,.do li,.p-body,.card-body,.result-box{overflow-wrap:anywhere}
+.guide-prompt{margin:20px 0;border:1px solid var(--line-2);border-radius:16px;background:var(--card-solid);overflow:hidden}
+.guide-prompt>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;list-style:none;cursor:pointer;font:700 16px/1.4 var(--display)}
+.guide-prompt>summary::-webkit-details-marker{display:none}
+.guide-prompt>summary:after{content:'+';flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--ink)}
+.guide-prompt[open]>summary:after{content:'−'}
+.guide-prompt .prompt-block{margin:0;border-radius:0}
+.guide-prompt .prompt-header{flex-wrap:wrap;align-items:flex-start}
+.guide-prompt .prompt-label{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.5;border-radius:12px}
+.guide-prompt .copy-btn{position:static;flex:none;cursor:pointer;min-height:40px;padding:8px 14px;border:0;border-radius:10px;font-weight:600}
+.guide-prompt .prompt-code{overflow-wrap:anywhere}
+.guide-prompt .prompt-footer{margin:16px 0 0;padding-top:14px;font:400 13px/1.6 var(--sans)}
+.guide-prompt .copy-status{font:400 13px/1.5 var(--sans);color:var(--gold)}
+@media(max-width:560px){.hero-title{font-size:38px}.hero-sub{font-size:22px}.guide-prompt .prompt-block{padding:16px}}
+@media(max-width:900px){.sidebar-brand{padding-top:44px}.sidebar-brand .topnav{display:none}}
+
+.why-box{margin:20px 0 24px;border-radius:16px;background:rgba(var(--gold-rgb),.1);border:1px solid rgba(var(--gold-rgb),.55)}
+.why-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 20px}
+.why-row+.why-row{border-top:1px solid rgba(var(--gold-rgb),.45)}
+.why-k{padding-top:3px;font:600 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.why-v{font-size:14.5px;line-height:1.6;color:var(--ink)}
+@media (max-width:600px){.why-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 16px}}
+/* шаги и запросы в оформлении гайда 2 */
+.step h2.h2{margin:36px 0 16px;font:700 21px/1.25 var(--display);letter-spacing:-.02em}
+.do li{padding:0 0 0 38px;background:none;border:0;border-radius:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.do li:before{left:0;top:1px;width:26px;height:26px;font:600 11px var(--mono)}
+.do li small{font-size:14.5px}
+.guide-prompt{margin:12px 0;border-color:var(--line);transition:border-color .2s,box-shadow .2s}
+.guide-prompt[open]{border-color:rgba(var(--gold-rgb),.7);box-shadow:0 10px 30px rgba(var(--gold-rgb),.12)}
+.guide-prompt>summary{padding:12px 16px;font:700 15px/1.35 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.guide-prompt>summary:after{width:26px;height:26px;background:none;border:1px solid var(--line-2);font:400 17px/1 var(--sans)}
+.guide-prompt[open]>summary:after{background:var(--gold);border-color:var(--gold)}
+.shot{margin:16px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}.shot img{display:block;width:100%;height:auto}.shot figcaption{padding:10px 16px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;color:rgba(244,239,231,.62)}@media (max-width:640px){.chg{grid-template-columns:1fr!important}}.step .table-wrap{margin:16px 0}.lnks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.step a.lnk{color:var(--cream);text-decoration:none}</style>
+</head>
+
+<body>
+<button type="button" class="menu-btn" id="menu"><span></span><span class="ru">Меню</span><span class="uk">Меню</span><b id="menuNum"></b></button>
+<div id="lang" role="group" aria-label="Мова / Язык"><button type="button" data-lang="uk" aria-pressed="false">UA</button><button type="button" data-lang="ru" aria-pressed="true">RU</button></div>
+<div class="layout">
+<div class="overlay" id="ov"></div>
+  <aside class="sidebar" id="side">
+    <div class="sidebar-brand">
+      <span class="topnav"><span class="topnav-on">AI · Оператор</span><span class="topnav-beam"></span><span class="topnav-off">Воркшоп №9</span></span>
+      <p class="sidebar-sub"><span class="ru">Разбор реальных сайтов: Google и нейросети</span><span class="uk">Розбір реальних сайтів: Google і нейромережі</span></p>
+      <div class="sidebar-progress"><i id="sideFill"></i></div>
+    </div>
+    <nav class="sidebar-nav">
+<p class="nav-group"><span class="ru">Начало</span><span class="uk">Початок</span></p>
+<button type="button" class="nav-item" data-go="0"><span class="nav-num">01</span><span><span class="ru">Обзор</span><span class="uk">Огляд</span></span></button>
+<p class="nav-group"><span class="ru">Часть 1. Продвижение сайта</span><span class="uk">Частина 1. Просування сайту</span></p>
+<button type="button" class="nav-item" data-go="1"><span class="nav-num">02</span><span><span class="ru">Три фактора Google</span><span class="uk">Три фактори Google</span></span></button>
+<button type="button" class="nav-item" data-go="2"><span class="nav-num">03</span><span><span class="ru">Отзывы</span><span class="uk">Відгуки</span></span></button>
+<button type="button" class="nav-item" data-go="3"><span class="nav-num">04</span><span><span class="ru">Ссылки с других сайтов</span><span class="uk">Посилання з інших сайтів</span></span></button>
+<button type="button" class="nav-item" data-go="4"><span class="nav-num">05</span><span><span class="ru">Тексты без повторов</span><span class="uk">Тексти без повторів</span></span></button>
+<p class="nav-group"><span class="ru">Часть 2. Нейросети и заявки</span><span class="uk">Частина 2. Нейромережі й заявки</span></p>
+<button type="button" class="nav-item" data-go="5"><span class="nav-num">06</span><span><span class="ru">Как нейросеть берет цитату</span><span class="uk">Як нейромережа бере цитату</span></span></button>
+<button type="button" class="nav-item" data-go="6"><span class="nav-num">07</span><span><span class="ru">Что ищут клиенты</span><span class="uk">Що шукають клієнти</span></span></button>
+<button type="button" class="nav-item" data-go="7"><span class="nav-num">08</span><span><span class="ru">Дизайн и доверие</span><span class="uk">Дизайн і довіра</span></span></button>
+<button type="button" class="nav-item" data-go="8"><span class="nav-num">09</span><span><span class="ru">Статья ведет к заявке</span><span class="uk">Стаття веде до заявки</span></span></button>
+<p class="nav-group"><span class="ru">Часть 3. Ядро и упоминания</span><span class="uk">Частина 3. Ядро і згадки</span></p>
+<button type="button" class="nav-item" data-go="9"><span class="nav-num">10</span><span><span class="ru">Таблица запросов</span><span class="uk">Таблиця запитів</span></span></button>
+<button type="button" class="nav-item" data-go="10"><span class="nav-num">11</span><span><span class="ru">Подборки и cookie</span><span class="uk">Добірки й cookie</span></span></button>
+<button type="button" class="nav-item" data-go="11"><span class="nav-num">12</span><span><span class="ru">Упоминания о компании</span><span class="uk">Згадки про компанію</span></span></button>
+<p class="nav-group"><span class="ru">Часть 4. Бесплатные сервисы</span><span class="uk">Частина 4. Безкоштовні сервіси</span></p>
+<button type="button" class="nav-item" data-go="12"><span class="nav-num">13</span><span><span class="ru">Что подключить</span><span class="uk">Що підключити</span></span></button>
+<button type="button" class="nav-item" data-go="13"><span class="nav-num">14</span><span><span class="ru">Search Console и Bing</span><span class="uk">Search Console і Bing</span></span></button>
+<button type="button" class="nav-item" data-go="14"><span class="nav-num">15</span><span><span class="ru">Google Analytics</span><span class="uk">Google Analytics</span></span></button>
+<button type="button" class="nav-item" data-go="15"><span class="nav-num">16</span><span><span class="ru">Специалист и Ahrefs</span><span class="uk">Спеціаліст і Ahrefs</span></span></button>
+<p class="nav-group"><span class="ru">Часть 5. Несколько стран</span><span class="uk">Частина 5. Кілька країн</span></p>
+<button type="button" class="nav-item" data-go="16"><span class="nav-num">17</span><span><span class="ru">WordPress и продающая страница</span><span class="uk">WordPress і продаюча сторінка</span></span></button>
+<button type="button" class="nav-item" data-go="17"><span class="nav-num">18</span><span><span class="ru">Один сайт на несколько стран</span><span class="uk">Один сайт на кілька країн</span></span></button>
+<button type="button" class="nav-item" data-go="18"><span class="nav-num">19</span><span><span class="ru">Филиалы и Google Business</span><span class="uk">Філії й Google Business</span></span></button>
+<button type="button" class="nav-item" data-go="19"><span class="nav-num">20</span><span><span class="ru">Агент и большие сайты</span><span class="uk">Агент і великі сайти</span></span></button>
+<button type="button" class="nav-item" data-go="20"><span class="nav-num">21</span><span><span class="ru">Один продукт – одна страница</span><span class="uk">Один продукт – одна сторінка</span></span></button>
+<button type="button" class="nav-item" data-go="21"><span class="nav-num">22</span><span><span class="ru">Проверь сайт сам</span><span class="uk">Перевір сайт сам</span></span></button>
+</nav>
+  </aside>
+  <main class="main"><div class="wrap">
+    <header class="hero" id="hero">
+<p class="eyebrow"><span class="ru">Воркшоп №9 · AI-SEO/GEO</span><span class="uk">Воркшоп №9 · AI-SEO/GEO</span></p>
+<h1 class="hero-title"><span class="ru">Сайт, который находят в Google и советуют нейросети</span><span class="uk">Сайт, який знаходять у Google і радять нейромережі</span></h1>
+<span class="hero-sub"><span class="ru">Разбор реальных сайтов: тексты, отзывы, ссылки, бесплатные сервисы и структура</span><span class="uk">Розбір реальних сайтів: тексти, відгуки, посилання, безкоштовні сервіси й структура</span></span>
+<p class="hero-lead"><span class="ru">Анна Коцур прогоняет сайты через агента AI-SEO/GEO, Александр Духно объясняет, как Google оценивает сайт. На примерах разберешь, почему сайт редко появляется в поиске и в ответах ChatGPT и какие правки сделать первыми.</span><span class="uk">Анна Коцур проганяє сайти через агента AI-SEO/GEO, Олександр Духно пояснює, як Google оцінює сайт. На прикладах розбереш, чому сайт рідко з’являється в пошуку й у відповідях ChatGPT і які правки зробити першими.</span></p>
+<div class="hero-facts">
+<div class="fact"><p class="fact-k"><span class="ru">3 фактора</span><span class="uk">3 фактори</span></p><p class="fact-v"><span class="ru">Тексты, поведение посетителей и ссылки: по ним Google решает, кого поставить выше</span><span class="uk">Тексти, поведінка відвідувачів і посилання: за ними Google вирішує, кого поставити вище</span></p></div>
+<div class="fact"><p class="fact-k"><span class="ru">25%</span><span class="uk">25%</span></p><p class="fact-v"><span class="ru">Доля показов в ответе нейросети: ответ собран из четырех сайтов, и твой – один из них</span><span class="uk">Частка показів у відповіді нейромережі: відповідь зібрана з чотирьох сайтів, і твій – один із них</span></p></div>
+<div class="fact"><p class="fact-k"><span class="ru">2 недели</span><span class="uk">2 тижні</span></p><p class="fact-v"><span class="ru">Так часто спрашивай ChatGPT без входа в аккаунт, кого он советует в твоей нише</span><span class="uk">Так часто питай ChatGPT без входу в акаунт, кого він радить у твоїй ніші</span></p></div>
+</div></header>
+    <div class="glass bar"><button type="button" class="arrow" id="prev" aria-label="Назад">←</button><div class="track" id="track"></div><span class="count" id="count"></span><button type="button" class="arrow" id="next" aria-label="Дальше">→</button></div>
+<article class="glass step" data-step="0" data-id="home" hidden>
+<div class="ru">
+<div><div style="font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Какие сайты и программы понадобятся</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;"><a href="https://claude.com/download" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Claude</a><a href="https://search.google.com/search-console" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=search.google.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Google Search Console</a><a href="https://analytics.google.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=analytics.google.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Google Analytics</a><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=bing.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Bing Webmaster Tools</a><a href="https://clarity.microsoft.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=clarity.microsoft.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Microsoft Clarity</a><a href="https://business.google.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=business.google.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Google Business</a><a href="https://ahrefs.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=ahrefs.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Ahrefs (платный)</a></div></div><div class="section-eyebrow">Начало</div><h1 class="section-title">Почему сайт не находят в Google и не советуют нейросети</h1><p class="section-desc">В пяти частях разбираем отчеты агента AI-SEO/GEO по реальным сайтам: что на каждом исправить первым.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Агент проверяет сайт и выдает отчет. На разборах видно, какие ошибки искать в таком отчете и как их исправлять.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Список первых правок для твоего сайта и бесплатные сервисы, где видно посещаемость и показы в поиске.</div></div></div><div class="card"><h3 class="card-title">Какие сайты разбираем</h3><div class="card-body"><ul class="guide-list"><li>Производитель пергол и маркиз из Германии: отзывы, ссылки, статьи и форма заявки.</li><li>Виллы в аренду на острове: подборки по районам, cookie, упоминания у блогеров.</li><li>Сайт самой Анны: что показывают Search Console, Google Analytics и Ahrefs.</li><li>Фирма с офисом в Испании и представительствами в Германии и Польше: сайт на WordPress на пяти языках.</li></ul></div></div><h2 class="h2">Что подготовить</h2><ul class="guide-list"><li>Адрес своего сайта или сайта клиента.</li><li>Установленного агента AI-SEO/GEO и его первый отчет по сайту.</li><li>Google-аккаунт: через него подключаются Search Console, Google Analytics и Google Business.</li></ul><p class="p-body">Агента ставим в уроке «Агент: AI-GEO/SEO»: <a href="https://aioperator-edu.github.io/ai-operator/modul9/agent-seo-geo/gajd-agent-5.html" target="_blank" rel="noopener">гайд по установке агента</a>.</p>
+</div>
+<div class="uk">
+<div><div style="font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Які сайти й програми знадобляться</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;"><a href="https://claude.com/download" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Claude</a><a href="https://search.google.com/search-console" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=search.google.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Google Search Console</a><a href="https://analytics.google.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=analytics.google.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Google Analytics</a><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=bing.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Bing Webmaster Tools</a><a href="https://clarity.microsoft.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=clarity.microsoft.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Microsoft Clarity</a><a href="https://business.google.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=business.google.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Google Business</a><a href="https://ahrefs.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:all 0.15s;" onmouseover="this.style.borderColor='rgba(253,213,6,0.6)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--line)';this.style.color='var(--text)'"><img src="https://www.google.com/s2/favicons?domain=ahrefs.com&amp;sz=64" width="15" height="15" alt="" style="display:inline-block;vertical-align:-2px;flex:none;border-radius:3px"> Ahrefs (платний)</a></div></div><div class="section-eyebrow">Початок</div><h1 class="section-title">Чому сайт не знаходять у Google і не радять нейромережі</h1><p class="section-desc">У п’яти частинах розбираємо звіти агента AI-SEO/GEO по реальних сайтах: що на кожному виправити першим.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Агент перевіряє сайт і видає звіт. На розборах видно, які помилки шукати в такому звіті і як їх виправляти.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Список перших правок для твого сайту й безкоштовні сервіси, де видно відвідуваність і покази в пошуку.</div></div></div><div class="card"><h3 class="card-title">Які сайти розбираємо</h3><div class="card-body"><ul class="guide-list"><li>Виробник пергол і маркіз із Німеччини: відгуки, посилання, статті й форма заявки.</li><li>Вілли в оренду на острові: добірки за районами, cookie, згадки в блогерів.</li><li>Сайт самої Анни: що показують Search Console, Google Analytics і Ahrefs.</li><li>Фірма з офісом в Іспанії та представництвами в Німеччині й Польщі: сайт на WordPress п’ятьма мовами.</li></ul></div></div><h2 class="h2">Що підготувати</h2><ul class="guide-list"><li>Адресу свого сайту або сайту клієнта.</li><li>Встановленого агента AI-SEO/GEO і його перший звіт за сайтом.</li><li>Google-акаунт: через нього підключаються Search Console, Google Analytics і Google Business.</li></ul><p class="p-body">Агента ставимо в уроці «Агент: AI-GEO/SEO»: <a href="https://aioperator-edu.github.io/ai-operator/modul9/agent-seo-geo/gajd-agent-5.html" target="_blank" rel="noopener">гайд із встановлення агента</a>.</p>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="1"><span class="ru">Три фактора Google</span><span class="uk">Три фактори Google</span> →</button></nav>
+</article>
+<article class="glass step" data-step="1" data-id="factors" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 1. Продвижение сайта</div><h1 class="section-title">Google смотрит на тексты, поведение посетителей и ссылки</h1><p class="section-desc">Александр Духно: факторов больше тысячи, у каждого свой вес. Сильнее всего работают три.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Так понятно, с чего начинать правки: со статей, удобства сайта или ссылок.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Порядок работы: сначала тексты, потом удобство сайта, потом ссылки.</div></div></div><div class="card-grid"><div class="card"><h3 class="card-title">01 Тексты</h3><div class="card-body">На сайте есть ответы на вопросы клиентов, и каждая тема раскрыта на своей странице. Самый сильный фактор.</div></div><div class="card"><h3 class="card-title">02 Поведение посетителей</h3><div class="card-body">Человек пришел из Google, нашел ответ и остался. Ушел через 3 секунды к конкуренту – для Google это знак, что ответа тут нет.</div></div><div class="card"><h3 class="card-title">03 Ссылки</h3><div class="card-body">На твой сайт ссылаются отраслевые издания, сайты партнеров и каталоги. Этим можно заняться позже, когда тексты в порядке.</div></div></div><div class="card"><h3 class="card-title">Не нужно обгонять конкурента во всем</h3><div class="card-body">Даже если конкурент 10 лет на рынке и собрал полторы тысячи отзывов, Google складывает все факторы вместе. Допиши ответы на вопросы клиентов, сделай сайт удобным, добавь ссылки – и в сумме твой сайт может выйти выше.</div></div><h2 class="h2">Удобно ли пользоваться сайтом</h2><ul class="guide-list"><li>Посетитель ушел через 3 секунды – скорее всего, не нашел нужного.</li><li>Читает, открывает другие страницы, пробует калькулятор – ему интересно, и Google это видит.</li><li>Реклама в Google Ads сама место в обычном поиске не поднимает. Но она приводит людей, и Google видит, как они себя ведут на сайте.</li></ul>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 1. Просування сайту</div><h1 class="section-title">Google дивиться на тексти, поведінку відвідувачів і посилання</h1><p class="section-desc">Олександр Духно: факторів понад тисячу, у кожного своя вага. Найсильніше працюють три.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Так зрозуміло, з чого починати правки: зі статей, зручності сайту чи посилань.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Порядок роботи: спочатку тексти, потім зручність сайту, потім посилання.</div></div></div><div class="card-grid"><div class="card"><h3 class="card-title">01 Тексти</h3><div class="card-body">На сайті є відповіді на запитання клієнтів, і кожна тема розкрита на своїй сторінці. Найсильніший фактор.</div></div><div class="card"><h3 class="card-title">02 Поведінка відвідувачів</h3><div class="card-body">Людина прийшла з Google, знайшла відповідь і залишилася. Пішла через 3 секунди до конкурента – для Google це знак, що відповіді тут немає.</div></div><div class="card"><h3 class="card-title">03 Посилання</h3><div class="card-body">На твій сайт посилаються галузеві видання, сайти партнерів і каталоги. Цим можна зайнятися пізніше, коли тексти в порядку.</div></div></div><div class="card"><h3 class="card-title">Не треба обганяти конкурента в усьому</h3><div class="card-body">Навіть якщо конкурент 10 років на ринку й зібрав півтори тисячі відгуків, Google складає всі фактори разом. Допиши відповіді на запитання клієнтів, зроби сайт зручним, додай посилання – і загалом твій сайт може вийти вище.</div></div><h2 class="h2">Чи зручно користуватися сайтом</h2><ul class="guide-list"><li>Відвідувач пішов через 3 секунди – найімовірніше, не знайшов потрібного.</li><li>Читає, відкриває інші сторінки, пробує калькулятор – йому цікаво, і Google це бачить.</li><li>Реклама в Google Ads сама місце в звичайному пошуку не піднімає. Але вона приводить людей, і Google бачить, як вони поводяться на сайті.</li></ul>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="0">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="2"><span class="ru">Отзывы</span><span class="uk">Відгуки</span> →</button></nav>
+</article>
+<article class="glass step" data-step="2" data-id="reviews" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 1. Продвижение сайта</div><h1 class="section-title">Отзывы текстом: их читают и цитируют нейросети</h1><p class="section-desc">Отзывы-скриншоты нейросеть на сайте не видит. Цитату она берет из текста, иногда дословно, с именем и должностью человека.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">ChatGPT советует местные компании по оценкам и количеству отзывов. А отзывы клиентов и фото работ помогают людям решиться на покупку.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Отзывы на сайте опубликованы текстом, к видеоотзывам есть расшифровки.</div></div></div><h2 class="h2">Что нейросети находят в отзывах</h2><ol class="do guide-block"><li>Публикуй отзывы текстом.<small>Рядом со скриншотом всегда должен быть текст отзыва.</small></li><li>Для местной компании важны оценки и количество отзывов в Google.<small>Если человек ищет рядом с собой, ChatGPT считает и то и другое.</small></li><li>Свежие отзывы весят больше старых.<small>Собирай новые отзывы, даже если у конкурента их тысячи: Google и нейросети отличают свежую информацию от старой.</small></li><li>Ссылки на отзывы открываются в новом окне.<small>Так человек не уходит с сайта.</small></li></ol><h2 class="h2">Видеоотзыв через несколько месяцев</h2><ol class="do guide-block"><li>Через несколько месяцев приедь к клиенту на объект.</li><li>Сними короткое видео: клиент рассказывает, как работает система.</li><li>Выложи на сайт видео и цитаты клиента.</li><li>Добавь текстовую расшифровку, чтобы нейросеть поняла, что это отзыв.</li></ol><div class="card"><h3 class="card-title">Фото и видео с производства</h3><div class="card-body">Покажи цех, человека на фоне производства, макросъемку продукта и то, как он собирается. Немецким покупателям важно видеть на фото владельцев и собственный цех компании. В Германии людей на фото можно ставить только с их разрешения: закон о защите личных данных (Datenschutz).</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 1. Просування сайту</div><h1 class="section-title">Відгуки текстом: їх читають і цитують нейромережі</h1><p class="section-desc">Відгуки-скриншоти нейромережа на сайті не бачить. Цитату вона бере з тексту, іноді дослівно, з іменем і посадою людини.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">ChatGPT радить місцеві компанії за оцінками й кількістю відгуків. А відгуки клієнтів і фото робіт допомагають людям наважитися на покупку.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Відгуки на сайті опубліковані текстом, до відеовідгуків є розшифровки.</div></div></div><h2 class="h2">Що нейромережі знаходять у відгуках</h2><ol class="do guide-block"><li>Публікуй відгуки текстом.<small>Поруч зі скриншотом завжди має бути текст відгуку.</small></li><li>Для місцевої компанії важливі оцінки й кількість відгуків у Google.<small>Якщо людина шукає поруч із собою, ChatGPT рахує і те, і інше.</small></li><li>Свіжі відгуки важать більше за старі.<small>Збирай нові відгуки, навіть якщо в конкурента їх тисячі: Google і нейромережі відрізняють свіжу інформацію від старої.</small></li><li>Посилання на відгуки відкриваються в новому вікні.<small>Так людина не йде із сайту.</small></li></ol><h2 class="h2">Відеовідгук через кілька місяців</h2><ol class="do guide-block"><li>Через кілька місяців приїдь до клієнта на об’єкт.</li><li>Зніми коротке відео: клієнт розповідає, як працює система.</li><li>Виклади на сайт відео й цитати клієнта.</li><li>Додай текстову розшифровку, щоб нейромережа зрозуміла, що це відгук.</li></ol><div class="card"><h3 class="card-title">Фото й відео з виробництва</h3><div class="card-body">Покажи цех, людину на тлі виробництва, макрозйомку продукту і те, як він збирається. Німецьким покупцям важливо бачити на фото власників і власний цех компанії. У Німеччині людей на фото можна ставити лише з їхнього дозволу: закон про захист персональних даних (Datenschutz).</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="1">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="3"><span class="ru">Ссылки с других сайтов</span><span class="uk">Посилання з інших сайтів</span> →</button></nav>
+</article>
+<article class="glass step" data-step="3" data-id="links" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 1. Продвижение сайта</div><h1 class="section-title">Ссылки с тематических сайтов поднимают твой сайт в Google</h1><p class="section-desc">У производителя пергол ссылок почти нет, а те, что есть, агент распознал как спам. Статьи на сайте есть, но сам сайт почти не виден в поиске: один запрос на 10-м месте.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Если конкуренты давно на рынке, одних текстов мало: нужны упоминания о тебе на других сайтах.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Список бесплатных и платных площадок для ссылок на твой сайт.</div></div></div><h2 class="h2">Как получать ссылки на сайт</h2><ul class="guide-list"><li>Бесплатно – через каталоги по твоей теме и сайты партнеров.</li><li>Экспертная статья в отраслевой журнал: Claude пишет ее твоим голосом, журнал публикует и ставит ссылку на тебя.</li><li>Платно – через сервисы покупки ссылок. На коммерческие сайты чаще всего ссылаются именно за деньги.</li><li>Спамные ссылки не поднимают сайт в поиске. Google помечает их как спам, удалять их не нужно.</li></ul><details class="guide-prompt"><summary>Где искать ссылки на мой сайт</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Мы закончили проверку сайта [адрес сайта]. Подскажи, где можно получить ссылки на него: тематические каталоги, сайты партнеров, отраслевые журналы и блоги в моей нише и стране. Для каждого напиши, бесплатно это или платно и с чего начать.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 1. Просування сайту</div><h1 class="section-title">Посилання з тематичних сайтів піднімають твій сайт у Google</h1><p class="section-desc">У виробника пергол посилань майже немає, а ті, що є, агент розпізнав як спам. Статті на сайті є, але сам сайт майже не видно в пошуку: один запит на 10-му місці.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Якщо конкуренти давно на ринку, самих текстів мало: потрібні згадки про тебе на інших сайтах.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Список безкоштовних і платних майданчиків для посилань на твій сайт.</div></div></div><h2 class="h2">Як отримувати посилання на сайт</h2><ul class="guide-list"><li>Безкоштовно – через каталоги за твоєю темою і сайти партнерів.</li><li>Експертна стаття в галузевий журнал: Claude пише її твоїм голосом, журнал публікує й ставить посилання на тебе.</li><li>Платно – через сервіси купівлі посилань. На комерційні сайти найчастіше посилаються саме за гроші.</li><li>Спамні посилання не піднімають сайт у пошуку. Google позначає їх як спам, видаляти їх не треба.</li></ul><details class="guide-prompt"><summary>Де шукати посилання на мій сайт</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Ми закінчили перевірку сайту [адреса сайту]. Підкажи, де можна отримати посилання на нього: тематичні каталоги, сайти партнерів, галузеві журнали й блоги в моїй ніші та країні. Для кожного напиши, безкоштовно це чи платно і з чого почати.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="2">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="4"><span class="ru">Тексты без повторов</span><span class="uk">Тексти без повторів</span> →</button></nav>
+</article>
+<article class="glass step" data-step="4" data-id="texts" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 1. Продвижение сайта</div><h1 class="section-title">Раскрой тему полнее конкурентов и не дублируй страницы</h1><p class="section-desc">Если у тебя 10 статей, а у конкурента 200, Google чаще выберет его: он отвечает на больше вопросов клиентов. Посмотри, на какие вопросы он отвечает, а ты еще нет.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Тексты – самый сильный фактор. Две страницы на один вопрос мешают друг другу, и Google может не показать ни одну.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Список недостающих тем и страниц, которые отвечают на один и тот же запрос.</div></div></div><h2 class="h2">Какой текст полезен людям и Google</h2><ul class="guide-list"><li>С действующими ценами, условиями и характеристиками продукта.</li><li>С примерами из твоей практики и результатами твоих экспериментов.</li><li>Написанный своими словами, без пересказа ответов нейросети.</li></ul><div class="card"><h3 class="card-title">Каннибализация: две страницы отвечают на один запрос</h3><div class="card-body">На двух страницах повторяется один и тот же раздел. Google не понимает, какую показать выше, и часто не ставит ни одну. Даже на сайте из 14 статей агент нашел повторы.</div></div><h2 class="h2">С чего начать</h2><ol class="do guide-block"><li>Собери все вопросы клиентов с помощью сервисов подсказок.<small>Подробно – в шаге «Что ищут клиенты».</small></li><li>Посмотри, о чем пишут конкуренты.</li><li>На каждую тему подготовь подробную статью.</li><li>Ссылками с других сайтов займись позже.</li></ol>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 1. Просування сайту</div><h1 class="section-title">Розкрий тему повніше за конкурентів і не дублюй сторінки</h1><p class="section-desc">Якщо в тебе 10 статей, а в конкурента 200, Google частіше вибере його: він відповідає на більше запитань клієнтів. Подивися, на які запитання він відповідає, а ти ще ні.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Тексти – найсильніший фактор. Дві сторінки на одне запитання заважають одна одній, і Google може не показати жодну.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Список тем, яких бракує, і сторінок, що відповідають на той самий запит.</div></div></div><h2 class="h2">Який текст корисний людям і Google</h2><ul class="guide-list"><li>З чинними цінами, умовами й характеристиками продукту.</li><li>З прикладами з твоєї практики й результатами твоїх експериментів.</li><li>Написаний своїми словами, без переказу відповідей нейромережі.</li></ul><div class="card"><h3 class="card-title">Канібалізація: дві сторінки відповідають на один запит</h3><div class="card-body">На двох сторінках повторюється той самий розділ. Google не розуміє, яку показати вище, і часто не ставить жодну. Навіть на сайті з 14 статей агент знайшов повтори.</div></div><h2 class="h2">З чого почати</h2><ol class="do guide-block"><li>Збери всі запитання клієнтів за допомогою сервісів підказок.<small>Детально – у кроці «Що шукають клієнти».</small></li><li>Подивися, про що пишуть конкуренти.</li><li>На кожну тему підготуй детальну статтю.</li><li>Посиланнями з інших сайтів займися пізніше.</li></ol>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="3">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="5"><span class="ru">Как нейросеть берет цитату</span><span class="uk">Як нейромережа бере цитату</span> →</button></nav>
+</article>
+<article class="glass step" data-step="5" data-id="answer" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 2. Нейросети и заявки</div><h1 class="section-title">Ответ – в первой фразе: так нейросети проще взять цитату с твоего сайта</h1><p class="section-desc">Нейросети ищут ответы в разных местах: Gemini – в поиске Google, ChatGPT – в том числе в поиске Bing, Copilot и Perplexity – в своих источниках.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Нейросеть берет цитату там, где ответ дан сразу. Если ответ спрятан в конце длинного рассказа, ей проще взять другой сайт.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Статьи, где ответ на вопрос клиента можно процитировать отдельно от остального текста.</div></div></div><div class="card"><h3 class="card-title">Пример Анны</h3><div class="card-body">Один говорит: «Купил резину за 2,000 $», а потом рассказывает подробности. Другой долго рассказывает про встречу с подругой, а о покупке говорит в самом конце. Нейросети проще взять цитату у первого.</div></div><h2 class="h2">Как писать статью</h2><div class="card-grid"><div class="card"><h3 class="card-title">01 Заголовок</h3><div class="card-body">Повторяет вопрос человека так, как его вводят в поиске.</div></div><div class="card"><h3 class="card-title">02 Первый абзац</h3><div class="card-body">Сразу дает полный ответ на вопрос.</div></div><div class="card"><h3 class="card-title">03 Каждый абзац</h3><div class="card-body">Понятен даже без остального текста. Без «как я писал выше».</div></div></div><details class="guide-prompt"><summary>Переписать статью под ответы нейросетей</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Перепиши статью ниже так, чтобы нейросети могли взять из нее цитату. Заголовок – вопрос, как его вводят в поиске. Первый абзац сразу дает полный ответ. Каждый абзац понятен без остального текста, без отсылок «выше» и «ниже». Мою манеру и факты сохрани. Статья: [текст статьи]</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 2. Нейромережі й заявки</div><h1 class="section-title">Відповідь – у першій фразі: так нейромережі простіше взяти цитату з твого сайту</h1><p class="section-desc">Нейромережі шукають відповіді в різних місцях: Gemini – у пошуку Google, ChatGPT – зокрема в пошуку Bing, Copilot і Perplexity – у своїх джерелах.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Нейромережа бере цитату там, де відповідь дано одразу. Якщо відповідь захована в кінці довгої розповіді, їй простіше взяти інший сайт.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Статті, де відповідь на запитання клієнта можна процитувати окремо від решти тексту.</div></div></div><div class="card"><h3 class="card-title">Приклад Анни</h3><div class="card-body">Один каже: «Купив гуму за 2,000 $», а потім розповідає подробиці. Інший довго розповідає про зустріч із подругою, а про покупку каже в самому кінці. Нейромережі простіше взяти цитату в першого.</div></div><h2 class="h2">Як писати статтю</h2><div class="card-grid"><div class="card"><h3 class="card-title">01 Заголовок</h3><div class="card-body">Повторює запитання людини так, як його вводять у пошуку.</div></div><div class="card"><h3 class="card-title">02 Перший абзац</h3><div class="card-body">Одразу дає повну відповідь на запитання.</div></div><div class="card"><h3 class="card-title">03 Кожен абзац</h3><div class="card-body">Зрозумілий навіть без решти тексту. Без «як я писав вище».</div></div></div><details class="guide-prompt"><summary>Переписати статтю під відповіді нейромереж</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Перепиши статтю нижче так, щоб нейромережі могли взяти з неї цитату. Заголовок – запитання, як його вводять у пошуку. Перший абзац одразу дає повну відповідь. Кожен абзац зрозумілий без решти тексту, без посилань «вище» й «нижче». Мою манеру й факти збережи. Стаття: [текст статті]</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="4">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="6"><span class="ru">Что ищут клиенты</span><span class="uk">Що шукають клієнти</span> →</button></nav>
+</article>
+<article class="glass step" data-step="6" data-id="core" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 2. Нейросети и заявки</div><h1 class="section-title">Семантическое ядро: собери, что люди ищут по твоей теме</h1><p class="section-desc">Семантическое ядро – список слов и фраз, по которым люди ищут твой товар или услугу. На сайте производителя пергол всего 14 статей, и это мало.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Без ядра непонятно, какие статьи писать и в каком порядке. Анна начинает работу над любым сайтом со сбора ядра.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Список тем для статей и страниц, собранный из запросов клиентов и твоего опыта.</div></div></div><h2 class="h2">Откуда брать темы</h2><ul class="guide-list"><li>Подсказки Google и блок «Похожие вопросы».</li><li>Google Ads: если ты уже платишь за рекламу, Claude соберет, сколько раз в месяц ищут каждый запрос.</li><li>Сайты конкурентов: Claude обходит их и выписывает, о чем они пишут.</li><li>Свой опыт: как ты объясняешь заказчику выбор системы, какие бренды и материалы используешь, сравнения «что выбрать».</li></ul><h2 class="h2">Бесплатная проверка раз в две недели</h2><ol class="do guide-block"><li>Открой ChatGPT без входа в аккаунт.<small>Так ответ не подстраивается под твою историю.</small></li><li>Задай вопрос, как его задал бы клиент: кого посоветуешь в моем городе.</li><li>Спроси, почему он посоветовал конкурента, а не тебя.<small>Запиши причины, которые он называет: например, количество отзывов.</small></li><li>Повторяй раз в две недели и записывай результат.<small>Первый раз – это замер «до».</small></li></ol><details class="guide-prompt"><summary>Собрать семантическое ядро</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Собери семантическое ядро для сайта [адрес сайта]. Ниша: [что продаю], страна и язык: [страна, язык]. Возьми подсказки Google, блок «Похожие вопросы» и темы с сайтов конкурентов: [адреса 3–5 конкурентов]. Сгруппируй запросы по темам, отметь, на какие запросы уже отвечают страницы сайта, а для каких нужны новые страницы. Сохрани в таблицу.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 2. Нейромережі й заявки</div><h1 class="section-title">Семантичне ядро: збери, що люди шукають за твоєю темою</h1><p class="section-desc">Семантичне ядро – список слів і фраз, за якими люди шукають твій товар або послугу. На сайті виробника пергол лише 14 статей, і це мало.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Без ядра незрозуміло, які статті писати й у якому порядку. Анна починає роботу над будь-яким сайтом зі збору ядра.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Список тем для статей і сторінок, зібраний із запитів клієнтів і твого досвіду.</div></div></div><h2 class="h2">Звідки брати теми</h2><ul class="guide-list"><li>Підказки Google і блок «Схожі запитання».</li><li>Google Ads: якщо ти вже платиш за рекламу, Claude збере, скільки разів на місяць шукають кожен запит.</li><li>Сайти конкурентів: Claude обходить їх і виписує, про що вони пишуть.</li><li>Свій досвід: як ти пояснюєш замовнику вибір системи, які бренди й матеріали використовуєш, порівняння «що вибрати».</li></ul><h2 class="h2">Безкоштовна перевірка раз на два тижні</h2><ol class="do guide-block"><li>Відкрий ChatGPT без входу в акаунт.<small>Так відповідь не підлаштовується під твою історію.</small></li><li>Постав запитання, як його поставив би клієнт: кого порадиш у моєму місті.</li><li>Запитай, чому він порадив конкурента, а не тебе.<small>Запиши причини, які він називає: наприклад, кількість відгуків.</small></li><li>Повторюй раз на два тижні й записуй результат.<small>Перший раз – це замір «до».</small></li></ol><details class="guide-prompt"><summary>Зібрати семантичне ядро</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Збери семантичне ядро для сайту [адреса сайту]. Ніша: [що продаю], країна й мова: [країна, мова]. Візьми підказки Google, блок «Схожі запитання» й теми із сайтів конкурентів: [адреси 3–5 конкурентів]. Згрупуй запити за темами, познач, на які запити вже відповідають сторінки сайту, а для яких потрібні нові сторінки. Збережи в таблицю.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="5">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="7"><span class="ru">Дизайн и доверие</span><span class="uk">Дизайн і довіра</span> →</button></nav>
+</article>
+<article class="glass step" data-step="7" data-id="design" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 2. Нейросети и заявки</div><h1 class="section-title">Закругленный дизайн выдает сайт, сделанный Claude</h1><p class="section-desc">У производителя пергол острый векторный логотип, а весь сайт в закругленных блоках. Кто видел много сайтов от Claude, узнает его сразу.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Сайт-шаблон вызывает меньше доверия. Оформление по логотипу сохраняет фирменный стиль компании.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Промпт, по которому Claude переделает дизайн сайта под логотип.</div></div></div><ul class="guide-list"><li>Возьми цвета с логотипа.</li><li>Прямые линии вместо скруглений, если логотип острый.</li><li>Шрифт, который сочетается с логотипом, например с засечками.</li><li>Подробные инструкции и технические детали оставь: немецкие покупатели их читают.</li></ul><details class="guide-prompt"><summary>Переделать дизайн под логотип</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Переделай дизайн моего сайта на основе логотипа: [логотип во вложении]. Возьми цвета логотипа, прямые линии вместо скругленных блоков, шрифт с засечками. Тексты, адреса страниц и структуру не меняй.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 2. Нейромережі й заявки</div><h1 class="section-title">Заокруглений дизайн видає сайт, зроблений Claude</h1><p class="section-desc">У виробника пергол гострий векторний логотип, а весь сайт у заокруглених блоках. Хто бачив багато сайтів від Claude, упізнає його одразу.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Сайт-шаблон викликає менше довіри. Оформлення за логотипом зберігає фірмовий стиль компанії.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Промпт, за яким Claude переробить дизайн сайту під логотип.</div></div></div><ul class="guide-list"><li>Візьми кольори з логотипу.</li><li>Прямі лінії замість заокруглень, якщо логотип гострий.</li><li>Шрифт, який пасує до логотипу, наприклад із засічками.</li><li>Детальні інструкції й технічні деталі залиш: німецькі покупці їх читають.</li></ul><details class="guide-prompt"><summary>Переробити дизайн під логотип</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Переробь дизайн мого сайту на основі логотипу: [логотип у вкладенні]. Візьми кольори логотипу, прямі лінії замість заокруглених блоків, шрифт із засічками. Тексти, адреси сторінок і структуру не змінюй.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="6">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="8"><span class="ru">Статья ведет к заявке</span><span class="uk">Стаття веде до заявки</span> →</button></nav>
+</article>
+<article class="glass step" data-step="8" data-id="lead" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 2. Нейросети и заявки</div><h1 class="section-title">Статья ловит запрос и ведет на страницу услуги с формой заявки</h1><p class="section-desc">У сайта две задачи: отвечать на вопросы и продавать. Продажники хотят страницу под один продукт, дизайнеры – минимализм, SEO-специалисты – много текста. Сайт должен продавать.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Человек, который нашел статью в поиске, может стать клиентом, если из статьи есть ссылка на страницу услуги с формой заявки.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Путь «статья → страница услуги → заявка» на твоем сайте.</div></div></div><ol class="do guide-block"><li>Человек находит твою статью через поиск.</li><li>Из статьи по ссылке переходит на страницу услуги.<small>Ссылки между страницами одного сайта называют перелинковкой.</small></li><li>Знакомится с услугой и оставляет заявку.</li></ol><h2 class="h2">Что проверить на странице услуги</h2><ul class="checklist"><li>Заметная форма заявки, а не только телефон в шапке: на шапку мало кто смотрит.</li><li>Кнопки связи прилипают внизу экрана при прокрутке.</li><li>На телефоне первый экран не забит текстом.</li><li>Нет надписей, похожих на кнопки, которые не нажимаются: в Clarity видно, как люди жмут на них без толку.</li><li>В карточке товара – варианты, материалы и чем модель отличается от других.</li><li>На странице услуги нет статьи-конкурента на тот же запрос.</li></ul><div class="card"><h3 class="card-title">Сначала улучши страницу продукта</h3><div class="card-body">Если Claude предлагает написать статью «какую маркизу купить», а у тебя уже есть страница продукта, лучше добавить ключевые слова в нее, чем плодить статью-конкурента.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 2. Нейромережі й заявки</div><h1 class="section-title">Стаття ловить запит і веде на сторінку послуги з формою заявки</h1><p class="section-desc">У сайту два завдання: відповідати на запитання й продавати. Продажники хочуть сторінку під один продукт, дизайнери – мінімалізм, SEO-спеціалісти – багато тексту. Сайт має продавати.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Людина, яка знайшла статтю в пошуку, може стати клієнтом, якщо зі статті є посилання на сторінку послуги з формою заявки.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Шлях «стаття → сторінка послуги → заявка» на твоєму сайті.</div></div></div><ol class="do guide-block"><li>Людина знаходить твою статтю через пошук.</li><li>Зі статті за посиланням переходить на сторінку послуги.<small>Посилання між сторінками одного сайту називають перелінковкою.</small></li><li>Знайомиться з послугою й залишає заявку.</li></ol><h2 class="h2">Що перевірити на сторінці послуги</h2><ul class="checklist"><li>Помітна форма заявки, а не лише телефон у шапці: на шапку мало хто дивиться.</li><li>Кнопки зв’язку прилипають унизу екрана під час прокручування.</li><li>На телефоні перший екран не забитий текстом.</li><li>Немає написів, схожих на кнопки, які не натискаються: у Clarity видно, як люди тиснуть на них марно.</li><li>У картці товару – варіанти, матеріали й чим модель відрізняється від інших.</li><li>На сторінці послуги немає статті-конкурента на той самий запит.</li></ul><div class="card"><h3 class="card-title">Спочатку покращ сторінку продукту</h3><div class="card-body">Якщо Claude пропонує написати статтю «яку маркізу купити», а в тебе вже є сторінка продукту, краще додати ключові слова в неї, ніж плодити статтю-конкурента.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="7">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="9"><span class="ru">Таблица запросов</span><span class="uk">Таблиця запитів</span> →</button></nav>
+</article>
+<article class="glass step" data-step="9" data-id="table" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 3. Ядро и упоминания</div><h1 class="section-title">Перед каждой статьей Claude сверяется с таблицей запросов</h1><p class="section-desc">Без системы Claude каждый раз предлагает «давай напишем в блог» и забывает проверить, что уже есть на сайте. Так появляются несколько статей на один запрос.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Одна статья на один запрос – и Google понимает, какую страницу показывать.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Правило для Claude: перед каждой статьей сверяться с таблицей и сайтом.</div></div></div><ol class="do guide-block"><li>Храни семантическое ядро в отдельной таблице.</li><li>Перед статьей Claude проверяет таблицу и сайт: есть ли уже такая тема.</li><li>Составляет план: на какой запрос отвечает статья, подзаголовки H2, частые вопросы.</li><li>Пишет в манере, привычной твоим клиентам: на «вы» или на «ты», с техническими словами или без.<small>Через 2–3 недели проверь в Search Console показы и клики по статье.</small></li></ol><details class="guide-prompt"><summary>Правило перед каждой статьей</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Перед тем как писать и публиковать что-либо на моем сайте: 1) проверь таблицу семантического ядра [ссылка на таблицу]; 2) проверь сайт [адрес], нет ли уже статьи на этот запрос; 3) если нет – составь план: запрос, H2, подзаголовки, частые вопросы; 4) пиши по моему tone of voice [файл]. Одна статья – один запрос.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 3. Ядро і згадки</div><h1 class="section-title">Перед кожною статтею Claude звіряється з таблицею запитів</h1><p class="section-desc">Без системи Claude щоразу пропонує «давай напишемо в блог» і забуває перевірити, що вже є на сайті. Так з’являються кілька статей на один запит.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Одна стаття на один запит – і Google розуміє, яку сторінку показувати.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Правило для Claude: перед кожною статтею звірятися з таблицею і сайтом.</div></div></div><ol class="do guide-block"><li>Зберігай семантичне ядро в окремій таблиці.</li><li>Перед статтею Claude перевіряє таблицю й сайт: чи є вже така тема.</li><li>Складає план: на який запит відповідає стаття, підзаголовки H2, часті запитання.</li><li>Пише в манері, звичній твоїм клієнтам: на «ви» чи на «ти», з технічними словами чи без.<small>Через 2–3 тижні перевір у Search Console покази й кліки по статті.</small></li></ol><details class="guide-prompt"><summary>Правило перед кожною статтею</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Перед тим як писати й публікувати щось на моєму сайті: 1) перевір таблицю семантичного ядра [посилання на таблицю]; 2) перевір сайт [адреса], чи немає вже статті на цей запит; 3) якщо немає – склади план: запит, H2, підзаголовки, часті запитання; 4) пиши за моїм tone of voice [файл]. Одна стаття – один запит.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="8">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="10"><span class="ru">Подборки и cookie</span><span class="uk">Добірки й cookie</span> →</button></nav>
+</article>
+<article class="glass step" data-step="10" data-id="districts" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 3. Ядро и упоминания</div><h1 class="section-title">Подборки вилл по районам: страница, которая не устаревает после сдачи</h1><p class="section-desc">Виллу сегодня сдали, а ее страница осталась в Google. С машинами то же самое: продали за два дня, а карточка висит.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Подборка остается в поиске по запросу «вилла в [район]», даже когда отдельные виллы уже сданы.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Страницы подборок по районам и короткий баннер cookie.</div></div></div><ul class="guide-list"><li>Опиши район и что в нем есть, собери подборку вилл, квартир или домов в этом районе.</li><li>Убирай из подборок сданные объекты и добавляй новые.</li><li>Сайдбар – боковая панель рядом со статьей: туда можно поставить кнопку, калькулятор, «задать вопрос». Так посетитель оставит заявку прямо со страницы статьи.</li></ul><h2 class="h2">Баннер cookie</h2><ol class="do guide-block"><li>Сообщает, что сайт собирает данные о действиях посетителей.<small>Cookie – файл, который сайт сохраняет в браузере, чтобы запомнить посетителя.</small></li><li>После согласия посетителя данные попадают в Google Analytics.</li><li>Хватит короткого понятного сообщения в одну-две строки.</li><li>Если стоит реклама Meta и ее пиксель, баннер обязателен.</li></ol>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 3. Ядро і згадки</div><h1 class="section-title">Добірки вілл за районами: сторінка, яка не застаріває після здачі</h1><p class="section-desc">Віллу сьогодні здали, а її сторінка залишилася в Google. З машинами те саме: продали за два дні, а картка висить.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Добірка залишається в пошуку за запитом «вілла в [район]», навіть коли окремі вілли вже здано.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Сторінки добірок за районами й короткий банер cookie.</div></div></div><ul class="guide-list"><li>Опиши район і що в ньому є, збери добірку вілл, квартир чи будинків у цьому районі.</li><li>Прибирай із добірок здані об’єкти й додавай нові.</li><li>Сайдбар – бічна панель поруч зі статтею: туди можна поставити кнопку, калькулятор, «поставити запитання». Так відвідувач залишить заявку просто зі сторінки статті.</li></ul><h2 class="h2">Банер cookie</h2><ol class="do guide-block"><li>Повідомляє, що сайт збирає дані про дії відвідувачів.<small>Cookie – файл, який сайт зберігає в браузері, щоб запам’ятати відвідувача.</small></li><li>Після згоди відвідувача дані потрапляють у Google Analytics.</li><li>Вистачить короткого зрозумілого повідомлення в один-два рядки.</li><li>Якщо стоїть реклама Meta і її піксель, банер обов’язковий.</li></ol>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="9">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="11"><span class="ru">Упоминания о компании</span><span class="uk">Згадки про компанію</span> →</button></nav>
+</article>
+<article class="glass step" data-step="11" data-id="mentions" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 3. Ядро и упоминания</div><h1 class="section-title">SEO – это сайт, статьи и то, что о тебе пишут другие</h1><p class="section-desc">Спрос на аренду – 17,500 поисков в месяц, сайт вилл пока показывается в поиске по 90 запросам. На карте Google первыми стоят те, у кого тысячи отзывов. Чтобы расти, нужны упоминания на других сайтах.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">После основных правок на сайте займись публикациями о компании в каталогах и блогах.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Список площадок для публикаций о твоей компании со ссылкой на сайт.</div></div></div><h2 class="h2">Где рассказать о компании</h2><ul class="guide-list"><li>Сайты объявлений вроде OLX: карточка со ссылкой на твой сайт.</li><li>Подборки и каталоги. Например, топ ресторанов района: ресторан ставит у себя ссылку на подборку.</li><li>Блоги о путешествиях: договорись о гостевой статье, бесплатно или за деньги.</li><li>Платная статья на другом сайте. Перед покупкой проверь этот сайт в Ahrefs, чтобы не платить за ссылку, которая не поможет в Google.</li></ul><h2 class="h2">Три направления работы</h2><div class="card-grid"><div class="card"><h3 class="card-title">01 Сайт</h3><div class="card-body">У каждой страницы своя тема, сайт открыт для поисковых ботов и нейросетей.</div></div><div class="card"><h3 class="card-title">02 Статьи</h3><div class="card-body">Своими словами, по одной статье на каждый запрос, для своей аудитории.</div></div><div class="card"><h3 class="card-title">03 Упоминания</h3><div class="card-body">Публикации о компании на других сайтах.</div></div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 3. Ядро і згадки</div><h1 class="section-title">SEO – це сайт, статті й те, що про тебе пишуть інші</h1><p class="section-desc">Попит на оренду – 17,500 пошуків на місяць, сайт вілл поки показується в пошуку за 90 запитами. На мапі Google першими стоять ті, у кого тисячі відгуків. Щоб рости, потрібні згадки на інших сайтах.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Після основних правок на сайті займися публікаціями про компанію в каталогах і блогах.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Список майданчиків для публікацій про твою компанію з посиланням на сайт.</div></div></div><h2 class="h2">Де розповісти про компанію</h2><ul class="guide-list"><li>Сайти оголошень на кшталт OLX: картка з посиланням на твій сайт.</li><li>Добірки й каталоги. Наприклад, топ ресторанів району: ресторан ставить у себе посилання на добірку.</li><li>Блоги про подорожі: домовся про гостьову статтю, безкоштовно чи за гроші.</li><li>Платна стаття на іншому сайті. Перед купівлею перевір цей сайт в Ahrefs, щоб не платити за посилання, яке не допоможе в Google.</li></ul><h2 class="h2">Три напрями роботи</h2><div class="card-grid"><div class="card"><h3 class="card-title">01 Сайт</h3><div class="card-body">У кожної сторінки своя тема, сайт відкритий для пошукових ботів і нейромереж.</div></div><div class="card"><h3 class="card-title">02 Статті</h3><div class="card-body">Своїми словами, по одній статті на кожен запит, для своєї аудиторії.</div></div><div class="card"><h3 class="card-title">03 Згадки</h3><div class="card-body">Публікації про компанію на інших сайтах.</div></div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="10">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="12"><span class="ru">Что подключить</span><span class="uk">Що підключити</span> →</button></nav>
+</article>
+<article class="glass step" data-step="12" data-id="tools" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 4. Бесплатные сервисы</div><h1 class="section-title">Четыре бесплатных сервиса, которые стоит подключить к сайту</h1><p class="section-desc">Агент подключает их при первой проверке. Дальше по ним видно показы в поиске, переходы и действия посетителей после правок.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Эти сервисы показывают, как меняется посещаемость сайта и сколько людей приходит из нейросетей.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Подключенные Search Console, Google Analytics, Bing Webmaster Tools и Clarity.</div></div></div><div class="table-wrap"><table class="tbl"><thead><tr><th>Сервис</th><th>Что показывает</th></tr></thead><tbody><tr><td data-k="Сервис">Google Search Console</td><td data-k="Что показывает">По каким запросам тебя находят в Google и какая страница отвечает на запрос</td></tr><tr><td data-k="Сервис">Google Analytics</td><td data-k="Что показывает">Откуда пришли посетители, в том числе из ChatGPT</td></tr><tr><td data-k="Сервис">Microsoft Clarity</td><td data-k="Что показывает">Куда нажимают посетители и как ведут себя на сайте</td></tr><tr><td data-k="Сервис">Bing Webmaster Tools</td><td data-k="Что показывает">То же, что Search Console, для поиска Bing. Из Bing берет цитаты ChatGPT</td></tr></tbody></table></div><div class="card"><h3 class="card-title">Как подключить Bing через Search Console</h3><div class="card-body">Войди в Bing Webmaster Tools тем же аккаунтом, что и в Search Console, нажми «Импорт» и выбери сайт из Search Console.</div></div><div class="lnks"><a class="lnk" href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console ↗</a><a class="lnk" href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics ↗</a><a class="lnk" href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools ↗</a><a class="lnk" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Microsoft Clarity ↗</a></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 4. Безкоштовні сервіси</div><h1 class="section-title">Чотири безкоштовні сервіси, які варто підключити до сайту</h1><p class="section-desc">Агент підключає їх під час першої перевірки. Далі за ними видно покази в пошуку, переходи й дії відвідувачів після правок.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Ці сервіси показують, як змінюється відвідуваність сайту і скільки людей приходить із нейромереж.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Підключені Search Console, Google Analytics, Bing Webmaster Tools і Clarity.</div></div></div><div class="table-wrap"><table class="tbl"><thead><tr><th>Сервіс</th><th>Що показує</th></tr></thead><tbody><tr><td data-k="Сервіс">Google Search Console</td><td data-k="Що показує">За якими запитами тебе знаходять у Google і яка сторінка відповідає на запит</td></tr><tr><td data-k="Сервіс">Google Analytics</td><td data-k="Що показує">Звідки прийшли відвідувачі, зокрема з ChatGPT</td></tr><tr><td data-k="Сервіс">Microsoft Clarity</td><td data-k="Що показує">Куди натискають відвідувачі і як поводяться на сайті</td></tr><tr><td data-k="Сервіс">Bing Webmaster Tools</td><td data-k="Що показує">Те саме, що Search Console, для пошуку Bing. З Bing бере цитати ChatGPT</td></tr></tbody></table></div><div class="card"><h3 class="card-title">Як підключити Bing через Search Console</h3><div class="card-body">Увійди в Bing Webmaster Tools тим самим акаунтом, що й у Search Console, натисни «Імпорт» і вибери сайт із Search Console.</div></div><div class="lnks"><a class="lnk" href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console ↗</a><a class="lnk" href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics ↗</a><a class="lnk" href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools ↗</a><a class="lnk" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Microsoft Clarity ↗</a></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="11">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="13"><span class="ru">Search Console и Bing</span><span class="uk">Search Console і Bing</span> →</button></nav>
+</article>
+<article class="glass step" data-step="13" data-id="console" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 4. Бесплатные сервисы</div><h1 class="section-title">Показы, клики и переходы из нейросетей</h1><p class="section-desc">Search Console показывает запрос и рядом страницу, которая на него отвечает. Пример с сайта Анны: английская статья «5 steps» – 41 показ и 4 клика.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">По показам и кликам видно, какие статьи уже приводят людей из поиска, а какие дописать или подкрепить ссылками.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Ты находишь в отчетах Search Console и Bing запросы, показы и клики по страницам, в том числе из нейросетей.</div></div></div><ul class="guide-list"><li>Вопросы, которые люди задают нейросетям, не видно: переписка зашифрована.</li><li>Видно, сколько раз тебя показали в ответах нейросетей и сколько было переходов.</li><li>Bing Webmaster Tools показывает то же для поиска Bing, в том числе раздел по ответам нейросетей.</li></ul><div class="card"><h3 class="card-title">Доля показов 25%</h3><div class="card-body">Нейросеть собирает ответ из нескольких сайтов. Доля 25% значит, что ответ собран из четырех сайтов, и твой – один из них.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 4. Безкоштовні сервіси</div><h1 class="section-title">Покази, кліки й переходи з нейромереж</h1><p class="section-desc">Search Console показує запит і поруч сторінку, яка на нього відповідає. Приклад із сайту Анни: англійська стаття «5 steps» – 41 показ і 4 кліки.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">За показами й кліками видно, які статті вже приводять людей із пошуку, а які дописати або підкріпити посиланнями.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Ти знаходиш у звітах Search Console і Bing запити, покази й кліки по сторінках, зокрема з нейромереж.</div></div></div><ul class="guide-list"><li>Запитань, які люди ставлять нейромережам, не видно: листування зашифроване.</li><li>Видно, скільки разів тебе показали у відповідях нейромереж і скільки було переходів.</li><li>Bing Webmaster Tools показує те саме для пошуку Bing, зокрема розділ щодо відповідей нейромереж.</li></ul><div class="card"><h3 class="card-title">Частка показів 25%</h3><div class="card-body">Нейромережа збирає відповідь із кількох сайтів. Частка 25% означає, що відповідь зібрана з чотирьох сайтів, і твій – один із них.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="12">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="14"><span class="ru">Google Analytics</span><span class="uk">Google Analytics</span> →</button></nav>
+</article>
+<article class="glass step" data-step="14" data-id="analytics" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 4. Бесплатные сервисы</div><h1 class="section-title">Google Analytics: откуда пришли люди</h1><p class="section-desc">В отчете по каналам видно, кто пришел из поиска, из Facebook, по прямой ссылке и из ChatGPT.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Так бесплатно видно, как меняется посещаемость после новых статей и правок.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Отчет по переходам из нейросетей в Google Analytics.</div></div></div><div class="table-wrap"><table class="tbl"><thead><tr><th>Канал</th><th>Что это</th></tr></thead><tbody><tr><td data-k="Канал">Direct</td><td data-k="Что это">Человек сам набрал адрес или открыл ссылку из сообщения. Часть переходов из нейросетей тоже прячется здесь</td></tr><tr><td data-k="Канал">Organic Search</td><td data-k="Что это">Переходы из поиска Google без рекламы</td></tr><tr><td data-k="Канал">Paid Search</td><td data-k="Что это">Переходы с платной рекламы в поиске</td></tr><tr><td data-k="Канал">AI Assistants</td><td data-k="Что это">Переходы из нейросетей, например из ChatGPT</td></tr></tbody></table></div><ul class="guide-list"><li>В настройках можно сделать отчет по каждой нейросети отдельно. Настроить это может Claude Code.</li><li>Для интернет-магазина подключи корзину и смотри путь клиента до покупки.</li><li>У Google Analytics есть бесплатные курсы.</li></ul><details class="guide-prompt"><summary>Отчет по переходам из нейросетей</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопировать</button></div><div class="prompt-code">Помоги настроить в Google Analytics для сайта [адрес] отчет о переходах из нейросетей: ChatGPT, Gemini, Perplexity, Copilot, Claude – каждая отдельно. Дай шаги по кнопкам.</div><p class="prompt-footer">Нажми на название, затем «Скопировать». Вставь запрос в чат Claude. Вместо текста в квадратных скобках впиши свои данные.</p></div></details>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 4. Безкоштовні сервіси</div><h1 class="section-title">Google Analytics: звідки прийшли люди</h1><p class="section-desc">У звіті за каналами видно, хто прийшов із пошуку, з Facebook, за прямим посиланням і з ChatGPT.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Так безкоштовно видно, як змінюється відвідуваність після нових статей і правок.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Звіт щодо переходів із нейромереж у Google Analytics.</div></div></div><div class="table-wrap"><table class="tbl"><thead><tr><th>Канал</th><th>Що це</th></tr></thead><tbody><tr><td data-k="Канал">Direct</td><td data-k="Що це">Людина сама набрала адресу або відкрила посилання з повідомлення. Частина переходів із нейромереж теж ховається тут</td></tr><tr><td data-k="Канал">Organic Search</td><td data-k="Що це">Переходи з пошуку Google без реклами</td></tr><tr><td data-k="Канал">Paid Search</td><td data-k="Що це">Переходи з платної реклами в пошуку</td></tr><tr><td data-k="Канал">AI Assistants</td><td data-k="Що це">Переходи з нейромереж, наприклад із ChatGPT</td></tr></tbody></table></div><ul class="guide-list"><li>У налаштуваннях можна зробити звіт за кожною нейромережею окремо. Налаштувати це може Claude Code.</li><li>Для інтернет-магазину підключи кошик і дивися шлях клієнта до покупки.</li><li>У Google Analytics є безкоштовні курси.</li></ul><details class="guide-prompt"><summary>Звіт щодо переходів із нейромереж</summary><div class="prompt-block"><div class="prompt-header"><div class="prompt-label">Claude</div><button type="button" class="copy-btn" onclick="copyPrompt(this)">Скопіювати</button></div><div class="prompt-code">Допоможи налаштувати в Google Analytics для сайту [адреса] звіт про переходи з нейромереж: ChatGPT, Gemini, Perplexity, Copilot, Claude – кожна окремо. Дай кроки за кнопками.</div><p class="prompt-footer">Натисни на назву, потім «Скопіювати». Встав запит у чат Claude. Замість тексту у квадратних дужках впиши свої дані.</p></div></details>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="13">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="15"><span class="ru">Специалист и Ahrefs</span><span class="uk">Спеціаліст і Ahrefs</span> →</button></nav>
+</article>
+<article class="glass step" data-step="15" data-id="pro" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 4. Бесплатные сервисы</div><h1 class="section-title">Когда хватит агента, а когда нужен специалист и платные сервисы</h1><p class="section-desc">Стартовый агент проверяет сайт, собирает подсказки и подключает аналитику. Для первой проверки небольшого сайта услуг этого достаточно.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">На большом сайте ошибка стоит дороже: Claude может пропустить важные запросы или написать две одинаковые статьи.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Ты можешь решить, нужна ли твоему сайту проверка SEO-специалиста.</div></div></div><h2 class="h2">Когда нужен специалист</h2><ul class="guide-list"><li>На сайте тысячи статей или карточек: начни с профессиональной проверки.</li><li>Специалист соберет поисковые запросы, а Claude Code по ним обновит страницы и напишет статьи.</li><li>Просьба «напиши SEO-статью» дает пересказ с ключевыми словами. В нем нет твоего опыта и фактов, которых нет у конкурентов, которые 10 лет в поиске.</li></ul><h2 class="h2">Платные сервисы</h2><div class="card-grid"><div class="card"><h3 class="card-title">Ahrefs – 120 $ в месяц</h3><div class="card-body">Рейтинг домена от 0 до 100, ключевые слова, упоминания в ChatGPT, Gemini и Perplexity, ссылки на сайт. Спамные ссылки помечены, чистить их не нужно.</div></div><div class="card"><h3 class="card-title">DataForSEO – от 50 $</h3><div class="card-body">Собирает поисковые запросы для семантического ядра, деньги списываются по мере запросов.</div></div></div><div class="card"><h3 class="card-title">Для первой проверки</h3><div class="card-body">Платные сервисы нужны для сайтов на тысячи статей или карточек товаров. Для первой проверки хватит агента. Перед статьями дай ему свой tone of voice – привычную манеру общения с клиентами.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 4. Безкоштовні сервіси</div><h1 class="section-title">Коли вистачить агента, а коли потрібен спеціаліст і платні сервіси</h1><p class="section-desc">Стартовий агент перевіряє сайт, збирає підказки й підключає аналітику. Для першої перевірки невеликого сайту послуг цього достатньо.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">На великому сайті помилка коштує дорожче: Claude може пропустити важливі запити або написати дві однакові статті.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Ти можеш вирішити, чи потрібна твоєму сайту перевірка SEO-спеціаліста.</div></div></div><h2 class="h2">Коли потрібен спеціаліст</h2><ul class="guide-list"><li>На сайті тисячі статей або карток: почни з професійної перевірки.</li><li>Спеціаліст збере пошукові запити, а Claude Code за ними оновить сторінки й напише статті.</li><li>Прохання «напиши SEO-статтю» дає переказ із ключовими словами. У ньому немає твого досвіду й фактів, яких немає в конкурентів, що 10 років у пошуку.</li></ul><h2 class="h2">Платні сервіси</h2><div class="card-grid"><div class="card"><h3 class="card-title">Ahrefs – 120 $ на місяць</h3><div class="card-body">Рейтинг домену від 0 до 100, ключові слова, згадки в ChatGPT, Gemini й Perplexity, посилання на сайт. Спамні посилання позначені, чистити їх не треба.</div></div><div class="card"><h3 class="card-title">DataForSEO – від 50 $</h3><div class="card-body">Збирає пошукові запити для семантичного ядра, гроші списуються в міру запитів.</div></div></div><div class="card"><h3 class="card-title">Для першої перевірки</h3><div class="card-body">Платні сервіси потрібні для сайтів на тисячі статей або карток товарів. Для першої перевірки вистачить агента. Перед статтями дай йому свій tone of voice – звичну манеру спілкування з клієнтами.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="14">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="16"><span class="ru">WordPress и продающая страница</span><span class="uk">WordPress і продаюча сторінка</span> →</button></nav>
+</article>
+<article class="glass step" data-step="16" data-id="wordpress" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 5. Несколько стран</div><h1 class="section-title">Сайт на WordPress переделывать не нужно</h1><p class="section-desc">Фирма по остеклению вилл в Марбелье, сайт на WordPress на пяти языках. Claude Code подключается к WordPress и сам пересобирает тему оформления.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">При полной переделке легко потерять места в Google, особенно если меняются адреса страниц. Проще поправить то, что есть.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Список правок для сайта на WordPress и схема продающей страницы с формой заявки.</div></div></div><ul class="guide-list"><li>Осторожно с плагинами и версией PHP на хостинге: при обновлении самописный или сломанный плагин отвалится.</li><li>Кнопка «наверх» не работает – найди такие кнопки и почини.</li></ul><h2 class="h2">Продающая страница</h2><ol class="do guide-block"><li>Проблема клиента.</li><li>Твое решение.</li><li>Сразу форма заявки.<small>Кнопку связи повторяй по ходу страницы, чтобы посетителю не приходилось искать форму.</small></li></ol>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 5. Кілька країн</div><h1 class="section-title">Сайт на WordPress переробляти не треба</h1><p class="section-desc">Фірма зі скління вілл у Марбельї, сайт на WordPress п’ятьма мовами. Claude Code підключається до WordPress і сам перезбирає тему оформлення.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Під час повної переробки легко втратити місця в Google, особливо якщо змінюються адреси сторінок. Простіше виправити те, що є.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Список правок для сайту на WordPress і схема продаючої сторінки з формою заявки.</div></div></div><ul class="guide-list"><li>Обережно з плагінами й версією PHP на хостингу: під час оновлення саморобний або зламаний плагін відвалиться.</li><li>Кнопка «нагору» не працює – знайди такі кнопки й полагодь.</li></ul><h2 class="h2">Продаюча сторінка</h2><ol class="do guide-block"><li>Проблема клієнта.</li><li>Твоє рішення.</li><li>Одразу форма заявки.<small>Кнопку зв’язку повторюй по ходу сторінки, щоб відвідувачу не доводилося шукати форму.</small></li></ol>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="15">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="17"><span class="ru">Один сайт на несколько стран</span><span class="uk">Один сайт на кілька країн</span> →</button></nav>
+</article>
+<article class="glass step" data-step="17" data-id="countries" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 5. Несколько стран</div><h1 class="section-title">Отдельная страница для каждой страны, без машинного перевода</h1><p class="section-desc">В каждой стране люди по-разному формулируют запросы. Машинный перевод этого не учитывает.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Спрос в Марбелье маленький, а в Германии, Польше и по всей Испании – в десятки раз больше.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Выбранная структура адресов сайта и свой список запросов для каждой страны.</div></div></div><div class="card-grid"><div class="card"><h3 class="card-title">Способ 1. Поддомен</h3><div class="card-body">Отдельный поддомен для каждой страны, например de.сайт.com. Анна: в каждой стране свои запросы, под каждую – свое семантическое ядро.</div></div><div class="card"><h3 class="card-title">Способ 2. Папка на одном домене</h3><div class="card-body">сайт.com/de – отдельная страница для каждой страны. Александр: учитывай местные правила и условия, одного перевода мало.</div></div></div><div class="card"><h3 class="card-title">Итог разбора</h3><div class="card-body">Для этой фирмы выбрали папки на одном сайте: у домена уже есть история. Страницы пересобрать, но оставить на тех же адресах, без редиректов.</div></div><ul class="guide-list"><li>Почту на gmail.com замени на почту на своем домене.</li><li>«О компании»: сотрудники, их должности и офисы, где они работают.</li><li>Для каждой страны – свой адрес, люди, объекты и отзывы этой страны.</li><li>Статьи блога для каждого языка пиши отдельно, по местным запросам.</li></ul>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 5. Кілька країн</div><h1 class="section-title">Окрема сторінка для кожної країни, без машинного перекладу</h1><p class="section-desc">У кожній країні люди по-різному формулюють запити. Машинний переклад цього не враховує.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Попит у Марбельї маленький, а в Німеччині, Польщі й по всій Іспанії – у десятки разів більший.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Обрана структура адрес сайту і свій список запитів для кожної країни.</div></div></div><div class="card-grid"><div class="card"><h3 class="card-title">Спосіб 1. Піддомен</h3><div class="card-body">Окремий піддомен для кожної країни, наприклад de.сайт.com. Анна: у кожній країні свої запити, під кожну – своє семантичне ядро.</div></div><div class="card"><h3 class="card-title">Спосіб 2. Папка на одному домені</h3><div class="card-body">сайт.com/de – окрема сторінка для кожної країни. Олександр: враховуй місцеві правила й умови, одного перекладу мало.</div></div></div><div class="card"><h3 class="card-title">Підсумок розбору</h3><div class="card-body">Для цієї фірми обрали папки на одному сайті: у домену вже є історія. Сторінки перезібрати, але залишити на тих самих адресах, без редиректів.</div></div><ul class="guide-list"><li>Пошту на gmail.com заміни на пошту на своєму домені.</li><li>«Про компанію»: співробітники, їхні посади й офіси, де вони працюють.</li><li>Для кожної країни – своя адреса, люди, об’єкти й відгуки цієї країни.</li><li>Статті блогу для кожної мови пиши окремо, за місцевими запитами.</li></ul>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="16">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="18"><span class="ru">Филиалы и Google Business</span><span class="uk">Філії й Google Business</span> →</button></nav>
+</article>
+<article class="glass step" data-step="18" data-id="branches" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 5. Несколько стран</div><h1 class="section-title">У каждого офиса своя карточка Google Business и своя страница</h1><p class="section-desc">Главный офис в Испании, представительства в Германии и Польше. Отдельный телефон и адрес для каждой страны помогают, если Google понимает, что это одна компания.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Человек видит офис в своей стране и может позвонить на своем языке.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Список филиалов с адресами, страницами на сайте и карточками Google Business.</div></div></div><ol class="do guide-block"><li>Главный офис – своя карточка Google Business.<small>Карточка Google Business – информация о компании на Google Картах: адрес, телефон, оценки и отзывы.</small></li><li>Каждое представительство – своя карточка и своя страница на сайте.</li><li>Ссылка из карточки ведет на страницу нужного филиала, а не на главную.</li><li>В коде сайта указать, какие филиалы относятся к компании.<small>Это называется разметкой: сведения в коде, по которым Google распознает адрес, телефон и цены.</small></li></ol>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 5. Кілька країн</div><h1 class="section-title">У кожного офісу своя картка Google Business і своя сторінка</h1><p class="section-desc">Головний офіс в Іспанії, представництва в Німеччині й Польщі. Окремий телефон і адреса для кожної країни допомагають, якщо Google розуміє, що це одна компанія.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Людина бачить офіс у своїй країні й може зателефонувати своєю мовою.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Список філій з адресами, сторінками на сайті й картками Google Business.</div></div></div><ol class="do guide-block"><li>Головний офіс – своя картка Google Business.<small>Картка Google Business – інформація про компанію на Google Картах: адреса, телефон, оцінки й відгуки.</small></li><li>Кожне представництво – своя картка і своя сторінка на сайті.</li><li>Посилання з картки веде на сторінку потрібної філії, а не на головну.</li><li>У коді сайту вказати, які філії належать до компанії.<small>Це називається розміткою: дані в коді, за якими Google розпізнає адресу, телефон і ціни.</small></li></ol>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="17">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="19"><span class="ru">Агент и большие сайты</span><span class="uk">Агент і великі сайти</span> →</button></nav>
+</article>
+<article class="glass step" data-step="19" data-id="big" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 5. Несколько стран</div><h1 class="section-title">Агент рассчитан на небольшие сайты: что проверить перед правками большого</h1><p class="section-desc">Стартовый агент сделан для сайтов на Vercel и Cloudflare. На старом сайте он может переписать заголовки страниц, которые уже находят в Google, и эти страницы потеряют места в поиске.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Перед правками важно знать, по каким запросам страницы уже получают переходы из Google.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Статистика запросов и семантическое ядро, собранные до правок.</div></div></div><ol class="do guide-block"><li>Сначала изучи статистику: где и по каким языкам сайт уже показывается.</li><li>Собери семантическое ядро.</li><li>Только потом меняй страницы.</li></ol><h2 class="h2">Как обновить дизайн и сохранить структуру</h2><ul class="guide-list"><li>Сайт остается на WordPress, оформление меняется через шаблон Elementor – редактор страниц, где блоки переставляют мышкой.</li><li>Claude переносит в новый шаблон все содержимое.</li><li>Скачай сайт и базу данных с хостинга и отдай Claude Code, ничего снимать с сайта не нужно.</li><li>Карту сайта – файл со списком всех страниц для Google – делает плагин Rank Math. На разобранном сайте в ней 155 адресов и 760 картинок.</li></ul>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 5. Кілька країн</div><h1 class="section-title">Агент розрахований на невеликі сайти: що перевірити перед правками великого</h1><p class="section-desc">Стартовий агент зроблений для сайтів на Vercel і Cloudflare. На старому сайті він може переписати заголовки сторінок, які вже знаходять у Google, і ці сторінки втратять місця в пошуку.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Перед правками важливо знати, за якими запитами сторінки вже отримують переходи з Google.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Статистика запитів і семантичне ядро, зібрані до правок.</div></div></div><ol class="do guide-block"><li>Спочатку вивчи статистику: де й якими мовами сайт уже показується.</li><li>Збери семантичне ядро.</li><li>Лише потім змінюй сторінки.</li></ol><h2 class="h2">Як оновити дизайн і зберегти структуру</h2><ul class="guide-list"><li>Сайт залишається на WordPress, оформлення змінюється через шаблон Elementor – редактор сторінок, де блоки переставляють мишкою.</li><li>Claude переносить у новий шаблон увесь вміст.</li><li>Завантаж сайт і базу даних із хостингу й віддай Claude Code, нічого знімати із сайту не треба.</li><li>Мапу сайту – файл зі списком усіх сторінок для Google – робить плагін Rank Math. На розібраному сайті в ній 155 адрес і 760 картинок.</li></ul>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="18">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="20"><span class="ru">Один продукт – одна страница</span><span class="uk">Один продукт – одна сторінка</span> →</button></nav>
+</article>
+<article class="glass step" data-step="20" data-id="structure" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 5. Несколько стран</div><h1 class="section-title">Один продукт – одна страница, статьи ведут на продающие страницы</h1><p class="section-desc">На основном сайте окна и террасы свалены вместе. Для каждого продукта и его основного запроса нужна своя страница.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Статьи отвечают на вопросы клиентов и дают ссылку на товар: по ним Google и нейросети видят, какие задачи решают твои продукты.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Структура сайта: домен, язык, категория, продукт.</div></div></div><h2 class="h2">Адрес каждой страницы</h2><div class="table-wrap"><table class="tbl"><thead><tr><th>Часть адреса</th><th>Пример</th></tr></thead><tbody><tr><td data-k="Часть адреса">Домен</td><td data-k="Пример">vash-sayt.com</td></tr><tr><td data-k="Часть адреса">Язык</td><td data-k="Пример">/de</td></tr><tr><td data-k="Часть адреса">Категория</td><td data-k="Пример">/okna</td></tr><tr><td data-k="Часть адреса">Продукт</td><td data-k="Пример">/okno-s-terrasoy</td></tr></tbody></table></div><ul class="guide-list"><li>Распиши продуктовую линейку: категории, подкатегории, главные продукты.</li><li>Под каждый продукт – продающая страница: материалы на выбор, макросъемка, съемка с производства, видео команды.</li><li>Страница под рекламу живет внутри структуры сайта: так она сохраняет домен и оформление компании.</li><li>С продающих страниц не ставь ссылки на блог: человек должен остаться и оставить заявку.</li><li>Сайт не переезжает на новый домен: у старого домена уже есть история.</li></ul><div class="card"><h3 class="card-title">Сколько времени уходит на такой сайт с Claude</h3><div class="card-body">В 2010 году такой сайт стоил бы от 50,000 $. По оценке спикеров, с Claude его можно собрать примерно за месяц: загрузи ему каталоги, отзывы, видео с производства и попроси работать только в рамках этих данных.</div></div>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 5. Кілька країн</div><h1 class="section-title">Один продукт – одна сторінка, статті ведуть на продаючі сторінки</h1><p class="section-desc">На основному сайті вікна й тераси звалені разом. Для кожного продукту і його основного запиту потрібна своя сторінка.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Статті відповідають на запитання клієнтів і дають посилання на товар: за ними Google і нейромережі бачать, які задачі розв’язують твої продукти.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Структура сайту: домен, мова, категорія, продукт.</div></div></div><h2 class="h2">Адреса кожної сторінки</h2><div class="table-wrap"><table class="tbl"><thead><tr><th>Частина адреси</th><th>Приклад</th></tr></thead><tbody><tr><td data-k="Частина адреси">Домен</td><td data-k="Приклад">vash-sayt.com</td></tr><tr><td data-k="Частина адреси">Мова</td><td data-k="Приклад">/de</td></tr><tr><td data-k="Частина адреси">Категорія</td><td data-k="Приклад">/okna</td></tr><tr><td data-k="Частина адреси">Продукт</td><td data-k="Приклад">/okno-s-terrasoy</td></tr></tbody></table></div><ul class="guide-list"><li>Розпиши продуктову лінійку: категорії, підкатегорії, головні продукти.</li><li>Під кожен продукт – продаюча сторінка: матеріали на вибір, макрозйомка, зйомка з виробництва, відео команди.</li><li>Сторінка під рекламу живе всередині структури сайту: так вона зберігає домен і оформлення компанії.</li><li>Із продаючих сторінок не став посилання на блог: людина має залишитися й залишити заявку.</li><li>Сайт не переїжджає на новий домен: у старого домену вже є історія.</li></ul><div class="card"><h3 class="card-title">Скільки часу йде на такий сайт із Claude</h3><div class="card-body">У 2010 році такий сайт коштував би від 50,000 $. За оцінкою спікерів, із Claude його можна зібрати приблизно за місяць: завантаж йому каталоги, відгуки, відео з виробництва й попроси працювати лише в межах цих даних.</div></div>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="19">← <span class="ru">Назад</span><span class="uk">Назад</span></button><button type="button" class="btn" data-go="21"><span class="ru">Проверь сайт сам</span><span class="uk">Перевір сайт сам</span> →</button></nav>
+</article>
+<article class="glass step" data-step="21" data-id="check" hidden>
+<div class="ru">
+<div class="section-eyebrow">Часть 5. Несколько стран</div><h1 class="section-title">Пройди сайт руками: Claude иногда делает кнопки, которые не работают</h1><p class="section-desc">Claude ставит подставные телефоны вроде 000 и кнопки-заглушки, у которых еще нет следующей страницы. Забыли проверить – и это попало в поиск.</p><div class="why-box"><div class="why-row"><div class="why-k">Зачем это делаем</div><div class="why-v">Из-за нерабочей кнопки посетитель не оставит заявку и уйдет. А Google видит, что люди быстро уходят.</div></div><div class="why-row"><div class="why-k">Какой результат получишь</div><div class="why-v">Проверенные кнопки, ссылки и контакты на сайте.</div></div></div><ul class="checklist"><li>Просмотри каждую страницу.</li><li>Нажми каждую кнопку и ссылку.</li><li>Проверь телефоны и почту в контактах.</li><li>Открой сайт на телефоне.</li></ul><div class="card"><h3 class="card-title">WordPress и шаблоны</h3><div class="card-body">Claude Code подключается к WordPress, ставит тему и делает шаблоны для продающих страниц и карточек товаров, потом расставляет в них содержимое. Править статью можно и через Claude Code, и в обычной админке WordPress.</div></div><p class="p-body">Задание этого модуля делаешь вместе с агентом – в следующем уроке «Агент: AI-GEO/SEO».</p>
+</div>
+<div class="uk">
+<div class="section-eyebrow">Частина 5. Кілька країн</div><h1 class="section-title">Пройди сайт руками: Claude іноді робить кнопки, які не працюють</h1><p class="section-desc">Claude ставить підставні телефони на кшталт 000 і кнопки-заглушки, у яких ще немає наступної сторінки. Забули перевірити – і це потрапило в пошук.</p><div class="why-box"><div class="why-row"><div class="why-k">Навіщо це робимо</div><div class="why-v">Через неробочу кнопку відвідувач не залишить заявку й піде. А Google бачить, що люди швидко йдуть.</div></div><div class="why-row"><div class="why-k">Який результат отримаєш</div><div class="why-v">Перевірені кнопки, посилання й контакти на сайті.</div></div></div><ul class="checklist"><li>Переглянь кожну сторінку.</li><li>Натисни кожну кнопку й посилання.</li><li>Перевір телефони й пошту в контактах.</li><li>Відкрий сайт на телефоні.</li></ul><div class="card"><h3 class="card-title">WordPress і шаблони</h3><div class="card-body">Claude Code підключається до WordPress, ставить тему й робить шаблони для продаючих сторінок і карток товарів, потім розставляє в них вміст. Правити статтю можна і через Claude Code, і у звичайній адмінці WordPress.</div></div><p class="p-body">Завдання цього модуля робиш разом з агентом – у наступному уроці «Агент: AI-GEO/SEO».</p>
+</div>
+<nav class="nav" aria-label="Разделы гайда / Розділи гайда"><button type="button" class="btn" data-go="20">← <span class="ru">Назад</span><span class="uk">Назад</span></button></nav>
+</article>
+  </div></main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,steps=[].slice.call(document.querySelectorAll('.step')),N=steps.length,cur=0;
+  var IDS=steps.map(function(s){return s.dataset.id;});
+  var hero=document.getElementById('hero'),track=document.getElementById('track'),count=document.getElementById('count'),prev=document.getElementById('prev'),next=document.getElementById('next'),fill=document.getElementById('sideFill');
+  var side=document.getElementById('side'),ov=document.getElementById('ov'),menuNum=document.getElementById('menuNum');
+  var items=[].slice.call(document.querySelectorAll('.nav-item'));
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  var seen=(store('op-w9-seen')||'').split(',').filter(Boolean).map(Number);
+  steps.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'. '+s.querySelector('.ru .section-title').textContent);b.addEventListener('click',function(){show(i);});track.appendChild(b);});
+  var dots=[].slice.call(track.children);
+  function pad(n){return (n<10?'0':'')+n;}
+  function show(n,keep){
+    cur=Math.max(0,Math.min(N-1,n));
+    if(seen.indexOf(cur)<0){seen.push(cur);store('op-w9-seen',seen.join(','));}
+    steps.forEach(function(s,i){s.hidden=i!==cur;});
+    hero.hidden=cur!==0;
+    dots.forEach(function(b,i){b.classList.toggle('on',i===cur);b.classList.toggle('seen',seen.indexOf(i)>-1&&i!==cur);});
+    items.forEach(function(b,i){b.classList.toggle('active',i===cur);b.classList.toggle('seen',seen.indexOf(i)>-1&&i!==cur);if(i===cur){b.setAttribute('aria-current','step');}else b.removeAttribute('aria-current');});
+    count.innerHTML='<b>'+pad(cur+1)+'</b> / '+pad(N);
+    menuNum.textContent=pad(cur+1)+'/'+pad(N);
+    fill.style.width=((cur+1)/N*100)+'%';
+    prev.disabled=cur===0;next.disabled=cur===N-1;
+    side.classList.remove('open');ov.classList.remove('open');
+    try{history.replaceState(null,'',location.search+'#'+(cur+1));}catch(e){}
+    if(!keep)window.scrollTo(0,0);
+  }
+  window.showSection=function(id){var i=IDS.indexOf(id);if(i>-1)show(i);};
+  window.goToNext=function(id){var i=IDS.indexOf(id);show(i+1);};
+  window.togglePromptBox=function(id){
+    var b=document.getElementById(id+'Body');if(!b)return;
+    var box=b.closest('.prompt-box'),o=box.classList.toggle('open');
+    var ic=document.getElementById(id+'Icon');if(ic)ic.style.transform=o?'rotate(45deg)':'rotate(0deg)';
+  };
+  var COPY={ru:{idle:'Скопировать',done:'✓ Скопировано'},uk:{idle:'Скопіювати',done:'✓ Скопійовано'}};
+  window.copyPromptBox=function(id){
+    var tx=document.getElementById(id+'Text'),btn=document.getElementById(id+'CopyBtn');if(!tx||!btn)return;
+    var L=COPY[root.lang==='uk'?'uk':'ru'];
+    function ok(){btn.textContent=L.done;btn.classList.add('copied');setTimeout(function(){btn.textContent=L.idle;btn.classList.remove('copied');},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx.textContent).then(ok,function(){});}
+    else{var r=document.createRange();r.selectNodeContents(tx);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok();}catch(e){}s.removeAllRanges();}
+  };
+  prev.addEventListener('click',function(){show(cur-1);});
+  next.addEventListener('click',function(){show(cur+1);});
+  document.addEventListener('click',function(e){
+    var go=e.target.closest('[data-go]');
+    if(go){show(+go.dataset.go);return;}
+  });
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape'){side.classList.remove('open');ov.classList.remove('open');return;}
+    if(e.target.closest&&e.target.closest('input,textarea,select,button,a,summary,[contenteditable]'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+    if(e.key==='Escape'){side.classList.remove('open');ov.classList.remove('open');}
+  });
+  document.getElementById('menu').addEventListener('click',function(){side.classList.add('open');ov.classList.add('open');});
+  ov.addEventListener('click',function(){side.classList.remove('open');ov.classList.remove('open');});
+  document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
+  /* короткие слова не висят в конце строки */
+  var SHORT=/(^|[\s(«"])(в|во|с|со|и|к|ко|у|а|о|об|на|по|за|до|от|из|не|ни|для|без|про|при|та|й|з|із|зі|що|як|чи|це|то)\s+/gi;
+  (function nb(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement.closest('pre,code,script,style,textarea,.prompt-code')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}}),n;
+    while((n=w.nextNode())){var v=n.nodeValue.replace(SHORT,function(m,a,b){return a+b+' ';}).replace(/(\d)\s(\$|%)/g,'$1 $2');if(v!==n.nodeValue)n.nodeValue=v;}
+  })(document.body);
+  var langs=[].slice.call(document.querySelectorAll('[data-lang]'));
+  function setLang(l,keep){
+    root.lang=l;
+    document.title='Гайд – AI-SEO/GEO';
+    dots.forEach(function(b,i){b.setAttribute('aria-label',(i+1)+'. '+steps[i].querySelector('.'+l+' .section-title').textContent);});
+    next.setAttribute('aria-label',l==='uk'?'Далі':'Дальше');
+    langs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l));});
+    document.querySelectorAll('.prompt-copy-btn,.copy-btn').forEach(function(b){b.textContent=COPY[l].idle;});
+    if(keep)store('op-w3-lang',l);
+  }
+  langs.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);});});
+  var q=new URLSearchParams(location.search).get('lang');
+  setLang(q==='ru'||q==='uk'?q:(store('op-w3-lang')==='uk'?'uk':'ru'));
+  show((parseInt(location.hash.slice(1),10)||1)-1,true);
+})();
+</script>
+<script>
+function copyPrompt(btn){
+  var block=btn.closest('.prompt-block'),code=block&&block.querySelector('.prompt-code');
+  if(!code)return;
+  var text=code.textContent,uk=document.documentElement.lang==='uk';
+  function showSuccess(){
+    var status=block.querySelector('.copy-status');if(status)status.remove();
+    btn.textContent=uk?'✓ Скопійовано':'✓ Скопировано';
+    setTimeout(function(){btn.textContent=document.documentElement.lang==='uk'?'Скопіювати':'Скопировать';},2000);
+  }
+  function fallback(){
+    var field=document.createElement('textarea');
+    field.value=text;field.setAttribute('readonly','');
+    field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+    var copied=false;
+    try{copied=document.execCommand('copy');}catch(error){}
+    field.remove();btn.focus();
+    if(copied){showSuccess();return;}
+    var status=block.querySelector('.copy-status');
+    if(!status){status=document.createElement('p');status.className='copy-status';status.setAttribute('role','status');block.appendChild(status);}
+    status.textContent=uk?'Виділи текст запиту й скопіюй його через меню браузера.':'Выдели текст запроса и скопируй его через меню браузера.';
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(showSuccess,fallback);}
+  else{fallback();}
+}
+</script>
+<script>
+(function(){
+  var NB=/(^|[\s(« ])(в|с|и|к|у|а|о|я|на|по|за|до|от|из|не|для|без|що|та|й|з|із|від|при)\s+/gi;
+  var w=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement.closest('pre,code,script,style,.prompt-code,.guide-prompt')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}}),n;
+  while((n=w.nextNode())){var v=n.nodeValue,t=v.replace(NB,'$1$2 ').replace(NB,'$1$2 ').replace(/(\d)\s(?=\d{3}\b|\$|%)/g,'$1 ');if(t!==v)n.nodeValue=t;}
+})();
+</script>
+</body>
+</html>
